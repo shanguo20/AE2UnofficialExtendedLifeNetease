@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""驱动器方块实体模型：把槽位数据转成 Molang 变量。"""
+"""驱动器方块实体模型：把槽位数据转成 Molang 变量。
+
+不再每 tick 读方块实体：方块加载时读一次，之后由服务端
+Ae2DriveVisual 事件推送变化。
+"""
 import mod.client.extraClientApi as clientApi
 
 DRIVE_BLOCK = "sw_ae2:drive"
@@ -17,26 +21,23 @@ class DriveEntityRenderer(object):
     def onLoaded(self, args):
         if args.get("blockName") != DRIVE_BLOCK:
             return
-        self.apply(args.get("posX"), args.get("posY"), args.get("posZ"))
-
-    def onTick(self, args):
-        if args.get("blockName") != DRIVE_BLOCK:
+        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        data = self.dataComp.GetBlockEntityData(pos)
+        if not data:
             return
-        self.apply(args.get("posX"), args.get("posY"), args.get("posZ"))
+        self.cache.pop(pos, None)
+        self.applyData(pos, data["slot_types"] or "", data["slot_levels"] or "")
 
     def onRemove(self, args):
         if args.get("blockName") != DRIVE_BLOCK:
             return
-        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
-        self.cache.pop(pos, None)
+        self.cache.pop((args.get("posX"), args.get("posY"), args.get("posZ")), None)
 
-    def apply(self, x, y, z):
-        pos = (x, y, z)
-        data = self.dataComp.GetBlockEntityData(pos)
-        if not data:
-            return
-        types = data["slot_types"] or ""
-        levels = data["slot_levels"] or ""
+    def onVisual(self, args):
+        self.applyData(tuple(args.get("pos") or (0, 0, 0)),
+                       args.get("types") or "", args.get("levels") or "")
+
+    def applyData(self, pos, types, levels):
         key = types + "|" + levels
         if self.cache.get(pos) == key:
             return

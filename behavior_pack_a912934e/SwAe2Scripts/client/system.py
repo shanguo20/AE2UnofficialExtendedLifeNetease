@@ -32,16 +32,16 @@ class Ae2ClientSystem(ClientSystem):
         self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2HeldChanged", self, self.OnHeldChanged)
         self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2SelectedChanged", self, self.OnSelectedChanged)
         self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2BagChanged", self, self.OnBagChanged)
-        self.ListenForEvent(ns, sys, "ModBlockEntityTickClientEvent", self, self.OnDriveEntityTick)
         self.ListenForEvent(ns, sys, "ModBlockEntityLoadedClientEvent", self, self.OnDriveEntityLoaded)
+        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2DriveVisual", self, self.OnDriveVisual)
         self.ListenForEvent(ns, sys, "ModBlockEntityRemoveClientEvent", self, self.OnDriveEntityRemove)
 
 
-    def OnDriveEntityTick(self, args):
-        self.driveEntity.onTick(args)
-
     def OnDriveEntityLoaded(self, args):
         self.driveEntity.onLoaded(args)
+
+    def OnDriveVisual(self, args):
+        self.driveEntity.onVisual(args)
 
     def OnDriveEntityRemove(self, args):
         self.driveEntity.onRemove(args)

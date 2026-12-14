@@ -505,9 +505,16 @@ class Ae2ServerSystem(ServerSystem):
                     level = 1 + min(3, (used * 3) // total)
             slotTypes.append(str(slotType))
             slotLevels.append(str(level))
-        data["slot_types"] = ",".join(slotTypes)
-        data["slot_levels"] = ",".join(slotLevels)
+        typeText = ",".join(slotTypes)
+        levelText = ",".join(slotLevels)
+        if data["slot_types"] == typeText and data["slot_levels"] == levelText:
+            return
+        data["slot_types"] = typeText
+        data["slot_levels"] = levelText
         data["powered"] = 1
+        payload = {"pos": tuple(pos), "dim": dim, "types": typeText, "levels": levelText}
+        for playerId in serverApi.GetPlayerList():
+            self.NotifyToClient(playerId, "Ae2DriveVisual", payload)
 
     def driveCellsForUI(self, pos, dim):
         cells = Ae2Container.readDriveCells(pos, dim)
