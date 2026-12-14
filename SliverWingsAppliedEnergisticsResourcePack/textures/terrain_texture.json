@@ -39,6 +39,12 @@
     },
     "sw_ae2:drive_cell": {
       "textures": "textures/blocks/drive_cell"
+    },
+    "sw_ae2:item_terminal_case": {
+      "textures": "textures/blocks/item_terminal_case"
+    },
+    "sw_ae2:item_terminal": {
+      "textures": "textures/blocks/item_terminal"
     }
   }
 }

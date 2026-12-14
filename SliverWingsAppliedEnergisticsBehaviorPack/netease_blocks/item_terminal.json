@@ -1,21 +1,15 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.21.120",
   "minecraft:block": {
     "description": {
       "identifier": "sw_ae2:item_terminal",
       "category": "Construction",
-      "register_to_create_menu": true
+      "register_to_create_menu": true,
+      "menu_category": {
+        "category": "construction"
+      }
     },
     "components": {
-      "minecraft:destroy_time": {
-        "value": 1.0
-      },
-      "minecraft:explosion_resistance": {
-        "value": 5.0
-      },
-      "minecraft:block_light_absorption": {
-        "value": 0
-      },
       "netease:block_entity": {
         "tick": false,
         "client_tick": false,
@@ -23,6 +17,31 @@
       },
       "netease:listen_block_remove": {
         "value": true
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 5.0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#4A525A",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sw_ae2:item_terminal_case",
+          "render_method": "opaque"
+        },
+        "case": {
+          "texture": "sw_ae2:item_terminal_case",
+          "render_method": "opaque"
+        },
+        "screen": {
+          "texture": "sw_ae2:item_terminal",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.item_terminal"
       }
     }
   }
