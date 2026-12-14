@@ -5,7 +5,7 @@ import mod.client.extraClientApi as clientApi
 from SwAe2Scripts.common import config
 from SwAe2Scripts.client.features.terminal.ui import Ae2TerminalUI
 from SwAe2Scripts.client.features.drive.ui import Ae2DriveUI
-from SwAe2Scripts.client.features.drive.entity import DriveEntityRenderer
+from SwAe2Scripts.client.features.drive.entity import Ae2DriveEntityRenderer
 
 ClientSystem = clientApi.GetClientSystemCls()
 
@@ -18,7 +18,7 @@ class Ae2ClientSystem(ClientSystem):
         self.compFactory = clientApi.GetEngineCompFactory()
         self.inventory = [None] * 36
         self.inventoryDirty = False
-        self.driveEntity = DriveEntityRenderer(self.levelId)
+        self.driveEntity = Ae2DriveEntityRenderer(self.levelId)
         self.refreshInventory()
 
         ns = clientApi.GetEngineNamespace()

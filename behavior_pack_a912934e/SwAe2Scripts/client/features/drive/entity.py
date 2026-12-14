@@ -12,63 +12,64 @@ import mod.client.extraClientApi as clientApi
 DRIVE_BLOCK = "sw_ae2:drive"
 
 
-class DriveEntityRenderer(object):
+class Ae2DriveEntityRenderer(object):
 
     def __init__(self, levelId):
         self.levelId = levelId
-        factory = clientApi.GetEngineCompFactory()
-        self.blockInfoComp = factory.CreateBlockInfo(levelId)
-        self.gameComp = factory.CreateGame(levelId)
-        self.cache = {}
+        componentFactory = clientApi.GetEngineCompFactory()
+        self.blockInfoComponent = componentFactory.CreateBlockInfo(levelId)
+        self.gameComponent = componentFactory.CreateGame(levelId)
+        self.variableCache = {}
         self.retryCount = {}
 
     def onLoaded(self, args):
         if args.get("blockName") != DRIVE_BLOCK:
             return
-        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
-        self.cache.pop(pos, None)
-        self.retryCount.pop(pos, None)
-        self.gameComp.AddTimer(0.05, lambda: self.readAndApply(pos))
+        position = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        self.variableCache.pop(position, None)
+        self.retryCount.pop(position, None)
+        self.gameComponent.AddTimer(0.05, lambda: self.readAndApply(position))
 
     def onRemove(self, args):
         if args.get("blockName") != DRIVE_BLOCK:
             return
-        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
-        self.cache.pop(pos, None)
-        self.retryCount.pop(pos, None)
+        position = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        self.variableCache.pop(position, None)
+        self.retryCount.pop(position, None)
 
     def onVisual(self, args):
-        pos = tuple(args.get("pos") or (0, 0, 0))
-        self.applyData(pos, args.get("types") or "", args.get("levels") or "")
+        position = tuple(args.get("pos") or (0, 0, 0))
+        self.applyData(position, args.get("types") or "", args.get("levels") or "")
 
-    def readAndApply(self, pos):
-        data = self.blockInfoComp.GetBlockEntityData(pos)
+    def readAndApply(self, position):
+        data = self.blockInfoComponent.GetBlockEntityData(position)
         if not data:
             return
-        self.applyData(pos, data["slot_types"] or "", data["slot_levels"] or "")
+        self.applyData(position, data["slot_types"] or "", data["slot_levels"] or "")
 
-    def applyData(self, pos, types, levels):
-        key = types + "|" + levels
-        if self.cache.get(pos) == key:
+    def applyData(self, position, slotTypesText, slotLevelsText):
+        cacheKey = slotTypesText + "|" + slotLevelsText
+        if self.variableCache.get(position) == cacheKey:
             return
-        typeList = types.split(",")
-        levelList = levels.split(",")
-        success = True
-        for i in range(10):
-            slotType = int(typeList[i]) if i < len(typeList) and typeList[i] else 0
-            level = int(levelList[i]) if i < len(levelList) and levelList[i] else 0
-            if not self.blockInfoComp.SetBlockEntityMolangValue(
-                    pos, "variable.slot%d_type" % (i + 1), slotType):
-                success = False
-            if not self.blockInfoComp.SetBlockEntityMolangValue(
-                    pos, "variable.slot%d_level" % (i + 1), level):
-                success = False
-        if success:
-            self.cache[pos] = key
-            self.retryCount.pop(pos, None)
+        slotTypes = slotTypesText.split(",")
+        slotLevels = slotLevelsText.split(",")
+        allSucceeded = True
+        for index in range(10):
+            slotType = int(slotTypes[index]) if index < len(slotTypes) and slotTypes[index] else 0
+            capacityLevel = int(slotLevels[index]) if index < len(slotLevels) and slotLevels[index] else 0
+            if not self.blockInfoComponent.SetBlockEntityMolangValue(
+                    position, "variable.slot%d_type" % (index + 1), slotType):
+                allSucceeded = False
+            if not self.blockInfoComponent.SetBlockEntityMolangValue(
+                    position, "variable.slot%d_level" % (index + 1), capacityLevel):
+                allSucceeded = False
+        if allSucceeded:
+            self.variableCache[position] = cacheKey
+            self.retryCount.pop(position, None)
             return
-        count = self.retryCount.get(pos, 0)
+        count = self.retryCount.get(position, 0)
         if count >= 5:
             return
-        self.retryCount[pos] = count + 1
-        self.gameComp.AddTimer(0.2, lambda: self.applyData(pos, types, levels))
+        self.retryCount[position] = count + 1
+        self.gameComponent.AddTimer(0.2, lambda: self.applyData(
+            position, slotTypesText, slotLevelsText))
