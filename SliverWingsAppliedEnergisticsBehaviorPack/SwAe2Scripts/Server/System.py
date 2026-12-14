@@ -531,7 +531,6 @@ class ServerSystem(ServerSystemBase):
         dim = args.get("dim")
         if dim is None or dim < 0:
             dim = self.compFactory.CreateDimension(playerId).GetEntityDimensionId()
-        print("[DriveVisualRequest] player=%r pos=%r dim=%r" % (playerId, pos, dim))
         self.updateDriveStates(pos, dim, True)
 
     def sendDriveData(self, playerId, pos, dim):

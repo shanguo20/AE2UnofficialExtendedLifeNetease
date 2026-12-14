@@ -20,7 +20,6 @@ class DriveEntityRenderer(object):
         if args.get("blockName") != DRIVE_BLOCK:
             return
         position = (args.get("posX"), args.get("posY"), args.get("posZ"))
-        print("[DriveRenderer] loaded pos=%r" % (position,))
         self.variableCache.pop(position, None)
         self.retryCount.pop(position, None)
         self.requestVisual(position)
@@ -38,29 +37,11 @@ class DriveEntityRenderer(object):
         position = tuple(args.get("pos") or (0, 0, 0))
         types = args.get("types") or ""
         levels = args.get("levels") or ""
-        print("[DriveRenderer] visual pos=%r types=%r levels=%r" % (position, types, levels))
         self.applyData(position, types, levels)
 
     def requestVisual(self, position):
         dimension = self.gameComponent.GetCurrentDimension()
-        print("[DriveRenderer] request pos=%r dim=%r" % (position, dimension))
         self.clientSystem.NotifyToServer("Ae2DriveVisualRequest", {"pos": position, "dim": dimension})
-
-    def refresh(self, position):
-        self.variableCache.pop(position, None)
-        self.readAndApply(position)
-
-    def readAndApply(self, position):
-        data = self.blockInfoComponent.GetBlockEntityData(position)
-        if not data:
-            print("[DriveRenderer] read pos=%r data=None" % (position,))
-            return
-        types = data.get("slot_types") or ""
-        levels = data.get("slot_levels") or ""
-        print("[DriveRenderer] read pos=%r types=%r levels=%r" % (position, types, levels))
-        if not types and not levels:
-            return
-        self.applyData(position, types, levels)
 
     def applyData(self, position, slotTypesText, slotLevelsText):
         cacheKey = slotTypesText + "|" + slotLevelsText
@@ -78,7 +59,6 @@ class DriveEntityRenderer(object):
             if not self.blockInfoComponent.SetBlockEntityMolangValue(
                     position, "variable.slot%d_level" % (index + 1), capacityLevel):
                 failed.append("level%d" % (index + 1))
-        print("[DriveRenderer] apply pos=%r failed=%r" % (position, failed))
         if not failed:
             self.variableCache[position] = cacheKey
             self.retryCount.pop(position, None)

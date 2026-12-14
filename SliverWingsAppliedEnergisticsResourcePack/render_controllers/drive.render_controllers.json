@@ -6,12 +6,6 @@
       "materials": [
         {
           "*": "Material.default"
-        },
-        {
-          "cell": "Material.cell"
-        },
-        {
-          "state_led": "Material.state_led"
         }
       ],
       "textures": [
@@ -19,10 +13,7 @@
       ],
       "part_visibility": [
         {
-          "*": false
-        },
-        {
-          "root": false
+          "*": true
         },
         {
           "slot_1_cell_1k": "variable.slot1_type == 1"
