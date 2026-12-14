@@ -17,7 +17,6 @@ class DriveEntityRenderer(object):
     def __init__(self, levelId):
         self.levelId = levelId
         factory = clientApi.GetEngineCompFactory()
-        self.dataComp = factory.CreateBlockEntityData(levelId)
         self.blockInfoComp = factory.CreateBlockInfo(levelId)
         self.gameComp = factory.CreateGame(levelId)
         self.cache = {}
@@ -43,7 +42,7 @@ class DriveEntityRenderer(object):
         self.applyData(pos, args.get("types") or "", args.get("levels") or "")
 
     def readAndApply(self, pos):
-        data = self.dataComp.GetBlockEntityData(pos)
+        data = self.blockInfoComp.GetBlockEntityData(pos)
         if not data:
             return
         self.applyData(pos, data["slot_types"] or "", data["slot_levels"] or "")
