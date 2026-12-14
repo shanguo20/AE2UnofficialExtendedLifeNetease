@@ -13,7 +13,7 @@ ClientSystemBase = clientApi.GetClientSystemCls()
 class ClientSystem(ClientSystemBase):
 
     def __init__(self, namespace, systemName):
-        ClientSystem.__init__(self, namespace, systemName)
+        ClientSystemBase.__init__(self, namespace, systemName)
         self.levelId = clientApi.GetLevelId()
         self.compFactory = clientApi.GetEngineCompFactory()
         self.inventory = [None] * 36

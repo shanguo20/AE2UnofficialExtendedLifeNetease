@@ -129,7 +129,7 @@ class _UIBridge(object):
 class ServerSystem(ServerSystemBase):
 
     def __init__(self, namespace, systemName):
-        ServerSystem.__init__(self, namespace, systemName)
+        ServerSystemBase.__init__(self, namespace, systemName)
         self.levelId = serverApi.GetLevelId()
         self.compFactory = serverApi.GetEngineCompFactory()
         self.blockEntityComp = self.compFactory.CreateBlockEntityData(self.levelId)
