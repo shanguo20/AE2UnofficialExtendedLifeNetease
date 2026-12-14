@@ -5,7 +5,7 @@
       "identifier": "sw_ae2:drive",
       "materials": {
         "default": "entity_alphatest",
-        "cell": "entity_alphatest",
+        "cell": "enderman",
         "state_led": "entity_alphatest"
       },
       "textures": {
