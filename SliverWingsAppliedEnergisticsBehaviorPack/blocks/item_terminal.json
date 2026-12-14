@@ -1,245 +1,164 @@
 {
-  "format_version": "1.21.120",
-  "minecraft:block": {
-    "description": {
-      "identifier": "sw_ae2:item_terminal",
-      "category": "Construction",
-      "register_to_create_menu": true,
-      "menu_category": {
-        "category": "construction"
-      },
-      "traits": {
-        "minecraft:placement_direction": {
-          "enabled_states": [
-            "minecraft:cardinal_direction"
-          ],
-          "y_rotation_offset": 180.0
-        }
-      }
-    },
-    "permutations": [
-      {
-        "condition": "query.block_state ('minecraft:cardinal_direction') == 'north'",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              4
-            ],
-            "size": [
-              16,
-              16,
-              4
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              4
-            ],
-            "size": [
-              16,
-              16,
-              4
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state ('minecraft:cardinal_direction') == 'south'",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              180,
-              0
-            ]
-          },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              4
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              4
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state ('minecraft:cardinal_direction') == 'west'",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              90,
-              0
-            ]
-          },
-          "minecraft:collision_box": {
-            "origin": [
-              4,
-              0,
-              -8
-            ],
-            "size": [
-              4,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              4,
-              0,
-              -8
-            ],
-            "size": [
-              4,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state ('minecraft:cardinal_direction') == 'east'",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              -90,
-              0
-            ]
-          },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              4,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              4,
-              16,
-              16
-            ]
-          }
-        }
-      }
-    ],
-    "components": {
-      "minecraft:item_visual": {
-        "geometry": {
-          "identifier": "geometry.item_terminal"
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "sw_ae2:item_terminal",
+            "category": "Construction",
+            "register_to_create_menu": true,
+            "menu_category": {
+                "category": "construction"
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ]
+                }
+            }
         },
-        "material_instances": {
-          "*": {
-            "texture": "sw_ae2:item_terminal_case",
-            "render_method": "opaque"
-          },
-          "case": {
-            "texture": "sw_ae2:item_terminal_case",
-            "render_method": "opaque"
-          },
-          "screen": {
-            "texture": "sw_ae2:item_terminal",
-            "render_method": "opaque"
-          }
-        }
-      },
-      "netease:block_entity": {
-        "tick": false,
-        "client_tick": false,
-        "movable": false
-      },
-      "netease:listen_block_remove": {
-        "value": true
-      },
-      "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 1.0
-      },
-      "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 5.0
-      },
-      "minecraft:light_dampening": 0,
-      "minecraft:map_color": "#4A525A",
-      "minecraft:material_instances": {
-        "*": {
-          "texture": "sw_ae2:item_terminal_case",
-          "render_method": "opaque"
-        },
-        "case": {
-          "texture": "sw_ae2:item_terminal_case",
-          "render_method": "opaque"
-        },
-        "screen": {
-          "texture": "sw_ae2:item_terminal",
-          "render_method": "opaque"
-        }
-      },
-      "minecraft:geometry": {
-        "identifier": "geometry.item_terminal"
-      },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          4
+        "permutations": [
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            }
         ],
-        "size": [
-          16,
-          16,
-          4
-        ]
-      },
-      "minecraft:selection_box": {
-        "origin": [
-          -8,
-          0,
-          4
-        ],
-        "size": [
-          16,
-          16,
-          4
-        ]
-      }
+        "components": {
+            "minecraft:collision_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    16,
+                    4
+                ]
+            },
+            "minecraft:selection_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    16,
+                    4
+                ]
+            },
+            "minecraft:item_visual": {
+                "geometry": {
+                    "identifier": "geometry.item_terminal"
+                },
+                "material_instances": {
+                    "*": {
+                        "texture": "sw_ae2:item_terminal_case",
+                        "render_method": "opaque"
+                    },
+                    "item_terminal": {
+                        "texture": "sw_ae2:item_terminal",
+                        "render_method": "opaque"
+                    },
+                    "item_terminal_side": {
+                        "texture": "sw_ae2:item_terminal_side",
+                        "render_method": "opaque"
+                    },
+                    "item_terminal_front": {
+                        "texture": "sw_ae2:item_terminal_front",
+                        "render_method": "opaque"
+                    },
+                    "item_terminal_case": {
+                        "texture": "sw_ae2:item_terminal_case",
+                        "render_method": "opaque"
+                    }
+                }
+            },
+            "netease:block_entity": {
+                "tick": false,
+                "client_tick": false,
+                "movable": false
+            },
+            "netease:listen_block_remove": {
+                "value": true
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1.0
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 5.0
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:map_color": "#4A525A",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "sw_ae2:item_terminal_case",
+                    "render_method": "opaque"
+                },
+                "item_terminal": {
+                    "texture": "sw_ae2:item_terminal",
+                    "render_method": "opaque"
+                },
+                "item_terminal_side": {
+                    "texture": "sw_ae2:item_terminal_side",
+                    "render_method": "opaque"
+                },
+                "item_terminal_front": {
+                    "texture": "sw_ae2:item_terminal_front",
+                    "render_method": "opaque"
+                },
+                "item_terminal_case": {
+                    "texture": "sw_ae2:item_terminal_case",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:geometry": {
+                "identifier": "geometry.item_terminal"
+            }
+        }
     }
-  }
 }

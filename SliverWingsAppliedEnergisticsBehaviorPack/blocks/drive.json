@@ -1,54 +1,134 @@
 {
-  "format_version": "1.21.120",
-  "minecraft:block": {
-    "description": {
-      "identifier": "sw_ae2:drive",
-      "menu_category": {
-        "category": "construction"
-      }
-    },
-    "components": {
-      "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 2.0
-      },
-      "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 10.0
-      },
-      "minecraft:light_dampening": 0,
-      "minecraft:light_emission": 0,
-      "minecraft:map_color": "#6F6F6F",
-      "minecraft:material_instances": {
-        "*": {
-          "texture": "sw_ae2:drive_side",
-          "render_method": "opaque"
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "sw_ae2:drive",
+            "menu_category": {
+                "category": "construction"
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ]
+                }
+            }
         },
-        "north": {
-          "texture": "sw_ae2:drive_front",
-          "render_method": "opaque"
-        },
-        "cell": {
-          "texture": "sw_ae2:drive_cell",
-          "render_method": "opaque"
-        },
-        "state_led": {
-          "texture": "sw_ae2:drive_cell",
-          "render_method": "opaque"
+        "permutations": [
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state ('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            }
+        ],
+        "components": {
+            "minecraft:item_visual": {
+                "geometry": {
+                    "identifier": "geometry.drive_base"
+                },
+                "material_instances": {
+                    "*": {
+                        "texture": "sw_ae2:drive_side",
+                        "render_method": "opaque"
+                    },
+                    "north": {
+                        "texture": "sw_ae2:drive_front",
+                        "render_method": "opaque"
+                    },
+                    "cell": {
+                        "texture": "sw_ae2:drive_cell",
+                        "render_method": "opaque"
+                    },
+                    "state_led": {
+                        "texture": "sw_ae2:drive_cell",
+                        "render_method": "opaque"
+                    }
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2.0
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 10.0
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:light_emission": 0,
+            "minecraft:map_color": "#6F6F6F",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "sw_ae2:drive_side",
+                    "render_method": "opaque"
+                },
+                "north": {
+                    "texture": "sw_ae2:drive_front",
+                    "render_method": "opaque"
+                },
+                "cell": {
+                    "texture": "sw_ae2:drive_cell",
+                    "render_method": "opaque"
+                },
+                "state_led": {
+                    "texture": "sw_ae2:drive_cell",
+                    "render_method": "opaque"
+                }
+            },
+            "netease:block_entity": {
+                "tick": false,
+                "client_tick": false,
+                "movable": false
+            },
+            "netease:neighborchanged_sendto_script": {
+                "value": true
+            },
+            "netease:listen_block_remove": {
+                "value": true
+            },
+            "minecraft:geometry": {
+                "identifier": "geometry.drive_base"
+            }
         }
-      },
-      "netease:block_entity": {
-        "tick": false,
-        "client_tick": false,
-        "movable": false
-      },
-      "netease:neighborchanged_sendto_script": {
-        "value": true
-      },
-      "netease:listen_block_remove": {
-        "value": true
-      },
-      "minecraft:geometry": {
-        "identifier": "geometry.drive_base"
-      }
     }
-  }
 }

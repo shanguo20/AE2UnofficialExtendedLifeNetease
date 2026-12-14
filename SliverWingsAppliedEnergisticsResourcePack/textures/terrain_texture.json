@@ -4,12 +4,6 @@
     "sw_ae2:me_cable": {
       "textures": "textures/blocks/me_cable"
     },
-    "sw_ae2:item_terminal_front": {
-      "textures": "textures/blocks/item_terminal_front"
-    },
-    "sw_ae2:item_terminal_side": {
-      "textures": "textures/blocks/item_terminal_side"
-    },
     "sw_ae2:import_bus_front": {
       "textures": "textures/blocks/import_bus_front"
     },
@@ -45,6 +39,12 @@
     },
     "sw_ae2:item_terminal": {
       "textures": "textures/blocks/item_terminal"
+    },
+    "sw_ae2:item_terminal_front": {
+      "textures": "textures/blocks/item_terminal_front"
+    },
+    "sw_ae2:item_terminal_side": {
+      "textures": "textures/blocks/item_terminal_side"
     }
   }
 }
