@@ -26,8 +26,6 @@ class DriveEntityRenderer(object):
         self.requestVisual(position)
         for delay in (0.3, 1.0):
             self.gameComponent.AddTimer(delay, lambda: self.requestVisual(position))
-        for delay in (0.05, 0.25, 0.7, 1.4):
-            self.gameComponent.AddTimer(delay, lambda: self.refresh(position))
 
     def onRemove(self, args):
         if args.get("blockName") != DRIVE_BLOCK:
@@ -60,6 +58,8 @@ class DriveEntityRenderer(object):
         types = data.get("slot_types") or ""
         levels = data.get("slot_levels") or ""
         print("[DriveRenderer] read pos=%r types=%r levels=%r" % (position, types, levels))
+        if not types and not levels:
+            return
         self.applyData(position, types, levels)
 
     def applyData(self, position, slotTypesText, slotLevelsText):
