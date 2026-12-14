@@ -11,7 +11,7 @@ from SwAe2Scripts.server.storage.container_io import Ae2Container
 from SwAe2Scripts.server.network.graph import MENetwork
 from SwAe2Scripts.common.network_registry import NetworkRegistry, FACE_DIR
 from SwAe2Scripts.server.container.service import ContainerService
-from SwAe2Scripts.server.container.drive_adapter import DriveAdapter
+from SwAe2Scripts.features.drive.server import DriveAdapter
 from SwAe2Scripts.server.container.terminal_adapter import TerminalAdapter
 from SwAe2Scripts.common import drag_allocation as DragAllocation
 

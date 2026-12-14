@@ -50,7 +50,7 @@ terminal_ui_path = "SwAe2Scripts.client.terminal.terminal_screen.Ae2TerminalUI"
 terminal_ui_def = "sw_ae2_terminal.main"
 
 drive_ui_name = "Ae2DriveUI"
-drive_ui_path = "SwAe2Scripts.client.terminal.drive_screen.Ae2DriveUI"
+drive_ui_path = "SwAe2Scripts.features.drive.client.Ae2DriveUI"
 drive_ui_def = "sw_ae2_drive.main"
 
 # ---------------- 总线 ----------------
