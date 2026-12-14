@@ -8,10 +8,10 @@ mod_name = "SwAe2Mod"
 mod_version = "0.1.0"
 
 server_system_name = "ServerSystem"
-server_class_path = "SwAe2Scripts.server.system.ServerSystem"
+server_class_path = "SwAe2Scripts.Server.System.ServerSystem"
 
 client_system_name = "ClientSystem"
-client_class_path = "SwAe2Scripts.client.system.ClientSystem"
+client_class_path = "SwAe2Scripts.Client.System.ClientSystem"
 
 # ---------------- 方块 ----------------
 BLOCK_CABLE = "sw_ae2:me_cable"
@@ -46,11 +46,11 @@ BLOCK_TYPE = {
 
 # ---------------- UI ----------------
 terminal_ui_name = "Ae2TerminalUI"
-terminal_ui_path = "SwAe2Scripts.client.features.terminal.ui.TerminalUI"
+terminal_ui_path = "SwAe2Scripts.Client.Features.Terminal.UI.TerminalUI"
 terminal_ui_def = "sw_ae2_terminal.main"
 
 drive_ui_name = "Ae2DriveUI"
-drive_ui_path = "SwAe2Scripts.client.features.drive.ui.DriveUI"
+drive_ui_path = "SwAe2Scripts.Client.Features.Drive.UI.DriveUI"
 drive_ui_def = "sw_ae2_drive.main"
 
 # ---------------- 总线 ----------------

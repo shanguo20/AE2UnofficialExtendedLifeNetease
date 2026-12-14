@@ -9,9 +9,9 @@
 auto / drop / drop_held / take_mold / coalesce / select / drag_allocate 还在服务端
 系统里，这里先直接转过去 —— 第二步再逐个搬（select 和 drag 牵扯触屏手势，风险高）。
 """
-from SwAe2Scripts.common import config as Const
-from SwAe2Scripts.common import item_util as ItemUtil
-from SwAe2Scripts.server.container.slot_key import DragAllocation
+from SwAe2Scripts.Common import Config
+from SwAe2Scripts.Common import ItemUtil
+from SwAe2Scripts.Server.Container.SlotKey import DragAllocation
 
 
 class ContainerService(object):
@@ -512,7 +512,7 @@ class ContainerService(object):
         comp = self.server.getPlayerItemComp(playerId)
         info = comp.GetItemBasicInfo(ItemUtil.getItemName(itemDict),
                                      ItemUtil.getAuxValue(itemDict))
-        return info.get("maxStackSize", Const.MAX_STACK_SIZE) if info else Const.MAX_STACK_SIZE
+        return info.get("maxStackSize", Config.MAX_STACK_SIZE) if info else Config.MAX_STACK_SIZE
 
     def spawnToBagOrDrop(self, playerId, itemDict):
         """放进背包；满了就丢在脚下 —— 总比凭空消失好。"""

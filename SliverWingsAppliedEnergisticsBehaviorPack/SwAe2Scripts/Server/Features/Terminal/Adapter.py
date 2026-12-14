@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """终端适配器：terminal_grid 是网络虚拟物品列表。"""
-from SwAe2Scripts.server.container.adapter import ContainerAdapter
-from SwAe2Scripts.server.storage.container_io import ContainerIO
-from SwAe2Scripts.common import item_util
+from SwAe2Scripts.Server.Container.Adapter import ContainerAdapter
+from SwAe2Scripts.Server.Storage.ContainerIO import ContainerIO
+from SwAe2Scripts.Common import ItemUtil
 
 
 class TerminalAdapter(ContainerAdapter):
@@ -32,28 +32,28 @@ class TerminalAdapter(ContainerAdapter):
             rows = ContainerIO.indexToList(index)
             if 0 <= selected[1] < len(rows):
                 item = rows[selected[1]][0]
-                itemKey = item_util.keyOf(item)
+                itemKey = ItemUtil.keyOf(item)
                 return itemKey, index.get(itemKey)
         return None, None
 
     def network(self):
-        import SwAe2Scripts.server.network.graph as graph
-        return graph.MENetwork.netAt(self.dimension, self.blockPos)
+        import SwAe2Scripts.Server.Network.Graph as Graph
+        return Graph.MENetwork.netAt(self.dimension, self.blockPos)
 
     def readCell(self, slot):
         itemKey, row = self.getCurrentRow()
         self.lastItemKey = itemKey
         held = self.server.held.get(self.playerId)
-        if held and itemKey and item_util.keyOf(held["item"]) != itemKey:
+        if held and itemKey and ItemUtil.keyOf(held["item"]) != itemKey:
             return None
         if not row:
             return None
-        item = item_util.cleanItem(row["item"])
+        item = ItemUtil.cleanItem(row["item"])
         item["count"] = row["count"]
         return item
 
     def writeCell(self, slot, item):
-        itemKey = item_util.keyOf(item) if item else self.getActionArgs().get("itemKey") or self.lastItemKey
+        itemKey = ItemUtil.keyOf(item) if item else self.getActionArgs().get("itemKey") or self.lastItemKey
         if not itemKey:
             return
         network = self.network()
@@ -61,11 +61,11 @@ class TerminalAdapter(ContainerAdapter):
             return
         row = ContainerIO.buildIndex(network).get(itemKey)
         current = row["count"] if row else 0
-        target = item_util.countOf(item) if item else 0
+        target = ItemUtil.countOf(item) if item else 0
         if target < current:
             ContainerIO.takeFromNetwork(network, itemKey, current - target)
         elif target > current and item:
-            delta = item_util.cleanItem(item)
+            delta = ItemUtil.cleanItem(item)
             delta["count"] = target - current
             ContainerIO.putIntoNetwork(network, delta)
 

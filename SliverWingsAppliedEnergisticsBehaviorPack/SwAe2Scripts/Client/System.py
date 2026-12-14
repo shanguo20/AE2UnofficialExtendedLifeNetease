@@ -2,10 +2,10 @@
 """SwAe2 客户端：注册终端 UI、维护背包快照、转发服务端数据。"""
 import mod.client.extraClientApi as clientApi
 
-from SwAe2Scripts.common import config
-from SwAe2Scripts.client.features.terminal.ui import TerminalUI
-from SwAe2Scripts.client.features.drive.ui import DriveUI
-from SwAe2Scripts.client.features.drive.entity import DriveEntityRenderer
+from SwAe2Scripts.Common import Config
+from SwAe2Scripts.Client.Features.Terminal.UI import TerminalUI
+from SwAe2Scripts.Client.Features.Drive.UI import DriveUI
+from SwAe2Scripts.Client.Features.Drive.EntityRenderer import DriveEntityRenderer
 
 ClientSystemBase = clientApi.GetClientSystemCls()
 
@@ -25,15 +25,15 @@ class ClientSystem(ClientSystemBase):
         sys = clientApi.GetEngineSystemName()
         self.ListenForEvent(ns, sys, "UiInitFinished", self, self.OnUiInitFinished)
         self.ListenForEvent(ns, sys, "InventoryItemChangedClientEvent", self, self.OnInventoryChanged)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2OpenTerminal", self, self.OnOpenTerminal)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2TerminalData", self, self.OnTerminalData)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2OpenDrive", self, self.OnOpenDrive)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2DriveData", self, self.OnDriveData)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2HeldChanged", self, self.OnHeldChanged)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2SelectedChanged", self, self.OnSelectedChanged)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2BagChanged", self, self.OnBagChanged)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2OpenTerminal", self, self.OnOpenTerminal)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2TerminalData", self, self.OnTerminalData)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2OpenDrive", self, self.OnOpenDrive)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2DriveData", self, self.OnDriveData)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2HeldChanged", self, self.OnHeldChanged)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2SelectedChanged", self, self.OnSelectedChanged)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2BagChanged", self, self.OnBagChanged)
         self.ListenForEvent(ns, sys, "ModBlockEntityLoadedClientEvent", self, self.OnDriveEntityLoaded)
-        self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2DriveVisual", self, self.OnDriveVisual)
+        self.ListenForEvent(Config.mod_name, Config.server_system_name, "Ae2DriveVisual", self, self.OnDriveVisual)
         self.ListenForEvent(ns, sys, "ModBlockEntityRemoveClientEvent", self, self.OnDriveEntityRemove)
 
 
@@ -47,8 +47,8 @@ class ClientSystem(ClientSystemBase):
         self.driveEntity.onRemove(args)
 
     def OnUiInitFinished(self, args):
-        clientApi.RegisterUI(config.mod_name, config.terminal_ui_name, config.terminal_ui_path, config.terminal_ui_def)
-        clientApi.RegisterUI(config.mod_name, config.drive_ui_name, config.drive_ui_path, config.drive_ui_def)
+        clientApi.RegisterUI(Config.mod_name, Config.terminal_ui_name, Config.terminal_ui_path, Config.terminal_ui_def)
+        clientApi.RegisterUI(Config.mod_name, Config.drive_ui_name, Config.drive_ui_path, Config.drive_ui_def)
 
     def refreshInventory(self):
         try:
@@ -78,7 +78,7 @@ class ClientSystem(ClientSystemBase):
     def OnOpenTerminal(self, args):
         self.refreshInventory()
         try:
-            clientApi.PushScreen(config.mod_name, config.terminal_ui_name, {
+            clientApi.PushScreen(Config.mod_name, Config.terminal_ui_name, {
                 "isHud": 1,
                 "clientSystem": self,
                 "pos": args.get("pos"),
@@ -97,7 +97,7 @@ class ClientSystem(ClientSystemBase):
     def OnOpenDrive(self, args):
         self.refreshInventory()
         try:
-            clientApi.PushScreen(config.mod_name, config.drive_ui_name, {
+            clientApi.PushScreen(Config.mod_name, Config.drive_ui_name, {
                 "isHud": 1,
                 "clientSystem": self,
                 "pos": args.get("pos"),

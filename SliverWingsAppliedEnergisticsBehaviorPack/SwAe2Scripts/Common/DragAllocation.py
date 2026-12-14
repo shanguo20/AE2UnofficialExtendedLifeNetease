@@ -16,7 +16,7 @@
   · 快捷栏  原版索引 -> "h<索引>"    例如 "h0"
 """
 
-from SwAe2Scripts.common.item_util import getCount, isSameItem
+from SwAe2Scripts.Common.ItemUtil import getCount, isSameItem
 
 # 集合名 -> 炉内槽位组的起始序号。
 # ⚠️ 这几个数字必须与 Const.SMELTER 的 materialSlots / fuelSlots / moldSlots 首项一致。

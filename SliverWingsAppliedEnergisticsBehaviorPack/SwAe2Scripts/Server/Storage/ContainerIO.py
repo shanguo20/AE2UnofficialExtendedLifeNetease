@@ -10,9 +10,9 @@ try:
 except NameError:
     text_type = str
 
-from SwAe2Scripts.common import config, item_util as ItemUtil, cell_util
+from SwAe2Scripts.Common import Config, ItemUtil, CellUtil
 
-DIRECTIONS = config.DIRECTIONS
+DIRECTIONS = Config.DIRECTIONS
 
 
 class ContainerIO(object):
@@ -54,7 +54,7 @@ class ContainerIO(object):
         if not block:
             return False
         name = block.get("name")
-        if name in config.CONTAINER_BLOCKS:
+        if name in Config.CONTAINER_BLOCKS:
             return True
         return ContainerIO.containerSize(position, dimension) > 0
 
@@ -195,9 +195,9 @@ class ContainerIO(object):
         for drivePos in ContainerIO.networkDrives(network):
             cells = ContainerIO.readDriveCells(drivePos, dimension)
             for cellIndex, cell in enumerate(cells):
-                if not cell_util.isCell(cell):
+                if not CellUtil.isCell(cell):
                     continue
-                data = cell_util.load(cell)
+                data = CellUtil.load(cell)
                 for entry in data.get("items", []):
                     count = int(entry.get("count") or 0)
                     if count <= 0:
@@ -264,13 +264,13 @@ class ContainerIO(object):
             elif kind == "cell":
                 drivePos, cellIndex = source[1], source[2]
                 cells = ContainerIO.readDriveCells(drivePos, dimension)
-                if cellIndex >= len(cells) or not cell_util.isCell(cells[cellIndex]):
+                if cellIndex >= len(cells) or not CellUtil.isCell(cells[cellIndex]):
                     continue
-                data = cell_util.load(cells[cellIndex])
-                out, move = cell_util.take(data, itemKey, want - taken)
+                data = CellUtil.load(cells[cellIndex])
+                out, move = CellUtil.take(data, itemKey, want - taken)
                 if move <= 0:
                     continue
-                cells[cellIndex] = cell_util.save(cells[cellIndex], data, ContainerIO.itemDisplayName)
+                cells[cellIndex] = CellUtil.save(cells[cellIndex], data, ContainerIO.itemDisplayName)
                 if not ContainerIO.writeDriveCells(drivePos, dimension, cells):
                     continue
                 if ContainerIO.driveChanged:
@@ -324,13 +324,13 @@ class ContainerIO(object):
             for index, cell in enumerate(cells):
                 if remain <= 0:
                     break
-                if not cell_util.isCell(cell):
+                if not CellUtil.isCell(cell):
                     continue
-                data = cell_util.load(cell)
-                moved = cell_util.add(data, item, remain)
+                data = CellUtil.load(cell)
+                moved = CellUtil.add(data, item, remain)
                 if moved <= 0:
                     continue
-                cells[index] = cell_util.save(cell, data, ContainerIO.itemDisplayName)
+                cells[index] = CellUtil.save(cell, data, ContainerIO.itemDisplayName)
                 changed = True
                 remain -= moved
                 movedTotal += moved

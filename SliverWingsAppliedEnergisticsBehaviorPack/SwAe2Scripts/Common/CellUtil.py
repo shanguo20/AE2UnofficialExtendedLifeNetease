@@ -13,7 +13,7 @@ except NameError:
     text_type = str
     string_types = (str, bytes)
 
-from SwAe2Scripts.common import item_util
+from SwAe2Scripts.Common import ItemUtil
 
 CELL_1K = "sw_ae2:item_storage_cell_1k"
 CELL_4K = "sw_ae2:item_storage_cell_4k"
@@ -25,11 +25,11 @@ CELL_INFO = {
 
 
 def isCell(item):
-    return bool(item) and item_util.nameOf(item) in CELL_INFO
+    return bool(item) and ItemUtil.nameOf(item) in CELL_INFO
 
 
 def infoOf(item):
-    return CELL_INFO.get(item_util.nameOf(item), (0, 0, 0))
+    return CELL_INFO.get(ItemUtil.nameOf(item), (0, 0, 0))
 
 
 def emptyData(item):
@@ -146,7 +146,7 @@ def typesOf(data):
 
 def findEntry(data, key):
     for entry in data.get("items", []):
-        if item_util.keyOf(entry) == key:
+        if ItemUtil.keyOf(entry) == key:
             return entry
     return None
 
@@ -155,7 +155,7 @@ def add(data, item, limit):
     """往元件里加，返回实际加进去的数量。"""
     if not item or limit <= 0:
         return 0
-    key = item_util.keyOf(item)
+    key = ItemUtil.keyOf(item)
     entry = findEntry(data, key)
     bytesMax = int(data.get("bytesMax") or 0)
     if entry is not None:
@@ -171,7 +171,7 @@ def add(data, item, limit):
     bytesPerType = int(data.get("bytesPerType") or 8)
     if usedBytes(data) + bytesPerType + (limit + 7) // 8 > bytesMax:
         return 0
-    newEntry = item_util.cleanItem(item)
+    newEntry = ItemUtil.cleanItem(item)
     newEntry["count"] = limit
     data.setdefault("items", []).append(newEntry)
     return limit
@@ -188,7 +188,7 @@ def take(data, key, want):
     move = min(want, have)
     if move <= 0:
         return None, 0
-    out = item_util.cleanItem(entry)
+    out = ItemUtil.cleanItem(entry)
     out["count"] = move
     left = have - move
     if left > 0:
@@ -201,7 +201,7 @@ def take(data, key, want):
 def listItems(data):
     result = []
     for entry in data.get("items", []):
-        item = item_util.cleanItem(entry)
-        if item and item_util.countOf(item) > 0:
+        item = ItemUtil.cleanItem(entry)
+        if item and ItemUtil.countOf(item) > 0:
             result.append(item)
     return result

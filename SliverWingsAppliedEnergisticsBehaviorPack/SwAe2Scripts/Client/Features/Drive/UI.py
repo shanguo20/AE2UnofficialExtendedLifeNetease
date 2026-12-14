@@ -4,9 +4,9 @@ import time
 
 import mod.client.extraClientApi as clientApi
 
-from SwAe2Scripts.common import item_util as ItemUtil
-from SwAe2Scripts.common import drag_allocation as DragAllocation
-from SwAe2Scripts.common import cell_util
+from SwAe2Scripts.Common import ItemUtil
+from SwAe2Scripts.Common import DragAllocation
+from SwAe2Scripts.Common import CellUtil
 
 ViewBinder = clientApi.GetViewBinderCls()
 ScreenNode = clientApi.GetScreenNodeCls()
@@ -295,7 +295,7 @@ class DriveUI(ScreenNode):
         for data in self.dragSlots:
             if data["collectionName"] == collection and data["collectionIndex"] == index:
                 return
-        if collection == DRIVE_COLLECTION and not cell_util.isCell(self.dragSnapshot["item"]):
+        if collection == DRIVE_COLLECTION and not CellUtil.isCell(self.dragSnapshot["item"]):
             return
         item = self._itemAt(collection, index)
         if item is not None and not ItemUtil.sameItem(item, self.dragSnapshot["item"]):
@@ -446,7 +446,7 @@ class DriveUI(ScreenNode):
                 "item": sourceItem,
                 "baseCount": ItemUtil.countOf(sourceItem),
             }]
-        if collection == DRIVE_COLLECTION and not cell_util.isCell(self.dragSnapshot["item"]):
+        if collection == DRIVE_COLLECTION and not CellUtil.isCell(self.dragSnapshot["item"]):
             return
         if item is not None and not ItemUtil.sameItem(item, self.dragSnapshot["item"]):
             return

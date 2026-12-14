@@ -6,7 +6,7 @@
   · 附属包方块：方块实体写同样的 type，或以后加方块标签
   · 按面：方块实体可选 network_faces（6 位掩码），缺省六面都连
 """
-from SwAe2Scripts.common import config
+from SwAe2Scripts.Common import Config
 
 FACE_DOWN = 0
 FACE_UP = 1
@@ -61,7 +61,7 @@ class NetworkRegistry(object):
         data = NetworkRegistry.dataOf(dim, pos)
         if data is not None:
             try:
-                if data["type"] in config.ME_TYPES:
+                if data["type"] in Config.ME_TYPES:
                     return True
             except Exception:
                 pass
@@ -73,7 +73,7 @@ class NetworkRegistry(object):
             return False
         if not block:
             return False
-        return block.get("name") in config.ME_BLOCKS
+        return block.get("name") in Config.ME_BLOCKS
 
     @staticmethod
     def faceMask(dim, pos):

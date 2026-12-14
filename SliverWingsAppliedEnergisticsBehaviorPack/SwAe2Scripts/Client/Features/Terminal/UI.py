@@ -4,8 +4,8 @@ import time
 
 import mod.client.extraClientApi as clientApi
 
-from SwAe2Scripts.common import config, item_util as ItemUtil
-from SwAe2Scripts.common import drag_allocation as DragAllocation
+from SwAe2Scripts.Common import Config, ItemUtil
+from SwAe2Scripts.Common import DragAllocation
 
 ViewBinder = clientApi.GetViewBinderCls()
 ScreenNode = clientApi.GetScreenNodeCls()

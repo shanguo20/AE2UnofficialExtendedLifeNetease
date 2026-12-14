@@ -3,10 +3,10 @@ from mod.common.mod import Mod
 import mod.client.extraClientApi as clientApi
 import mod.server.extraServerApi as serverApi
 
-from SwAe2Scripts.common import config
+from SwAe2Scripts.Common import Config
 
 
-@Mod.Binding(name=config.mod_name, version=config.mod_version)
+@Mod.Binding(name=Config.mod_name, version=Config.mod_version)
 class SwMod(object):
 
     def __init__(self):
@@ -14,8 +14,8 @@ class SwMod(object):
 
     @Mod.InitServer()
     def initServer(self):
-        serverApi.RegisterSystem(config.mod_name, config.server_system_name, config.server_class_path)
+        serverApi.RegisterSystem(Config.mod_name, Config.server_system_name, Config.server_class_path)
 
     @Mod.InitClient()
     def initClient(self):
-        clientApi.RegisterSystem(config.mod_name, config.client_system_name, config.client_class_path)
+        clientApi.RegisterSystem(Config.mod_name, Config.client_system_name, Config.client_class_path)

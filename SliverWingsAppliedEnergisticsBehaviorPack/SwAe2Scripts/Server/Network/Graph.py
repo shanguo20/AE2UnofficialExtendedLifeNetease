@@ -6,12 +6,12 @@
   · 下次访问脏网时，从剩余方块 BFS 拆成若干连通块
   · networkOf 缓存 (dimension, x, y, z) -> networkId
 """
-from SwAe2Scripts.common import config
-from SwAe2Scripts.common.network_registry import NetworkRegistry
+from SwAe2Scripts.Common import Config
+from SwAe2Scripts.Common.NetworkRegistry import NetworkRegistry
 
-DIRECTIONS = config.DIRECTIONS
-ME_TYPES = (config.TYPE_CABLE, config.TYPE_CONTROLLER, config.TYPE_DRIVE,
-            config.TYPE_TERMINAL, config.TYPE_IMPORT, config.TYPE_EXPORT, config.TYPE_STORAGE)
+DIRECTIONS = Config.DIRECTIONS
+ME_TYPES = (Config.TYPE_CABLE, Config.TYPE_CONTROLLER, Config.TYPE_DRIVE,
+            Config.TYPE_TERMINAL, Config.TYPE_IMPORT, Config.TYPE_EXPORT, Config.TYPE_STORAGE)
 
 
 class MENetwork(object):
@@ -68,7 +68,7 @@ class MENetwork(object):
             return None
         if not block:
             return None
-        blockType = config.BLOCK_TYPE.get(block.get("name"))
+        blockType = Config.BLOCK_TYPE.get(block.get("name"))
         if blockType:
             try:
                 data["type"] = blockType
@@ -103,17 +103,17 @@ class MENetwork(object):
             if blockType not in ME_TYPES:
                 continue
             network["blocks"].add(position)
-            if blockType == config.TYPE_STORAGE:
+            if blockType == Config.TYPE_STORAGE:
                 network["storages"].add(position)
-            elif blockType == config.TYPE_IMPORT:
+            elif blockType == Config.TYPE_IMPORT:
                 network["imports"].add(position)
-            elif blockType == config.TYPE_EXPORT:
+            elif blockType == Config.TYPE_EXPORT:
                 network["exports"].add(position)
-            elif blockType == config.TYPE_TERMINAL:
+            elif blockType == Config.TYPE_TERMINAL:
                 network["terminals"].add(position)
-            elif blockType == config.TYPE_CONTROLLER:
+            elif blockType == Config.TYPE_CONTROLLER:
                 network["controllers"].add(position)
-            elif blockType == config.TYPE_DRIVE:
+            elif blockType == Config.TYPE_DRIVE:
                 network["drives"].add(position)
             for offsetX, offsetY, offsetZ in DIRECTIONS:
                 face = NetworkRegistry.faceOfOffset(offsetX, offsetY, offsetZ)
