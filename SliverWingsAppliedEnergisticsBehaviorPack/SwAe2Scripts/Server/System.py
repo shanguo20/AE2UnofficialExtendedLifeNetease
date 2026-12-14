@@ -193,6 +193,7 @@ class ServerSystem(ServerSystemBase):
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2PutItem", self, self.OnPutItem)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2Close", self, self.OnClose)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DriveRequest", self, self.OnDriveRequest)
+        self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DriveVisualRequest", self, self.OnDriveVisualRequest)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DrivePut", self, self.OnDrivePut)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DriveTake", self, self.OnDriveTake)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2SlotAction", self, self.OnSlotAction)
@@ -475,7 +476,7 @@ class ServerSystem(ServerSystemBase):
                 self.tip(playerId, "网络设备 %d，存储总线 %d；连接位 %s" % (
                     len(net["blocks"]), len(net["storages"]), bits))
 
-    def updateDriveStates(self, pos, dim):
+    def updateDriveStates(self, pos, dim, forceNotify=False):
         data = self.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
         if data is None:
             return
@@ -507,7 +508,7 @@ class ServerSystem(ServerSystemBase):
             slotLevels.append(str(level))
         typeText = ",".join(slotTypes)
         levelText = ",".join(slotLevels)
-        if data["slot_types"] == typeText and data["slot_levels"] == levelText:
+        if data["slot_types"] == typeText and data["slot_levels"] == levelText and not forceNotify:
             return
         data["slot_types"] = typeText
         data["slot_levels"] = levelText
@@ -524,8 +525,12 @@ class ServerSystem(ServerSystemBase):
             out.append(ItemUtil.cleanItem(cell) if cell and CellUtil.isCell(cell) else None)
         return out
 
+    def OnDriveVisualRequest(self, args):
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        self.updateDriveStates(pos, args.get("dim"), True)
+
     def sendDriveData(self, playerId, pos, dim):
-        self.updateDriveStates(pos, dim)
+        self.updateDriveStates(pos, dim, True)
         held = self.held.get(playerId)
         self.NotifyToClient(playerId, "Ae2DriveData", {
             "cells": self.driveCellsForUI(pos, dim),

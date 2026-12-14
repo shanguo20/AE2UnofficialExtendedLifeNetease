@@ -7,8 +7,9 @@ DRIVE_BLOCK = "sw_ae2:drive"
 
 class DriveEntityRenderer(object):
 
-    def __init__(self, levelId):
+    def __init__(self, levelId, clientSystem):
         self.levelId = levelId
+        self.clientSystem = clientSystem
         componentFactory = clientApi.GetEngineCompFactory()
         self.blockInfoComponent = componentFactory.CreateBlockInfo(levelId)
         self.gameComponent = componentFactory.CreateGame(levelId)
@@ -22,6 +23,8 @@ class DriveEntityRenderer(object):
         print("[DriveRenderer] loaded pos=%r" % (position,))
         self.variableCache.pop(position, None)
         self.retryCount.pop(position, None)
+        dimension = self.gameComponent.GetCurrentDimension()
+        self.clientSystem.NotifyToServer("Ae2DriveVisualRequest", {"pos": position, "dim": dimension})
         for delay in (0.05, 0.25, 0.7, 1.4):
             self.gameComponent.AddTimer(delay, lambda: self.refresh(position))
 

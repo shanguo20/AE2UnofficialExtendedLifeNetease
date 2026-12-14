@@ -18,7 +18,7 @@ class ClientSystem(ClientSystemBase):
         self.compFactory = clientApi.GetEngineCompFactory()
         self.inventory = [None] * 36
         self.inventoryDirty = False
-        self.driveEntity = DriveEntityRenderer(self.levelId)
+        self.driveEntity = DriveEntityRenderer(self.levelId, self)
         self.refreshInventory()
 
         ns = clientApi.GetEngineNamespace()
