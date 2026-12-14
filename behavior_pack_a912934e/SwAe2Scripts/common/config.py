@@ -46,11 +46,11 @@ BLOCK_TYPE = {
 
 # ---------------- UI ----------------
 terminal_ui_name = "Ae2TerminalUI"
-terminal_ui_path = "SwAe2Scripts.features.terminal.client.Ae2TerminalUI"
+terminal_ui_path = "SwAe2Scripts.client.features.terminal.ui.Ae2TerminalUI"
 terminal_ui_def = "sw_ae2_terminal.main"
 
 drive_ui_name = "Ae2DriveUI"
-drive_ui_path = "SwAe2Scripts.features.drive.client.Ae2DriveUI"
+drive_ui_path = "SwAe2Scripts.client.features.drive.ui.Ae2DriveUI"
 drive_ui_def = "sw_ae2_drive.main"
 
 # ---------------- 总线 ----------------

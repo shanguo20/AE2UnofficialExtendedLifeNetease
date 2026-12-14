@@ -3,8 +3,8 @@
 import mod.client.extraClientApi as clientApi
 
 from SwAe2Scripts.common import config
-from SwAe2Scripts.features.terminal.client import Ae2TerminalUI
-from SwAe2Scripts.features.drive.client import Ae2DriveUI
+from SwAe2Scripts.client.features.terminal.ui import Ae2TerminalUI
+from SwAe2Scripts.client.features.drive.ui import Ae2DriveUI
 
 ClientSystem = clientApi.GetClientSystemCls()
 
