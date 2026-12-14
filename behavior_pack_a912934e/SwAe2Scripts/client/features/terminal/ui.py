@@ -26,11 +26,11 @@ class Ae2TerminalUI(ScreenNode):
         ScreenNode.__init__(self, namespace, name, param)
         param = param or {}
         self.clientSystem = param.get("clientSystem")
-        self.pos = tuple(param.get("pos") or (0, 0, 0))
-        self.dim = param.get("dim")
-        self.itemComp = clientApi.GetEngineCompFactory().CreateItem(clientApi.GetLevelId())
+        self.position = tuple(param.get("pos") or (0, 0, 0))
+        self.dimension = param.get("dim")
+        self.itemComponent = clientApi.GetEngineCompFactory().CreateItem(clientApi.GetLevelId())
 
-        self.allItems = []
+        self.allNetworkItems = []
         self.items = []
         self.searchText = ""
         self.sortType = 0
@@ -64,17 +64,17 @@ class Ae2TerminalUI(ScreenNode):
             self.UpdateScreen()
 
     def Destroy(self):
-        self.clientSystem.NotifyToServer("Ae2Close", {"pos": self.pos, "dim": self.dim})
+        self.clientSystem.NotifyToServer("Ae2Close", {"pos": self.position, "dim": self.dimension})
 
     @ViewBinder.binding(ViewBinder.BF_ButtonClickUp, "button.close")
     def onCloseButton(self, args):
         clientApi.PopScreen()
 
     def requestData(self):
-        self.clientSystem.NotifyToServer("Ae2RequestData", {"pos": self.pos, "dim": self.dim})
+        self.clientSystem.NotifyToServer("Ae2RequestData", {"pos": self.position, "dim": self.dimension})
 
     def setItems(self, items):
-        self.allItems = items or []
+        self.allNetworkItems = items or []
         self.applyFilter()
         self.UpdateScreen()
 
@@ -109,7 +109,7 @@ class Ae2TerminalUI(ScreenNode):
     def applyFilter(self):
         text = (self.searchText or "").strip().lower()
         rows = []
-        for row in self.allItems:
+        for row in self.allNetworkItems:
             item = row[0]
             if text:
                 hay = (Ae2Util.nameOf(item) + " " + self.hoverTextOf(item)).lower()
@@ -211,8 +211,8 @@ class Ae2TerminalUI(ScreenNode):
         self.clientSystem.NotifyToServer("Ae2SlotAction", {
             "action": "deposit",
             "playerId": clientApi.GetLocalPlayerId(),
-            "blockPos": self.pos,
-            "dimension": self.dim,
+            "blockPos": self.position,
+            "dimension": self.dimension,
         })
 
     def sendSelect(self, collection, index):
@@ -224,8 +224,8 @@ class Ae2TerminalUI(ScreenNode):
             "collectionName": collection,
             "collectionIndex": index,
             "playerId": clientApi.GetLocalPlayerId(),
-            "blockPos": self.pos,
-            "dimension": self.dim,
+            "blockPos": self.position,
+            "dimension": self.dimension,
             "blockName": "sw_ae2:item_terminal",
         }
         if collection == NETWORK_COLLECTION and 0 <= index < len(self.items):
@@ -240,8 +240,8 @@ class Ae2TerminalUI(ScreenNode):
             "collectionName": collection,
             "collectionIndex": index,
             "playerId": clientApi.GetLocalPlayerId(),
-            "blockPos": self.pos,
-            "dimension": self.dim,
+            "blockPos": self.position,
+            "dimension": self.dimension,
             "blockName": "sw_ae2:item_terminal",
         }
         if collection == NETWORK_COLLECTION and index is not None and 0 <= index < len(self.items):
@@ -405,8 +405,8 @@ class Ae2TerminalUI(ScreenNode):
             "collectionName": collection,
             "collectionIndex": index,
             "playerId": clientApi.GetLocalPlayerId(),
-            "blockPos": self.pos,
-            "dimension": self.dim,
+            "blockPos": self.position,
+            "dimension": self.dimension,
             "blockName": "sw_ae2:item_terminal",
         }
         if collection == NETWORK_COLLECTION:
@@ -468,7 +468,7 @@ class Ae2TerminalUI(ScreenNode):
         if not item:
             return 0
         try:
-            info = self.itemComp.GetItemBasicInfo(
+            info = self.itemComponent.GetItemBasicInfo(
                 Ae2Util.nameOf(item), Ae2Util.auxOf(item), Ae2Util.isEnchanted(item))
             return info.get("id_aux") or 0
         except Exception:
@@ -708,7 +708,7 @@ class Ae2TerminalUI(ScreenNode):
         if not item:
             return 0
         try:
-            info = self.itemComp.GetItemBasicInfo(
+            info = self.itemComponent.GetItemBasicInfo(
                 Ae2Util.nameOf(item), Ae2Util.auxOf(item), Ae2Util.isEnchanted(item))
             return info.get("id_aux") or 0
         except Exception:
@@ -724,7 +724,7 @@ class Ae2TerminalUI(ScreenNode):
         if not item:
             return ""
         try:
-            text = self.itemComp.GetItemFormattedHoverText(
+            text = self.itemComponent.GetItemFormattedHoverText(
                 Ae2Util.nameOf(item), Ae2Util.auxOf(item), True, item.get("userData"))
             return (text or "").replace(":hollow_star:", "").replace(":solid_star:", "")
         except Exception:
@@ -737,7 +737,7 @@ class Ae2TerminalUI(ScreenNode):
             dur = int(item.get("durability") or 0)
             if dur == 0:
                 return False
-            maxDur = int(self.itemComp.GetItemBasicInfo(
+            maxDur = int(self.itemComponent.GetItemBasicInfo(
                 Ae2Util.nameOf(item), Ae2Util.auxOf(item)).get("maxDurability") or 0)
             return maxDur > 0 and dur < maxDur
         except Exception:
@@ -747,7 +747,7 @@ class Ae2TerminalUI(ScreenNode):
         if not item:
             return 0
         try:
-            return int(self.itemComp.GetItemBasicInfo(
+            return int(self.itemComponent.GetItemBasicInfo(
                 Ae2Util.nameOf(item), Ae2Util.auxOf(item)).get("maxDurability") or 0)
         except Exception:
             return 0

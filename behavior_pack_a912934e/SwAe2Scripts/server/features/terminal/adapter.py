@@ -3,38 +3,37 @@
 from SwAe2Scripts.server.container.adapter import ContainerAdapter
 from SwAe2Scripts.server.storage.container_io import Ae2Container
 from SwAe2Scripts.common import item_util
-from mod_log import logger
 
 
-class TerminalAdapter(ContainerAdapter):
+class Ae2TerminalAdapter(ContainerAdapter):
 
     def __init__(self, serverSystem, playerId, blockPos, dimension, blockName):
         ContainerAdapter.__init__(self, serverSystem, playerId, blockPos, dimension, blockName)
-        self.lastKey = None
+        self.lastItemKey = None
 
     def getSlotByCollection(self, collectionName, collectionIndex):
         if collectionName == "terminal_grid":
             return int(collectionIndex)
         return None
 
-    def _args(self):
+    def getActionArgs(self):
         return self.server.lastSlotArgs.get(self.playerId) or {}
 
-    def _currentRow(self):
-        key = self._args().get("itemKey")
-        net = self.network()
-        if net is None:
+    def getCurrentRow(self):
+        itemKey = self.getActionArgs().get("itemKey")
+        network = self.network()
+        if network is None:
             return None, None
-        index = Ae2Container.buildIndex(net)
-        if key:
-            return key, index.get(key)
+        index = Ae2Container.buildIndex(network)
+        if itemKey:
+            return itemKey, index.get(itemKey)
         selected = self.server.selected.get(self.playerId)
         if selected and selected[0] == "terminal_grid":
             rows = Ae2Container.indexToList(index)
             if 0 <= selected[1] < len(rows):
                 item = rows[selected[1]][0]
-                key = item_util.keyOf(item)
-                return key, index.get(key)
+                itemKey = item_util.keyOf(item)
+                return itemKey, index.get(itemKey)
         return None, None
 
     def network(self):
@@ -42,12 +41,11 @@ class TerminalAdapter(ContainerAdapter):
         return graph.MENetwork.netAt(self.dimension, self.blockPos)
 
     def readCell(self, slot):
-        key, row = self._currentRow()
-        self.lastKey = key
+        itemKey, row = self.getCurrentRow()
+        self.lastItemKey = itemKey
         held = self.server.held.get(self.playerId)
-        if held and key and item_util.keyOf(held["item"]) != key:
+        if held and itemKey and item_util.keyOf(held["item"]) != itemKey:
             return None
-        logger.info("[SwAe2Term] read key=%r row=%r" % (key, bool(row)))
         if not row:
             return None
         item = item_util.cleanItem(row["item"])
@@ -55,22 +53,21 @@ class TerminalAdapter(ContainerAdapter):
         return item
 
     def writeCell(self, slot, item):
-        key = item_util.keyOf(item) if item else self._args().get("itemKey") or self.lastKey
-        if not key:
+        itemKey = item_util.keyOf(item) if item else self.getActionArgs().get("itemKey") or self.lastItemKey
+        if not itemKey:
             return
-        net = self.network()
-        if net is None:
+        network = self.network()
+        if network is None:
             return
-        row = Ae2Container.buildIndex(net).get(key)
+        row = Ae2Container.buildIndex(network).get(itemKey)
         current = row["count"] if row else 0
         target = item_util.countOf(item) if item else 0
-        logger.info("[SwAe2Term] write key=%r current=%r target=%r" % (key, current, target))
         if target < current:
-            Ae2Container.takeFromNetwork(net, key, current - target)
+            Ae2Container.takeFromNetwork(network, itemKey, current - target)
         elif target > current and item:
             delta = item_util.cleanItem(item)
             delta["count"] = target - current
-            Ae2Container.putIntoNetwork(net, delta)
+            Ae2Container.putIntoNetwork(network, delta)
 
     def canPut(self, slot, item):
         return True

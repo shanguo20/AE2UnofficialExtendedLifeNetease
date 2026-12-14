@@ -12,7 +12,7 @@ from SwAe2Scripts.server.network.graph import MENetwork
 from SwAe2Scripts.common.network_registry import NetworkRegistry, FACE_DIR
 from SwAe2Scripts.server.container.service import ContainerService
 from SwAe2Scripts.server.features.drive.adapter import DriveAdapter
-from SwAe2Scripts.server.features.terminal.adapter import TerminalAdapter
+from SwAe2Scripts.server.features.terminal.adapter import Ae2TerminalAdapter
 from SwAe2Scripts.common import drag_allocation as DragAllocation
 
 ServerSystem = serverApi.GetServerSystemCls()
@@ -161,7 +161,7 @@ class Ae2ServerSystem(ServerSystem):
         self.smelterUi = self.uiBridge
         self.containerService = ContainerService(self)
         self.containerService.registerAdapter(config.BLOCK_DRIVE, DriveAdapter)
-        self.containerService.registerAdapter(config.BLOCK_TERMINAL, TerminalAdapter)
+        self.containerService.registerAdapter(config.BLOCK_TERMINAL, Ae2TerminalAdapter)
         self.viewers = {}
         self.driveViewers = set()
         self.useCooldown = {}
