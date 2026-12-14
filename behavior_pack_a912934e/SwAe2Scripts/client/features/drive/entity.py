@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+"""驱动器方块实体模型：把槽位数据转成 Molang 变量。"""
+import mod.client.extraClientApi as clientApi
+
+DRIVE_BLOCK = "sw_ae2:drive"
+
+
+class DriveEntityRenderer(object):
+
+    def __init__(self, levelId):
+        self.levelId = levelId
+        factory = clientApi.GetEngineCompFactory()
+        self.dataComp = factory.CreateBlockEntityData(levelId)
+        self.blockInfoComp = factory.CreateBlockInfo(levelId)
+        self.cache = {}
+
+    def onLoaded(self, args):
+        if args.get("blockName") != DRIVE_BLOCK:
+            return
+        self.apply(args.get("posX"), args.get("posY"), args.get("posZ"))
+
+    def onTick(self, args):
+        if args.get("blockName") != DRIVE_BLOCK:
+            return
+        self.apply(args.get("posX"), args.get("posY"), args.get("posZ"))
+
+    def onRemove(self, args):
+        if args.get("blockName") != DRIVE_BLOCK:
+            return
+        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        self.cache.pop(pos, None)
+
+    def apply(self, x, y, z):
+        pos = (x, y, z)
+        data = self.dataComp.GetBlockEntityData(pos)
+        if not data:
+            return
+        types = data["slot_types"] or ""
+        levels = data["slot_levels"] or ""
+        key = types + "|" + levels
+        if self.cache.get(pos) == key:
+            return
+        self.cache[pos] = key
+        typeList = types.split(",")
+        levelList = levels.split(",")
+        for i in range(10):
+            slotType = int(typeList[i]) if i < len(typeList) and typeList[i] else 0
+            level = int(levelList[i]) if i < len(levelList) and levelList[i] else 0
+            self.blockInfoComp.SetBlockEntityMolangValue(
+                pos, "variable.slot%d_type" % (i + 1), slotType)
+            self.blockInfoComp.SetBlockEntityMolangValue(
+                pos, "variable.slot%d_level" % (i + 1), level)

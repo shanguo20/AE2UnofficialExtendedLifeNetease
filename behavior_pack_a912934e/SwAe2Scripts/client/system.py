@@ -5,6 +5,7 @@ import mod.client.extraClientApi as clientApi
 from SwAe2Scripts.common import config
 from SwAe2Scripts.client.features.terminal.ui import Ae2TerminalUI
 from SwAe2Scripts.client.features.drive.ui import Ae2DriveUI
+from SwAe2Scripts.client.features.drive.entity import DriveEntityRenderer
 
 ClientSystem = clientApi.GetClientSystemCls()
 
@@ -17,6 +18,7 @@ class Ae2ClientSystem(ClientSystem):
         self.compFactory = clientApi.GetEngineCompFactory()
         self.inventory = [None] * 36
         self.inventoryDirty = False
+        self.driveEntity = DriveEntityRenderer(self.levelId)
         self.refreshInventory()
 
         ns = clientApi.GetEngineNamespace()
@@ -30,7 +32,19 @@ class Ae2ClientSystem(ClientSystem):
         self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2HeldChanged", self, self.OnHeldChanged)
         self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2SelectedChanged", self, self.OnSelectedChanged)
         self.ListenForEvent(config.mod_name, config.server_system_name, "Ae2BagChanged", self, self.OnBagChanged)
+        self.ListenForEvent(ns, sys, "ModBlockEntityTickClientEvent", self, self.OnDriveEntityTick)
+        self.ListenForEvent(ns, sys, "ModBlockEntityLoadedClientEvent", self, self.OnDriveEntityLoaded)
+        self.ListenForEvent(ns, sys, "ModBlockEntityRemoveClientEvent", self, self.OnDriveEntityRemove)
 
+
+    def OnDriveEntityTick(self, args):
+        self.driveEntity.onTick(args)
+
+    def OnDriveEntityLoaded(self, args):
+        self.driveEntity.onLoaded(args)
+
+    def OnDriveEntityRemove(self, args):
+        self.driveEntity.onRemove(args)
 
     def OnUiInitFinished(self, args):
         clientApi.RegisterUI(config.mod_name, config.terminal_ui_name, config.terminal_ui_path, config.terminal_ui_def)

@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sw_ae2:drive",
+      "materials": {
+        "default": "entity_alphatest",
+        "cell": "entity_alphatest",
+        "state_led": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/blocks/drive_cell"
+      },
+      "geometry": {
+        "default": "geometry.drive"
+      },
+      "render_controllers": [
+        "controller.render.drive"
+      ],
+      "scripts": {
+        "initialize": [
+          "variable.slot1_type = 0;",
+          "variable.slot1_level = 0;",
+          "variable.slot2_type = 0;",
+          "variable.slot2_level = 0;",
+          "variable.slot3_type = 0;",
+          "variable.slot3_level = 0;",
+          "variable.slot4_type = 0;",
+          "variable.slot4_level = 0;",
+          "variable.slot5_type = 0;",
+          "variable.slot5_level = 0;",
+          "variable.slot6_type = 0;",
+          "variable.slot6_level = 0;",
+          "variable.slot7_type = 0;",
+          "variable.slot7_level = 0;",
+          "variable.slot8_type = 0;",
+          "variable.slot8_level = 0;",
+          "variable.slot9_type = 0;",
+          "variable.slot9_level = 0;",
+          "variable.slot10_type = 0;",
+          "variable.slot10_level = 0;"
+        ]
+      }
+    }
+  }
+}

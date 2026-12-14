@@ -476,14 +476,38 @@ class Ae2ServerSystem(ServerSystem):
                     len(net["blocks"]), len(net["storages"]), bits))
 
     def updateDriveStates(self, pos, dim):
+        data = self.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+        if data is None:
+            return
         cells = Ae2Container.readDriveCells(pos, dim)
-        states = {}
+        slotTypes = []
+        slotLevels = []
         for i in range(10):
             cell = cells[i] if i < len(cells) else None
-            states["sw_ae2:slot_%d_filled" % (i + 1)] = bool(
-                cell and cell_util.isCell(cell))
-        states["sw_ae2:powered"] = True
-        self.blockStateComp.SetBlockStates(tuple(pos), states, dim)
+            slotType = 0
+            level = 0
+            if cell and cell_util.isCell(cell):
+                name = Ae2Util.nameOf(cell)
+                if name == cell_util.CELL_1K:
+                    slotType = 1
+                elif name == cell_util.CELL_4K:
+                    slotType = 2
+                elif "16k" in name:
+                    slotType = 3
+                elif "64k" in name:
+                    slotType = 4
+                info = cell_util.load(cell)
+                used = cell_util.usedBytes(info)
+                total = int(info.get("bytesMax") or 1)
+                if used <= 0:
+                    level = 1
+                else:
+                    level = 1 + min(3, (used * 3) // total)
+            slotTypes.append(str(slotType))
+            slotLevels.append(str(level))
+        data["slot_types"] = ",".join(slotTypes)
+        data["slot_levels"] = ",".join(slotLevels)
+        data["powered"] = 1
 
     def driveCellsForUI(self, pos, dim):
         cells = Ae2Container.readDriveCells(pos, dim)

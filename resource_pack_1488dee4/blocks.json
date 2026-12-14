@@ -59,6 +59,10 @@
     "sound": "metal"
   },
   "sw_ae2:drive": {
-    "sound": "metal"
+    "sound": "metal",
+    "client_entity": {
+      "identifier": "sw_ae2:drive",
+      "hand_model_use_client_entity": false
+    }
   }
 }
