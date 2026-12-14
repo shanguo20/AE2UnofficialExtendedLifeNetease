@@ -3,9 +3,8 @@
 import time
 
 import mod.client.extraClientApi as clientApi
-from mod_log import logger
 
-from SwAe2Scripts.common import config, item_util as Ae2Util
+from SwAe2Scripts.common import config, item_util as ItemUtil
 from SwAe2Scripts.common import drag_allocation as DragAllocation
 
 ViewBinder = clientApi.GetViewBinderCls()
@@ -20,7 +19,7 @@ SORT_BUTTON_PATH = ("/variables_button_mappings_and_controls/safezone_screen_mat
                     "inner_matrix/safezone_screen_panel/root_screen_panel/sort_button")
 
 
-class Ae2TerminalUI(ScreenNode):
+class TerminalUI(ScreenNode):
 
     def __init__(self, namespace, name, param):
         ScreenNode.__init__(self, namespace, name, param)
@@ -112,16 +111,16 @@ class Ae2TerminalUI(ScreenNode):
         for row in self.allNetworkItems:
             item = row[0]
             if text:
-                hay = (Ae2Util.nameOf(item) + " " + self.hoverTextOf(item)).lower()
+                hay = (ItemUtil.nameOf(item) + " " + self.hoverTextOf(item)).lower()
                 if text not in hay:
                     continue
             rows.append(row)
         if self.sortType == 0:
-            rows.sort(key=lambda x: (Ae2Util.nameOf(x[0]), Ae2Util.auxOf(x[0])))
+            rows.sort(key=lambda x: (ItemUtil.nameOf(x[0]), ItemUtil.auxOf(x[0])))
         elif self.sortType == 1:
             rows.sort(key=lambda x: -int(x[1]))
         else:
-            rows.sort(key=lambda x: (Ae2Util.nameOf(x[0]), Ae2Util.auxOf(x[0])), reverse=True)
+            rows.sort(key=lambda x: (ItemUtil.nameOf(x[0]), ItemUtil.auxOf(x[0])), reverse=True)
         self.items = rows
 
     # ==================== 槽位点击 ====================
@@ -229,7 +228,7 @@ class Ae2TerminalUI(ScreenNode):
             "blockName": "sw_ae2:item_terminal",
         }
         if collection == NETWORK_COLLECTION and 0 <= index < len(self.items):
-            payload["itemKey"] = Ae2Util.keyOf(self.items[index][0])
+            payload["itemKey"] = ItemUtil.keyOf(self.items[index][0])
         self.clientSystem.NotifyToServer("Ae2SlotAction", payload)
 
     def sendAction(self, action, args, count=None, extra=None):
@@ -245,7 +244,7 @@ class Ae2TerminalUI(ScreenNode):
             "blockName": "sw_ae2:item_terminal",
         }
         if collection == NETWORK_COLLECTION and index is not None and 0 <= index < len(self.items):
-            payload["itemKey"] = Ae2Util.keyOf(self.items[index][0])
+            payload["itemKey"] = ItemUtil.keyOf(self.items[index][0])
         if count is not None:
             payload["count"] = count
         if extra:
@@ -269,7 +268,7 @@ class Ae2TerminalUI(ScreenNode):
             self.dragSnapshot = {
                 "slotKey": DragAllocation.slotKeyOf(collection, index),
                 "item": dict(self.playerTakeItem),
-                "count": Ae2Util.countOf(self.playerTakeItem),
+                "count": ItemUtil.countOf(self.playerTakeItem),
             }
             self.dragSlots = []
         if any(d["collectionName"] == collection and d["collectionIndex"] == index
@@ -291,7 +290,7 @@ class Ae2TerminalUI(ScreenNode):
             "collectionName": collection,
             "collectionIndex": index,
             "item": self._itemAt(collection, index),
-            "baseCount": Ae2Util.countOf(self._itemAt(collection, index)),
+            "baseCount": ItemUtil.countOf(self._itemAt(collection, index)),
         })
         self._applyDrag()
 
@@ -360,23 +359,23 @@ class Ae2TerminalUI(ScreenNode):
             self.dragSnapshot = {
                 "slotKey": DragAllocation.slotKeyOf(sourceCollection, sourceIndex),
                 "item": dict(sourceItem),
-                "count": Ae2Util.countOf(sourceItem),
+                "count": ItemUtil.countOf(sourceItem),
             }
             self.dragSlots = [{
                 "slotKey": self.dragSnapshot["slotKey"],
                 "collectionName": sourceCollection,
                 "collectionIndex": sourceIndex,
                 "item": sourceItem,
-                "baseCount": Ae2Util.countOf(sourceItem),
+                "baseCount": ItemUtil.countOf(sourceItem),
             }]
-        if item is not None and not Ae2Util.sameItem(item, self.dragSnapshot["item"]):
+        if item is not None and not ItemUtil.sameItem(item, self.dragSnapshot["item"]):
             return
         self.dragSlots.append({
             "slotKey": slotKey,
             "collectionName": collection,
             "collectionIndex": index,
             "item": item,
-            "baseCount": Ae2Util.countOf(item) if item else 0,
+            "baseCount": ItemUtil.countOf(item) if item else 0,
         })
         self.touchSelectedOnce = True
         self._applyDrag(touch=True)
@@ -413,9 +412,7 @@ class Ae2TerminalUI(ScreenNode):
             if index < 0 or index >= len(self.items):
                 return
             item, total = self.items[index]
-            payload["itemKey"] = Ae2Util.keyOf(item)
-        logger.info("[SwAe2Term] action=%r coll=%r idx=%r held=%r key=%r" % (
-            action, collection, index, bool(self.playerTakeItem), payload.get("itemKey")))
+            payload["itemKey"] = ItemUtil.keyOf(item)
         self.clientSystem.NotifyToServer("Ae2SlotAction", payload)
 
     # ==================== 光标物品绑定 ====================
@@ -469,7 +466,7 @@ class Ae2TerminalUI(ScreenNode):
             return 0
         try:
             info = self.itemComponent.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item), Ae2Util.isEnchanted(item))
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item), ItemUtil.isEnchanted(item))
             return info.get("id_aux") or 0
         except Exception:
             return 0
@@ -589,7 +586,7 @@ class Ae2TerminalUI(ScreenNode):
         self.shiftMode = bool(args.get("state"))
 
     @ViewBinder.binding(ViewBinder.BF_EditChanged | ViewBinder.BF_EditFinished,
-                        "#Ae2TerminalUI.searchEditText")
+                        "#TerminalUI.searchEditText")
     def onSearchChanged(self, args):
         self.searchText = args.get("Text") or ""
         self.applyFilter()
@@ -709,7 +706,7 @@ class Ae2TerminalUI(ScreenNode):
             return 0
         try:
             info = self.itemComponent.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item), Ae2Util.isEnchanted(item))
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item), ItemUtil.isEnchanted(item))
             return info.get("id_aux") or 0
         except Exception:
             return 0
@@ -717,7 +714,7 @@ class Ae2TerminalUI(ScreenNode):
     def stackText(self, item):
         if not item:
             return ""
-        count = Ae2Util.countOf(item)
+        count = ItemUtil.countOf(item)
         return str(count) if count > 1 else ""
 
     def hoverTextOf(self, item):
@@ -725,10 +722,10 @@ class Ae2TerminalUI(ScreenNode):
             return ""
         try:
             text = self.itemComponent.GetItemFormattedHoverText(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item), True, item.get("userData"))
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item), True, item.get("userData"))
             return (text or "").replace(":hollow_star:", "").replace(":solid_star:", "")
         except Exception:
-            return Ae2Util.nameOf(item)
+            return ItemUtil.nameOf(item)
 
     def durabilityVisible(self, item):
         if not item:
@@ -738,7 +735,7 @@ class Ae2TerminalUI(ScreenNode):
             if dur == 0:
                 return False
             maxDur = int(self.itemComponent.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item)).get("maxDurability") or 0)
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item)).get("maxDurability") or 0)
             return maxDur > 0 and dur < maxDur
         except Exception:
             return False
@@ -748,7 +745,7 @@ class Ae2TerminalUI(ScreenNode):
             return 0
         try:
             return int(self.itemComponent.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item)).get("maxDurability") or 0)
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item)).get("maxDurability") or 0)
         except Exception:
             return 0
 

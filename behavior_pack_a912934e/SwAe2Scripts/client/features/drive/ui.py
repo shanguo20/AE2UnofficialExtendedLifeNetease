@@ -4,7 +4,7 @@ import time
 
 import mod.client.extraClientApi as clientApi
 
-from SwAe2Scripts.common import item_util as Ae2Util
+from SwAe2Scripts.common import item_util as ItemUtil
 from SwAe2Scripts.common import drag_allocation as DragAllocation
 from SwAe2Scripts.common import cell_util
 
@@ -17,7 +17,7 @@ HOTBAR_COLLECTION = "hotbar_items"
 SLOT_COUNT = 10
 
 
-class Ae2DriveUI(ScreenNode):
+class DriveUI(ScreenNode):
 
     def __init__(self, namespace, name, param):
         ScreenNode.__init__(self, namespace, name, param)
@@ -298,14 +298,14 @@ class Ae2DriveUI(ScreenNode):
         if collection == DRIVE_COLLECTION and not cell_util.isCell(self.dragSnapshot["item"]):
             return
         item = self._itemAt(collection, index)
-        if item is not None and not Ae2Util.sameItem(item, self.dragSnapshot["item"]):
+        if item is not None and not ItemUtil.sameItem(item, self.dragSnapshot["item"]):
             return
         self.dragSlots.append({
             "slotKey": DragAllocation.slotKeyOf(collection, index),
             "collectionName": collection,
             "collectionIndex": index,
             "item": item,
-            "baseCount": Ae2Util.countOf(item) if item else 0,
+            "baseCount": ItemUtil.countOf(item) if item else 0,
         })
         self._applyDrag()
 
@@ -362,7 +362,7 @@ class Ae2DriveUI(ScreenNode):
         self.dragSnapshot = {
             "slotKey": sourceKey,
             "item": dict(self.playerTakeItem),
-            "count": Ae2Util.countOf(self.playerTakeItem),
+            "count": ItemUtil.countOf(self.playerTakeItem),
         }
         self.dragSlots = [{
             "slotKey": sourceKey,
@@ -437,25 +437,25 @@ class Ae2DriveUI(ScreenNode):
             self.dragSnapshot = {
                 "slotKey": sourceKey,
                 "item": dict(sourceItem),
-                "count": Ae2Util.countOf(sourceItem),
+                "count": ItemUtil.countOf(sourceItem),
             }
             self.dragSlots = [{
                 "slotKey": sourceKey,
                 "collectionName": sourceCollection,
                 "collectionIndex": sourceIndex,
                 "item": sourceItem,
-                "baseCount": Ae2Util.countOf(sourceItem),
+                "baseCount": ItemUtil.countOf(sourceItem),
             }]
         if collection == DRIVE_COLLECTION and not cell_util.isCell(self.dragSnapshot["item"]):
             return
-        if item is not None and not Ae2Util.sameItem(item, self.dragSnapshot["item"]):
+        if item is not None and not ItemUtil.sameItem(item, self.dragSnapshot["item"]):
             return
         self.dragSlots.append({
             "slotKey": slotKey,
             "collectionName": collection,
             "collectionIndex": index,
             "item": item,
-            "baseCount": Ae2Util.countOf(item) if item else 0,
+            "baseCount": ItemUtil.countOf(item) if item else 0,
         })
         self.touchSelectedOnce = True
         self._applyDrag(touch=True)
@@ -711,7 +711,7 @@ class Ae2DriveUI(ScreenNode):
             return 0
         try:
             info = self.itemComp.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item), Ae2Util.isEnchanted(item))
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item), ItemUtil.isEnchanted(item))
             return info.get("id_aux") or 0
         except Exception:
             return 0
@@ -719,7 +719,7 @@ class Ae2DriveUI(ScreenNode):
     def stackText(self, item):
         if not item:
             return ""
-        count = Ae2Util.countOf(item)
+        count = ItemUtil.countOf(item)
         return str(count) if count > 1 else ""
 
     def hoverTextOf(self, item):
@@ -727,10 +727,10 @@ class Ae2DriveUI(ScreenNode):
             return ""
         try:
             text = self.itemComp.GetItemFormattedHoverText(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item), True, item.get("userData"))
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item), True, item.get("userData"))
             return (text or "").replace(":hollow_star:", "").replace(":solid_star:", "")
         except Exception:
-            return Ae2Util.nameOf(item)
+            return ItemUtil.nameOf(item)
 
     def lockValue(self, item):
         if not item:
@@ -754,7 +754,7 @@ class Ae2DriveUI(ScreenNode):
             if dur == 0:
                 return False
             maxDur = int(self.itemComp.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item)).get("maxDurability") or 0)
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item)).get("maxDurability") or 0)
             return maxDur > 0 and dur < maxDur
         except Exception:
             return False
@@ -764,7 +764,7 @@ class Ae2DriveUI(ScreenNode):
             return 0
         try:
             return int(self.itemComp.GetItemBasicInfo(
-                Ae2Util.nameOf(item), Ae2Util.auxOf(item)).get("maxDurability") or 0)
+                ItemUtil.nameOf(item), ItemUtil.auxOf(item)).get("maxDurability") or 0)
         except Exception:
             return 0
 

@@ -3,14 +3,14 @@
 import mod.client.extraClientApi as clientApi
 
 from SwAe2Scripts.common import config
-from SwAe2Scripts.client.features.terminal.ui import Ae2TerminalUI
-from SwAe2Scripts.client.features.drive.ui import Ae2DriveUI
-from SwAe2Scripts.client.features.drive.entity import Ae2DriveEntityRenderer
+from SwAe2Scripts.client.features.terminal.ui import TerminalUI
+from SwAe2Scripts.client.features.drive.ui import DriveUI
+from SwAe2Scripts.client.features.drive.entity import DriveEntityRenderer
 
-ClientSystem = clientApi.GetClientSystemCls()
+ClientSystemBase = clientApi.GetClientSystemCls()
 
 
-class Ae2ClientSystem(ClientSystem):
+class ClientSystem(ClientSystemBase):
 
     def __init__(self, namespace, systemName):
         ClientSystem.__init__(self, namespace, systemName)
@@ -18,7 +18,7 @@ class Ae2ClientSystem(ClientSystem):
         self.compFactory = clientApi.GetEngineCompFactory()
         self.inventory = [None] * 36
         self.inventoryDirty = False
-        self.driveEntity = Ae2DriveEntityRenderer(self.levelId)
+        self.driveEntity = DriveEntityRenderer(self.levelId)
         self.refreshInventory()
 
         ns = clientApi.GetEngineNamespace()
@@ -89,7 +89,7 @@ class Ae2ClientSystem(ClientSystem):
 
     def OnTerminalData(self, args):
         screen = clientApi.GetTopScreen()
-        if isinstance(screen, Ae2TerminalUI):
+        if isinstance(screen, TerminalUI):
             screen.setItems(args.get("items") or [])
         elif self.inventoryDirty:
             self.inventoryDirty = False
@@ -108,28 +108,28 @@ class Ae2ClientSystem(ClientSystem):
 
     def OnDriveData(self, args):
         screen = clientApi.GetTopScreen()
-        if isinstance(screen, Ae2DriveUI):
+        if isinstance(screen, DriveUI):
             screen.setCells(args.get("cells") or [])
             screen.SetHeldItem(args.get("held"))
 
     def OnHeldChanged(self, args):
         screen = clientApi.GetTopScreen()
-        if isinstance(screen, Ae2DriveUI):
+        if isinstance(screen, DriveUI):
             screen.SetHeldItem(args.get("item"), args.get("source"))
-        elif isinstance(screen, Ae2TerminalUI):
+        elif isinstance(screen, TerminalUI):
             screen.SetHeldItem(args.get("item"), args.get("source"))
 
     def OnSelectedChanged(self, args):
         screen = clientApi.GetTopScreen()
-        if isinstance(screen, Ae2DriveUI):
+        if isinstance(screen, DriveUI):
             screen.SetSelectedSlot(args.get("selected"))
-        elif isinstance(screen, Ae2TerminalUI):
+        elif isinstance(screen, TerminalUI):
             screen.SetSelectedSlot(args.get("selected"))
 
     def OnBagChanged(self, args):
         self.refreshInventory()
         screen = clientApi.GetTopScreen()
-        if isinstance(screen, (Ae2DriveUI, Ae2TerminalUI)):
+        if isinstance(screen, (DriveUI, TerminalUI)):
             screen.UpdateScreen()
 
     def tip(self, msg):

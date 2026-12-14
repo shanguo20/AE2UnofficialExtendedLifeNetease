@@ -6,16 +6,16 @@ import math
 import mod.server.extraServerApi as serverApi
 from mod_log import logger
 
-from SwAe2Scripts.common import config, item_util as Ae2Util, cell_util
-from SwAe2Scripts.server.storage.container_io import Ae2Container
+from SwAe2Scripts.common import config, item_util as ItemUtil, cell_util
+from SwAe2Scripts.server.storage.container_io import ContainerIO
 from SwAe2Scripts.server.network.graph import MENetwork
 from SwAe2Scripts.common.network_registry import NetworkRegistry, FACE_DIR
 from SwAe2Scripts.server.container.service import ContainerService
 from SwAe2Scripts.server.features.drive.adapter import DriveAdapter
-from SwAe2Scripts.server.features.terminal.adapter import Ae2TerminalAdapter
+from SwAe2Scripts.server.features.terminal.adapter import TerminalAdapter
 from SwAe2Scripts.common import drag_allocation as DragAllocation
 
-ServerSystem = serverApi.GetServerSystemCls()
+ServerSystemBase = serverApi.GetServerSystemCls()
 
 
 def _log(msg, *args):
@@ -126,7 +126,7 @@ class _UIBridge(object):
         self.notifySelected(playerId)
 
 
-class Ae2ServerSystem(ServerSystem):
+class ServerSystem(ServerSystemBase):
 
     def __init__(self, namespace, systemName):
         ServerSystem.__init__(self, namespace, systemName)
@@ -145,12 +145,12 @@ class Ae2ServerSystem(ServerSystem):
         MENetwork.blockComp = self.blockInfoComp
         NetworkRegistry.blockComp = self.blockInfoComp
         NetworkRegistry.blockEntityComp = self.blockEntityComp
-        Ae2Container.blockComp = self.blockInfoComp
-        Ae2Container.itemComp = self.itemComp
-        Ae2Container.blockEntityComp = self.blockEntityComp
-        Ae2Container.chestComp = self.compFactory.CreateChestBlock(self.levelId)
-        Ae2Container.playerPosFunc = self._playerPos
-        Ae2Container.driveChanged = self.updateDriveStates
+        ContainerIO.blockComp = self.blockInfoComp
+        ContainerIO.itemComp = self.itemComp
+        ContainerIO.blockEntityComp = self.blockEntityComp
+        ContainerIO.chestComp = self.compFactory.CreateChestBlock(self.levelId)
+        ContainerIO.playerPosFunc = self._playerPos
+        ContainerIO.driveChanged = self.updateDriveStates
 
         self.gameTime = 0
         self.held = {}
@@ -161,7 +161,7 @@ class Ae2ServerSystem(ServerSystem):
         self.smelterUi = self.uiBridge
         self.containerService = ContainerService(self)
         self.containerService.registerAdapter(config.BLOCK_DRIVE, DriveAdapter)
-        self.containerService.registerAdapter(config.BLOCK_TERMINAL, Ae2TerminalAdapter)
+        self.containerService.registerAdapter(config.BLOCK_TERMINAL, TerminalAdapter)
         self.viewers = {}
         self.driveViewers = set()
         self.useCooldown = {}
@@ -201,7 +201,7 @@ class Ae2ServerSystem(ServerSystem):
     def Destroy(self):
         self.UnListenAllEvents()
         MENetwork.reset()
-        Ae2Container.playerPosFunc = None
+        ContainerIO.playerPosFunc = None
 
     # ==================== 方块实体 ====================
 
@@ -256,11 +256,11 @@ class Ae2ServerSystem(ServerSystem):
             return
         dim = args.get("dimensionId")
         pos = (args.get("x"), args.get("y"), args.get("z"))
-        cells = Ae2Container.readDriveCells(pos, dim)
+        cells = ContainerIO.readDriveCells(pos, dim)
         for cell in cells:
             if cell:
                 self.itemComp.SpawnItemToLevel(cell, dim, pos)
-        Ae2Container.writeDriveCells(pos, dim, [])
+        ContainerIO.writeDriveCells(pos, dim, [])
 
     def OnDestroyBlock(self, args):
         blockName = args.get("fullName")
@@ -357,25 +357,25 @@ class Ae2ServerSystem(ServerSystem):
 
     def tickImport(self, net, pos, dim):
         storageKeys = set()
-        for cpos in Ae2Container.networkContainers(net):
-            storageKeys.add(Ae2Container.containerKey(cpos, dim))
+        for cpos in ContainerIO.networkContainers(net):
+            storageKeys.add(ContainerIO.containerKey(cpos, dim))
 
-        for cpos, ckey in Ae2Container.adjacentContainers(pos, dim):
+        for cpos, ckey in ContainerIO.adjacentContainers(pos, dim):
             if ckey in storageKeys:
                 continue
-            size = Ae2Container.containerSize(cpos, dim)
+            size = ContainerIO.containerSize(cpos, dim)
             for slot in range(size):
-                item = Ae2Container.readSlot(cpos, slot, dim)
+                item = ContainerIO.readSlot(cpos, slot, dim)
                 if not item:
                     continue
-                count = Ae2Util.countOf(item)
-                moved = Ae2Container.putIntoNetwork(net, item, excludeKeys={ckey})
+                count = ItemUtil.countOf(item)
+                moved = ContainerIO.putIntoNetwork(net, item, excludeKeys={ckey})
                 if moved <= 0:
                     continue
                 left = count - moved
-                writeItem = Ae2Util.cleanItem(item)
+                writeItem = ItemUtil.cleanItem(item)
                 writeItem["count"] = left
-                Ae2Container.writeSlot(cpos, slot, dim, writeItem if left > 0 else None)
+                ContainerIO.writeSlot(cpos, slot, dim, writeItem if left > 0 else None)
                 return
 
     def tickExport(self, net, pos, dim, data):
@@ -386,21 +386,21 @@ class Ae2ServerSystem(ServerSystem):
             raw = None
         if not raw:
             return
-        filterItem = Ae2Util.loadSlot(raw)
+        filterItem = ItemUtil.loadSlot(raw)
         if not filterItem:
             return
-        key = Ae2Util.keyOf(filterItem)
+        key = ItemUtil.keyOf(filterItem)
         want = config.EXPORT_STACK_LIMIT
-        targets = Ae2Container.adjacentContainers(pos, dim)
+        targets = ContainerIO.adjacentContainers(pos, dim)
         for cpos, ckey in targets:
-            item, taken = Ae2Container.takeFromNetwork(net, key, want, excludeKeys={ckey})
+            item, taken = ContainerIO.takeFromNetwork(net, key, want, excludeKeys={ckey})
             if taken <= 0:
                 continue
-            inserted = Ae2Container.insertIntoContainer(cpos, dim, item, taken)
+            inserted = ContainerIO.insertIntoContainer(cpos, dim, item, taken)
             if inserted < taken:
-                left = Ae2Util.cleanItem(item)
+                left = ItemUtil.cleanItem(item)
                 left["count"] = taken - inserted
-                Ae2Container.putIntoNetwork(net, left)
+                ContainerIO.putIntoNetwork(net, left)
             return
 
     # ==================== 终端 ====================
@@ -459,7 +459,7 @@ class Ae2ServerSystem(ServerSystem):
                 self.tip(playerId, "输入总线已连接：网络存储 %d 个" % len(net["storages"]))
         elif blockName == config.BLOCK_STORAGE:
             args["cancel"] = True
-            containers = Ae2Container.adjacentContainers(pos, dim)
+            containers = ContainerIO.adjacentContainers(pos, dim)
             if not containers:
                 self.tip(playerId, "存储总线面前没有原版容器（箱子/木桶/漏斗）")
             else:
@@ -479,7 +479,7 @@ class Ae2ServerSystem(ServerSystem):
         data = self.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
         if data is None:
             return
-        cells = Ae2Container.readDriveCells(pos, dim)
+        cells = ContainerIO.readDriveCells(pos, dim)
         slotTypes = []
         slotLevels = []
         for i in range(10):
@@ -487,7 +487,7 @@ class Ae2ServerSystem(ServerSystem):
             slotType = 0
             level = 0
             if cell and cell_util.isCell(cell):
-                name = Ae2Util.nameOf(cell)
+                name = ItemUtil.nameOf(cell)
                 if name == cell_util.CELL_1K:
                     slotType = 1
                 elif name == cell_util.CELL_4K:
@@ -517,11 +517,11 @@ class Ae2ServerSystem(ServerSystem):
             self.NotifyToClient(playerId, "Ae2DriveVisual", payload)
 
     def driveCellsForUI(self, pos, dim):
-        cells = Ae2Container.readDriveCells(pos, dim)
+        cells = ContainerIO.readDriveCells(pos, dim)
         out = []
         for i in range(10):
             cell = cells[i] if i < len(cells) else None
-            out.append(Ae2Util.cleanItem(cell) if cell and cell_util.isCell(cell) else None)
+            out.append(ItemUtil.cleanItem(cell) if cell and cell_util.isCell(cell) else None)
         return out
 
     def sendDriveData(self, playerId, pos, dim):
@@ -548,8 +548,8 @@ class Ae2ServerSystem(ServerSystem):
         held = self.held.get(playerId)
         if held:
             item = held["item"]
-            moved = Ae2Container.putIntoNetwork(net, item)
-            left = Ae2Util.countOf(item) - moved
+            moved = ContainerIO.putIntoNetwork(net, item)
+            left = ItemUtil.countOf(item) - moved
             if left > 0:
                 item["count"] = left
             else:
@@ -569,8 +569,8 @@ class Ae2ServerSystem(ServerSystem):
         if not item:
             self.selected.pop(playerId, None)
             return
-        moved = Ae2Container.putIntoNetwork(net, item)
-        left = Ae2Util.countOf(item) - moved
+        moved = ContainerIO.putIntoNetwork(net, item)
+        left = ItemUtil.countOf(item) - moved
         self.containerService.bagSetCount(playerId, index, left if left > 0 else 0)
         self.selected.pop(playerId, None)
         self.uiBridge.notifySelected(playerId)
@@ -621,7 +621,7 @@ class Ae2ServerSystem(ServerSystem):
         if not held or not cell_util.isCell(held):
             self.sendDriveData(playerId, pos, dim)
             return
-        cells = Ae2Container.readDriveCells(pos, dim)
+        cells = ContainerIO.readDriveCells(pos, dim)
         empty = -1
         for i in range(10):
             if i >= len(cells) or not cells[i]:
@@ -633,8 +633,8 @@ class Ae2ServerSystem(ServerSystem):
             return
         while len(cells) <= empty:
             cells.append(None)
-        cells[empty] = Ae2Util.cleanItem(held)
-        if not Ae2Container.writeDriveCells(pos, dim, cells):
+        cells[empty] = ItemUtil.cleanItem(held)
+        if not ContainerIO.writeDriveCells(pos, dim, cells):
             self.tip(playerId, "写入驱动器失败")
             self.sendDriveData(playerId, pos, dim)
             return
@@ -649,13 +649,13 @@ class Ae2ServerSystem(ServerSystem):
         dim = args.get("dim")
         pos = tuple(args.get("pos") or (0, 0, 0))
         index = int(args.get("index"))
-        cells = Ae2Container.readDriveCells(pos, dim)
+        cells = ContainerIO.readDriveCells(pos, dim)
         if index < 0 or index >= len(cells) or not cells[index]:
             self.sendDriveData(playerId, pos, dim)
             return
-        cell = Ae2Util.cleanItem(cells[index])
+        cell = ItemUtil.cleanItem(cells[index])
         cells[index] = None
-        if not Ae2Container.writeDriveCells(pos, dim, cells):
+        if not ContainerIO.writeDriveCells(pos, dim, cells):
             self.sendDriveData(playerId, pos, dim)
             return
         try:
@@ -670,7 +670,7 @@ class Ae2ServerSystem(ServerSystem):
         data = self.ensureData(dim, pos, config.BLOCK_EXPORT)
         if data is None:
             return
-        if not held or Ae2Util.nameOf(held) in ("", "minecraft:air"):
+        if not held or ItemUtil.nameOf(held) in ("", "minecraft:air"):
             try:
                 held = self.compFactory.CreateItem(playerId).GetPlayerItem(
                     self.minecraftEnum.ItemPosType.CARRIED, 0, True)
@@ -678,10 +678,10 @@ class Ae2ServerSystem(ServerSystem):
                 held = None
         net = MENetwork.netAt(dim, pos)
         storageCount = len(net["storages"]) if net else 0
-        if held and Ae2Util.nameOf(held) not in ("", "minecraft:air"):
-            data["filter"] = Ae2Util.dumpSlot(Ae2Util.cleanItem(held))
+        if held and ItemUtil.nameOf(held) not in ("", "minecraft:air"):
+            data["filter"] = ItemUtil.dumpSlot(ItemUtil.cleanItem(held))
             self.tip(playerId, "输出过滤：%s；网络存储 %d 个" % (
-                Ae2Util.nameOf(held), storageCount))
+                ItemUtil.nameOf(held), storageCount))
         else:
             data["filter"] = ""
             self.tip(playerId, "已清空输出过滤；手持物品右键可设置")
@@ -701,7 +701,7 @@ class Ae2ServerSystem(ServerSystem):
         net = MENetwork.netAt(dim, pos)
         items = []
         if net is not None:
-            items = Ae2Container.indexToList(Ae2Container.buildIndex(net))
+            items = ContainerIO.indexToList(ContainerIO.buildIndex(net))
         self.NotifyToClient(playerId, "Ae2TerminalData", {"items": items, "pos": pos, "dim": dim})
 
     def OnRequestData(self, args):
@@ -712,7 +712,7 @@ class Ae2ServerSystem(ServerSystem):
         items = []
         if net is not None:
             try:
-                items = Ae2Container.indexToList(Ae2Container.buildIndex(net))
+                items = ContainerIO.indexToList(ContainerIO.buildIndex(net))
             except Exception as e:
                 _log("build index fail %r", e)
         self.NotifyToClient(playerId, "Ae2TerminalData", {"items": items, "pos": pos, "dim": dim})
@@ -725,7 +725,7 @@ class Ae2ServerSystem(ServerSystem):
         count = int(args.get("count") or 1)
         net = MENetwork.netAt(dim, pos)
         if net is not None:
-            Ae2Container.takeByKey(net, itemKey, count, playerId)
+            ContainerIO.takeByKey(net, itemKey, count, playerId)
         self.OnRequestData({"__id__": playerId, "dim": dim, "pos": pos})
 
     def OnPutItem(self, args):
@@ -744,12 +744,12 @@ class Ae2ServerSystem(ServerSystem):
             item = None
         if not item:
             return
-        oldCount = Ae2Util.countOf(item)
+        oldCount = ItemUtil.countOf(item)
         want = min(count, oldCount)
-        putItem = Ae2Util.cleanItem(item)
+        putItem = ItemUtil.cleanItem(item)
         putItem["count"] = want
         try:
-            moved = Ae2Container.putIntoNetwork(net, putItem)
+            moved = ContainerIO.putIntoNetwork(net, putItem)
         except Exception as e:
             _log("put item fail %r", e)
             moved = 0

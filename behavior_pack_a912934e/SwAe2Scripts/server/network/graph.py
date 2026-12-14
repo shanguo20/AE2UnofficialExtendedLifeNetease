@@ -16,15 +16,24 @@ ME_TYPES = (config.TYPE_CABLE, config.TYPE_CONTROLLER, config.TYPE_DRIVE,
 
 class MENetwork(object):
 
-    nets = {}
-    netOf = {}
-    nextId = [1]
-    version = 0
-    blockEntityComp = None
-    blockComp = None
+
+    """
+    ME网络管理类，负责管理ME网络中的所有方块及其连接关系
+    包含网络构建、维护、查询等功能
+    """
+    nets = {}  # 存储所有网络，key为网络ID，value为网络信息字典
+    netOf = {}  # 存储每个方块所属的网络ID，key为(dim,x,y,z)，value为网络ID
+    nextId = [1]  # 下一个可用的网络ID，使用列表以便在类方法中修改
+    version = 0  # 网络版本号，用于跟踪网络变化
+    blockEntityComp = None  # 方块实体组件，用于获取方块实体数据
+    blockComp = None  # 方块组件，用于获取方块信息
 
     @staticmethod
     def reset():
+        """
+        重置网络管理器
+        清空所有网络和方块的网络映射，重置网络ID计数器，增加版本号
+        """
         MENetwork.nets.clear()
         MENetwork.netOf.clear()
         MENetwork.nextId[0] = 1

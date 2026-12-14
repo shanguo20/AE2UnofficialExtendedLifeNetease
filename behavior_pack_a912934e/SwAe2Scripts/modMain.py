@@ -7,7 +7,7 @@ from SwAe2Scripts.common import config
 
 
 @Mod.Binding(name=config.mod_name, version=config.mod_version)
-class SwAe2Mod(object):
+class SwMod(object):
 
     def __init__(self):
         pass

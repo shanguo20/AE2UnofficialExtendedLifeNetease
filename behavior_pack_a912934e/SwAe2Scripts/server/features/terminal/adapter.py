@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """终端适配器：terminal_grid 是网络虚拟物品列表。"""
 from SwAe2Scripts.server.container.adapter import ContainerAdapter
-from SwAe2Scripts.server.storage.container_io import Ae2Container
+from SwAe2Scripts.server.storage.container_io import ContainerIO
 from SwAe2Scripts.common import item_util
 
 
-class Ae2TerminalAdapter(ContainerAdapter):
+class TerminalAdapter(ContainerAdapter):
 
     def __init__(self, serverSystem, playerId, blockPos, dimension, blockName):
         ContainerAdapter.__init__(self, serverSystem, playerId, blockPos, dimension, blockName)
@@ -24,12 +24,12 @@ class Ae2TerminalAdapter(ContainerAdapter):
         network = self.network()
         if network is None:
             return None, None
-        index = Ae2Container.buildIndex(network)
+        index = ContainerIO.buildIndex(network)
         if itemKey:
             return itemKey, index.get(itemKey)
         selected = self.server.selected.get(self.playerId)
         if selected and selected[0] == "terminal_grid":
-            rows = Ae2Container.indexToList(index)
+            rows = ContainerIO.indexToList(index)
             if 0 <= selected[1] < len(rows):
                 item = rows[selected[1]][0]
                 itemKey = item_util.keyOf(item)
@@ -59,15 +59,15 @@ class Ae2TerminalAdapter(ContainerAdapter):
         network = self.network()
         if network is None:
             return
-        row = Ae2Container.buildIndex(network).get(itemKey)
+        row = ContainerIO.buildIndex(network).get(itemKey)
         current = row["count"] if row else 0
         target = item_util.countOf(item) if item else 0
         if target < current:
-            Ae2Container.takeFromNetwork(network, itemKey, current - target)
+            ContainerIO.takeFromNetwork(network, itemKey, current - target)
         elif target > current and item:
             delta = item_util.cleanItem(item)
             delta["count"] = target - current
-            Ae2Container.putIntoNetwork(network, delta)
+            ContainerIO.putIntoNetwork(network, delta)
 
     def canPut(self, slot, item):
         return True

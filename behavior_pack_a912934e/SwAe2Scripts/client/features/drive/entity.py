@@ -12,7 +12,7 @@ import mod.client.extraClientApi as clientApi
 DRIVE_BLOCK = "sw_ae2:drive"
 
 
-class Ae2DriveEntityRenderer(object):
+class DriveEntityRenderer(object):
 
     def __init__(self, levelId):
         self.levelId = levelId
