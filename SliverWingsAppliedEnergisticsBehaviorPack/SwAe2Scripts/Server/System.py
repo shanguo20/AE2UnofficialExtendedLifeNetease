@@ -525,6 +525,7 @@ class ServerSystem(ServerSystemBase):
         return out
 
     def sendDriveData(self, playerId, pos, dim):
+        self.updateDriveStates(pos, dim)
         held = self.held.get(playerId)
         self.NotifyToClient(playerId, "Ae2DriveData", {
             "cells": self.driveCellsForUI(pos, dim),

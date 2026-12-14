@@ -45,7 +45,7 @@ class DriveEntityRenderer(object):
         data = self.blockInfoComponent.GetBlockEntityData(position)
         if not data:
             return
-        self.applyData(position, data["slot_types"] or "", data["slot_levels"] or "")
+        self.applyData(position, data.get("slot_types") or "", data.get("slot_levels") or "")
 
     def applyData(self, position, slotTypesText, slotLevelsText):
         cacheKey = slotTypesText + "|" + slotLevelsText
