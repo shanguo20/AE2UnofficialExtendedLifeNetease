@@ -4,7 +4,7 @@
 借用工业模组 PowerNetwork 的“懒重建”思路：
   · 放/拆方块只标脏，不立刻全图重扫
   · 下次访问脏网时，从剩余方块 BFS 拆成若干连通块
-  · netOf 缓存 (dim, x, y, z) -> netId
+  · networkOf 缓存 (dimension, x, y, z) -> networkId
 """
 from SwAe2Scripts.common import config
 from SwAe2Scripts.common.network_registry import NetworkRegistry
@@ -21,8 +21,8 @@ class MENetwork(object):
     ME网络管理类，负责管理ME网络中的所有方块及其连接关系
     包含网络构建、维护、查询等功能
     """
-    nets = {}  # 存储所有网络，key为网络ID，value为网络信息字典
-    netOf = {}  # 存储每个方块所属的网络ID，key为(dim,x,y,z)，value为网络ID
+    networks = {}  # 存储所有网络，key为网络ID，value为网络信息字典
+    networkOf = {}  # 存储每个方块所属的网络ID，key为(dimension,x,y,z)，value为网络ID
     nextId = [1]  # 下一个可用的网络ID，使用列表以便在类方法中修改
     version = 0  # 网络版本号，用于跟踪网络变化
     blockEntityComp = None  # 方块实体组件，用于获取方块实体数据
@@ -34,23 +34,23 @@ class MENetwork(object):
         重置网络管理器
         清空所有网络和方块的网络映射，重置网络ID计数器，增加版本号
         """
-        MENetwork.nets.clear()
-        MENetwork.netOf.clear()
+        MENetwork.networks.clear()
+        MENetwork.networkOf.clear()
         MENetwork.nextId[0] = 1
         MENetwork.version += 1
 
     @staticmethod
-    def dataOf(dim, pos):
+    def dataOf(dimension, position):
         if MENetwork.blockEntityComp is None:
             return None
         try:
-            return MENetwork.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+            return MENetwork.blockEntityComp.GetBlockEntityData(dimension, tuple(position))
         except Exception:
             return None
 
     @staticmethod
-    def typeOf(dim, pos):
-        data = MENetwork.dataOf(dim, pos)
+    def typeOf(dimension, position):
+        data = MENetwork.dataOf(dimension, position)
         if data is None:
             return None
         try:
@@ -63,7 +63,7 @@ class MENetwork(object):
         if MENetwork.blockComp is None:
             return None
         try:
-            block = MENetwork.blockComp.GetBlockNew(tuple(pos), dim)
+            block = MENetwork.blockComp.GetBlockNew(tuple(position), dimension)
         except Exception:
             return None
         if not block:
@@ -77,15 +77,15 @@ class MENetwork(object):
         return blockType
 
     @staticmethod
-    def isMEBlock(dim, pos):
-        return MENetwork.typeOf(dim, pos) in ME_TYPES
+    def isMEBlock(dimension, position):
+        return MENetwork.typeOf(dimension, position) in ME_TYPES
 
     @staticmethod
-    def buildFrom(dim, start):
-        netId = MENetwork.nextId[0]
+    def buildFrom(dimension, start):
+        networkId = MENetwork.nextId[0]
         MENetwork.nextId[0] += 1
-        net = {
-            "dim": dim,
+        network = {
+            "dim": dimension,
             "blocks": set(),
             "storages": set(),
             "controllers": set(),
@@ -98,124 +98,124 @@ class MENetwork(object):
         queue = [tuple(start)]
         visited = set(queue)
         while queue:
-            pos = queue.pop()
-            blockType = MENetwork.typeOf(dim, pos)
+            position = queue.pop()
+            blockType = MENetwork.typeOf(dimension, position)
             if blockType not in ME_TYPES:
                 continue
-            net["blocks"].add(pos)
+            network["blocks"].add(position)
             if blockType == config.TYPE_STORAGE:
-                net["storages"].add(pos)
+                network["storages"].add(position)
             elif blockType == config.TYPE_IMPORT:
-                net["imports"].add(pos)
+                network["imports"].add(position)
             elif blockType == config.TYPE_EXPORT:
-                net["exports"].add(pos)
+                network["exports"].add(position)
             elif blockType == config.TYPE_TERMINAL:
-                net["terminals"].add(pos)
+                network["terminals"].add(position)
             elif blockType == config.TYPE_CONTROLLER:
-                net["controllers"].add(pos)
+                network["controllers"].add(position)
             elif blockType == config.TYPE_DRIVE:
-                net["drives"].add(pos)
-            for dx, dy, dz in DIRECTIONS:
-                face = NetworkRegistry.faceOfOffset(dx, dy, dz)
-                if not NetworkRegistry.canConnect(dim, pos, face):
+                network["drives"].add(position)
+            for offsetX, offsetY, offsetZ in DIRECTIONS:
+                face = NetworkRegistry.faceOfOffset(offsetX, offsetY, offsetZ)
+                if not NetworkRegistry.canConnect(dimension, position, face):
                     continue
-                nxt = (pos[0] + dx, pos[1] + dy, pos[2] + dz)
+                nextPosition = (position[0] + offsetX, position[1] + offsetY, position[2] + offsetZ)
                 opposite = NetworkRegistry.FACE_DIR[face][3]
-                if not NetworkRegistry.canConnect(dim, nxt, opposite):
+                if not NetworkRegistry.canConnect(dimension, nextPosition, opposite):
                     continue
-                if nxt in visited:
+                if nextPosition in visited:
                     continue
-                visited.add(nxt)
-                queue.append(nxt)
-        MENetwork.nets[netId] = net
-        if not net["blocks"]:
-            MENetwork.nets.pop(netId, None)
+                visited.add(nextPosition)
+                queue.append(nextPosition)
+        MENetwork.networks[networkId] = network
+        if not network["blocks"]:
+            MENetwork.networks.pop(networkId, None)
             return None
-        for pos in net["blocks"]:
-            key = (dim, pos[0], pos[1], pos[2])
-            oldId = MENetwork.netOf.get(key)
-            if oldId is not None and oldId != netId:
-                old = MENetwork.nets.get(oldId)
-                if old is not None:
-                    old["blocks"].discard(pos)
-                    old["storages"].discard(pos)
-                    old["controllers"].discard(pos)
-                    old["drives"].discard(pos)
-                    old["imports"].discard(pos)
-                    old["exports"].discard(pos)
-                    old["terminals"].discard(pos)
-                    if not old["blocks"]:
-                        MENetwork.nets.pop(oldId, None)
-            MENetwork.netOf[key] = netId
+        for position in network["blocks"]:
+            key = (dimension, position[0], position[1], position[2])
+            oldNetworkId = MENetwork.networkOf.get(key)
+            if oldNetworkId is not None and oldNetworkId != networkId:
+                oldNetwork = MENetwork.networks.get(oldNetworkId)
+                if oldNetwork is not None:
+                    oldNetwork["blocks"].discard(position)
+                    oldNetwork["storages"].discard(position)
+                    oldNetwork["controllers"].discard(position)
+                    oldNetwork["drives"].discard(position)
+                    oldNetwork["imports"].discard(position)
+                    oldNetwork["exports"].discard(position)
+                    oldNetwork["terminals"].discard(position)
+                    if not oldNetwork["blocks"]:
+                        MENetwork.networks.pop(oldNetworkId, None)
+            MENetwork.networkOf[key] = networkId
         MENetwork.version += 1
-        return netId
+        return networkId
 
     @staticmethod
-    def netOfPos(dim, pos):
-        key = (dim, pos[0], pos[1], pos[2])
-        netId = MENetwork.netOf.get(key)
-        if netId is not None:
-            net = MENetwork.nets.get(netId)
-            if net is not None and net["dirty"]:
-                MENetwork.splitIfNeeded(netId, dim)
-                netId = MENetwork.netOf.get(key)
-            return netId
-        if not MENetwork.isMEBlock(dim, pos):
+    def netOfPos(dimension, position):
+        key = (dimension, position[0], position[1], position[2])
+        networkId = MENetwork.networkOf.get(key)
+        if networkId is not None:
+            network = MENetwork.networks.get(networkId)
+            if network is not None and network["dirty"]:
+                MENetwork.splitIfNeeded(networkId, dimension)
+                networkId = MENetwork.networkOf.get(key)
+            return networkId
+        if not MENetwork.isMEBlock(dimension, position):
             return None
-        return MENetwork.buildFrom(dim, pos)
+        return MENetwork.buildFrom(dimension, position)
 
     @staticmethod
-    def netAt(dim, pos):
-        netId = MENetwork.netOfPos(dim, pos)
-        if netId is None:
+    def netAt(dimension, position):
+        networkId = MENetwork.netOfPos(dimension, position)
+        if networkId is None:
             return None
-        return MENetwork.nets.get(netId)
+        return MENetwork.networks.get(networkId)
 
     @staticmethod
-    def invalidateAround(dim, pos):
-        for dx, dy, dz in DIRECTIONS:
-            key = (dim, pos[0] + dx, pos[1] + dy, pos[2] + dz)
-            netId = MENetwork.netOf.get(key)
-            if netId is None:
+    def invalidateAround(dimension, position):
+        for offsetX, offsetY, offsetZ in DIRECTIONS:
+            key = (dimension, position[0] + offsetX, position[1] + offsetY, position[2] + offsetZ)
+            networkId = MENetwork.networkOf.get(key)
+            if networkId is None:
                 continue
-            net = MENetwork.nets.get(netId)
-            if net is not None:
-                net["dirty"] = True
+            network = MENetwork.networks.get(networkId)
+            if network is not None:
+                network["dirty"] = True
         MENetwork.version += 1
 
     @staticmethod
-    def addBlock(dim, pos):
-        MENetwork.invalidateAround(dim, pos)
+    def addBlock(dimension, position):
+        MENetwork.invalidateAround(dimension, position)
 
     @staticmethod
-    def removeBlock(dim, pos):
-        key = (dim, pos[0], pos[1], pos[2])
-        netId = MENetwork.netOf.pop(key, None)
-        if netId is not None:
-            net = MENetwork.nets.get(netId)
-            if net is not None:
-                net["blocks"].discard(tuple(pos))
-                net["storages"].discard(tuple(pos))
-                net["controllers"].discard(tuple(pos))
-                net["drives"].discard(tuple(pos))
-                net["imports"].discard(tuple(pos))
-                net["exports"].discard(tuple(pos))
-                net["terminals"].discard(tuple(pos))
-                net["dirty"] = True
-        MENetwork.invalidateAround(dim, pos)
+    def removeBlock(dimension, position):
+        key = (dimension, position[0], position[1], position[2])
+        networkId = MENetwork.networkOf.pop(key, None)
+        if networkId is not None:
+            network = MENetwork.networks.get(networkId)
+            if network is not None:
+                network["blocks"].discard(tuple(position))
+                network["storages"].discard(tuple(position))
+                network["controllers"].discard(tuple(position))
+                network["drives"].discard(tuple(position))
+                network["imports"].discard(tuple(position))
+                network["exports"].discard(tuple(position))
+                network["terminals"].discard(tuple(position))
+                network["dirty"] = True
+        MENetwork.invalidateAround(dimension, position)
 
     @staticmethod
-    def splitIfNeeded(netId, dim):
-        net = MENetwork.nets.pop(netId, None)
-        if net is None:
+    def splitIfNeeded(networkId, dimension):
+        network = MENetwork.networks.pop(networkId, None)
+        if network is None:
             return
-        for pos in net["blocks"]:
-            MENetwork.netOf.pop((dim, pos[0], pos[1], pos[2]), None)
-        remaining = set(net["blocks"])
+        for position in network["blocks"]:
+            MENetwork.networkOf.pop((dimension, position[0], position[1], position[2]), None)
+        remaining = set(network["blocks"])
         while remaining:
             start = remaining.pop()
-            newId = MENetwork.buildFrom(dim, start)
-            newNet = MENetwork.nets.get(newId)
-            if newNet:
-                remaining -= newNet["blocks"]
+            newId = MENetwork.buildFrom(dimension, start)
+            newNetwork = MENetwork.networks.get(newId)
+            if newNetwork:
+                remaining -= newNetwork["blocks"]
         MENetwork.version += 1
