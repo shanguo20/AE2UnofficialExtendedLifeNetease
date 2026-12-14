@@ -46,7 +46,7 @@ BLOCK_TYPE = {
 
 # ---------------- UI ----------------
 terminal_ui_name = "Ae2TerminalUI"
-terminal_ui_path = "SwAe2Scripts.client.terminal.terminal_screen.Ae2TerminalUI"
+terminal_ui_path = "SwAe2Scripts.features.terminal.client.Ae2TerminalUI"
 terminal_ui_def = "sw_ae2_terminal.main"
 
 drive_ui_name = "Ae2DriveUI"
