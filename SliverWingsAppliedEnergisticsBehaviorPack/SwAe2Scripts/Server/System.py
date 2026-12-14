@@ -527,7 +527,12 @@ class ServerSystem(ServerSystemBase):
 
     def OnDriveVisualRequest(self, args):
         pos = tuple(args.get("pos") or (0, 0, 0))
-        self.updateDriveStates(pos, args.get("dim"), True)
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        if dim is None or dim < 0:
+            dim = self.compFactory.CreateDimension(playerId).GetEntityDimensionId()
+        print("[DriveVisualRequest] player=%r pos=%r dim=%r" % (playerId, pos, dim))
+        self.updateDriveStates(pos, dim, True)
 
     def sendDriveData(self, playerId, pos, dim):
         self.updateDriveStates(pos, dim, True)

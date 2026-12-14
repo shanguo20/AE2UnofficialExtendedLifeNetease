@@ -23,8 +23,9 @@ class DriveEntityRenderer(object):
         print("[DriveRenderer] loaded pos=%r" % (position,))
         self.variableCache.pop(position, None)
         self.retryCount.pop(position, None)
-        dimension = self.gameComponent.GetCurrentDimension()
-        self.clientSystem.NotifyToServer("Ae2DriveVisualRequest", {"pos": position, "dim": dimension})
+        self.requestVisual(position)
+        for delay in (0.3, 1.0):
+            self.gameComponent.AddTimer(delay, lambda: self.requestVisual(position))
         for delay in (0.05, 0.25, 0.7, 1.4):
             self.gameComponent.AddTimer(delay, lambda: self.refresh(position))
 
@@ -41,6 +42,11 @@ class DriveEntityRenderer(object):
         levels = args.get("levels") or ""
         print("[DriveRenderer] visual pos=%r types=%r levels=%r" % (position, types, levels))
         self.applyData(position, types, levels)
+
+    def requestVisual(self, position):
+        dimension = self.gameComponent.GetCurrentDimension()
+        print("[DriveRenderer] request pos=%r dim=%r" % (position, dimension))
+        self.clientSystem.NotifyToServer("Ae2DriveVisualRequest", {"pos": position, "dim": dimension})
 
     def refresh(self, position):
         self.variableCache.pop(position, None)
