@@ -1,0 +1,2 @@
+这是一个入门的SDK脚本开发模板。
+模板内容：为您配置好了一个完整的SDKMod脚本，并监听了服务端的LoadServerAddonScriptsAfter事件和客户端的LoadClientAddonScriptsAfter事件，当事件触发时打印对应的信息。

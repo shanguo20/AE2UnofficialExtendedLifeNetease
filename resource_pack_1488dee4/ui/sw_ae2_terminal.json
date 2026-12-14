@@ -1,0 +1,272 @@
+{
+    "grid_item_for_terminal_cells@common.container_item": {
+        "$item_collection_name": "terminal_grid",
+        "$cell_overlay_ref": "sw_ae2_terminal.deposit_plus"
+    },
+    "main@crafting.inventory_screen_base": {
+        "$close_button_to_button_id": "button.close",
+        "$close_button_to_button_id|default": "button.close",
+        "$close_on_player_hurt|default": false,
+        "$screen_bg_content": "common.screen_background",
+        "$screen_content": "sw_ae2_terminal.terminal_screen_content",
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_cancel",
+                "mapping_type": "global",
+                "to_button_id": "button.close"
+            },
+            {
+                "from_button_id": "button.menu_inventory_cancel",
+                "mapping_type": "global",
+                "to_button_id": "button.close"
+            },
+            {
+                "mapping_type": "pressed",
+                "to_button_id": "button.shape_drawing"
+            }
+        ],
+        "cache_screen": false,
+        "close_on_player_hurt": "$close_on_player_hurt",
+        "send_telemetry": false
+    },
+    "namespace": "sw_ae2_terminal",
+    "screen": {
+        "type": "screen",
+        "controls": [
+            {
+                "scroll_view@sw_ae2_terminal.terminal_grid_scroll": {}
+            }
+        ]
+    },
+    "terminal_grid": {
+        "type": "grid",
+        "size": [
+            162.0,
+            "default"
+        ],
+        "layer": 1,
+        "collection_name": "terminal_grid",
+        "grid_dimensions": [
+            2,
+            2
+        ],
+        "grid_item_template": "sw_ae2_terminal.grid_item_for_terminal_cells",
+        "grid_rescaling_type": "horizontal",
+        "maximum_grid_items": "#maximum_grid_items",
+        "bindings": [
+            {
+                "binding_name_override": "#maximum_grid_items",
+                "binding_condition": "visible",
+                "binding_name": "#terminal_grid_count"
+            }
+        ]
+    },
+    "terminal_grid_scroll@common.scrolling_panel": {
+        "$background_nine_slice_buttom": 0,
+        "$background_nine_slice_left": 0,
+        "$background_nine_slice_right": 0,
+        "$background_nine_slice_top": 0,
+        "$background_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "$box_nine_slice_buttom": 0,
+        "$box_nine_slice_left": 0,
+        "$box_nine_slice_right": 0,
+        "$box_nine_slice_top": 0,
+        "$box_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "$is_background_nine_slice": false,
+        "$is_box_nine_slice": false,
+        "$is_track_nine_slice": false,
+        "$scroll_background_image_control": "netease_editor_template_namespace.scroll_background_image",
+        "$scroll_background_texture": "textures/ui/ScrollRail",
+        "$scroll_box_mouse_image_control": "netease_editor_template_namespace.scroll_box_image",
+        "$scroll_box_texture": "textures/ui/newTouchScrollBox",
+        "$scroll_box_touch_image_control": "netease_editor_template_namespace.scroll_box_image",
+        "$scroll_track_image_control": "netease_editor_template_namespace.scroll_track_image",
+        "$scroll_track_texture": "textures/ui/ScrollRail",
+        "$scrolling_content": "sw_ae2_terminal.terminal_grid",
+        "$show_background": true,
+        "$track_nine_slice_buttom": 0,
+        "$track_nine_slice_left": 0,
+        "$track_nine_slice_right": 0,
+        "$track_nine_slice_top": 0,
+        "$track_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "layer": 9,
+        "size": [
+            172,
+            "default"
+        ]
+    },
+    "terminal_screen_content": {
+        "type": "panel",
+        "controls": [
+            {
+                "root_panel@common.root_panel": {
+                    "controls": [
+                        {
+                            "common_panel@common.common_panel": {}
+                        },
+                        {
+                            "chest_panel": {
+                                "type": "panel",
+                                "layer": 5,
+                                "controls": [
+                                    {
+                                        "terminal_panel_top_half": {
+                                            "type": "panel",
+                                            "anchor_from": "top_middle",
+                                            "anchor_to": "top_middle",
+                                            "offset": [
+                                                0,
+                                                4.0
+                                            ],
+                                            "size": [
+                                                "100%+0px",
+                                                "50%+4px"
+                                            ],
+                                            "controls": [
+                                                {
+                                                    "title_label": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            7,
+                                                            0.0
+                                                        ],
+                                                        "size": [
+                                                            "90%",
+                                                            "default"
+                                                        ],
+                                                        "layer": 2,
+                                                        "color": "$title_text_color",
+                                                        "enable_profanity_filter": true,
+                                                        "localize": "$localize_title",
+                                                        "text": "ME驱动器",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "terminal_grid_scroll(0)@sw_ae2_terminal.terminal_grid_scroll": {
+                                                        "anchor_from": "bottom_middle",
+                                                        "anchor_to": "bottom_middle",
+                                                        "size": [
+                                                            172,
+                                                            90
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {}
+                                    },
+                                    {
+                                        "hotbar_grid@common.hotbar_grid_template": {}
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 1,
+                    "size": [
+                        180,
+                        202
+                    ]
+                }
+            },
+            {
+                "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+            },
+            {
+                "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+                "hold_icon@common.inventory_take_progress_icon_button": {}
+            },
+            {
+                "controller_gamepad_helpers_stack_panel": {
+                    "type": "stack_panel",
+                    "anchor_from": "bottom_middle",
+                    "anchor_to": "bottom_middle",
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_name": "#gamepad_helper_visible"
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "container_gamepad_helpers_second_row@crafting.container_gamepad_helpers_second_row": {}
+                        },
+                        {
+                            "container_gamepad_helpers@common.container_gamepad_helpers": {
+                                "$helper_a_control": "crafting.inventory_a_gamepad_helper",
+                                "$helper_x_control": "crafting.inventory_x_gamepad_helper",
+                                "$helper_y_control": "crafting.inventory_y_gamepad_helper"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {}
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {}
+            },
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 15
+                }
+            },
+            {
+                "gamepad_cursor@common.gamepad_cursor_button": {}
+            },
+            {
+                "drop_item_panel@crafting.drop_item_panel": {
+                    "layer": -1,
+                    "offset": [
+                        3.0,
+                        0.0
+                    ],
+                    "size": [
+                        800.0,
+                        800.0
+                    ]
+                }
+            }
+        ]
+    },
+    "deposit_plus": {
+        "type": "image",
+        "texture": "textures/ui/deposit_plus",
+        "size": [
+            16,
+            16
+        ],
+        "layer": 6,
+        "bindings": [
+            {
+                "binding_name": "#deposit_slot_visible",
+                "binding_name_override": "#visible",
+                "binding_type": "collection",
+                "binding_collection_name": "terminal_grid"
+            }
+        ]
+    }
+}

@@ -1,0 +1,6930 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sw_ae2:me_cable",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "sw_ae2:down_connection": [
+          false,
+          true
+        ],
+        "sw_ae2:up_connection": [
+          false,
+          true
+        ],
+        "sw_ae2:north_connection": [
+          false,
+          true
+        ],
+        "sw_ae2:south_connection": [
+          false,
+          true
+        ],
+        "sw_ae2:west_connection": [
+          false,
+          true
+        ],
+        "sw_ae2:east_connection": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.4
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1.0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#33D6E8",
+      "minecraft:geometry": {
+        "identifier": "geometry.sw_ae2_me_cable",
+        "bone_visibility": {
+          "core": true,
+          "down": "query.block_state('sw_ae2:down_connection')",
+          "up": "query.block_state('sw_ae2:up_connection')",
+          "north": "query.block_state('sw_ae2:north_connection')",
+          "south": "query.block_state('sw_ae2:south_connection')",
+          "west": "query.block_state('sw_ae2:west_connection')",
+          "east": "query.block_state('sw_ae2:east_connection')"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sw_ae2:me_cable",
+          "render_method": "blend"
+        }
+      },
+      "netease:solid": {
+        "value": false
+      },
+      "netease:block_entity": {
+        "tick": false,
+        "client_tick": false,
+        "movable": false
+      },
+      "netease:neighborchanged_sendto_script": {
+        "value": true
+      },
+      "netease:listen_block_remove": {
+        "value": true
+      }
+    },
+    "permutations": [
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && !query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && !query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && !query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && !query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && !query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('sw_ae2:down_connection') && query.block_state('sw_ae2:up_connection') && query.block_state('sw_ae2:north_connection') && query.block_state('sw_ae2:south_connection') && query.block_state('sw_ae2:west_connection') && query.block_state('sw_ae2:east_connection')",
+        "components": {
+          "netease:aabb": {
+            "collision": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ],
+            "clip": [
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.0,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  0.375,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.625,
+                  0.375
+                ],
+                "max": [
+                  0.625,
+                  1.0,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.0
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  0.375
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.625,
+                  0.625,
+                  1.0
+                ]
+              },
+              {
+                "min": [
+                  0.0,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  0.375,
+                  0.625,
+                  0.625
+                ]
+              },
+              {
+                "min": [
+                  0.625,
+                  0.375,
+                  0.375
+                ],
+                "max": [
+                  1.0,
+                  0.625,
+                  0.625
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

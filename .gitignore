@@ -1,0 +1,5 @@
+.idea/
+.mcs/
+*.pyc
+__pycache__/
+*.log

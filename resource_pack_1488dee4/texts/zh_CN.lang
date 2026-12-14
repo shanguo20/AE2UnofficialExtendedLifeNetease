@@ -1,0 +1,17 @@
+tile.sw_ae2:me_cable.name=ME线缆
+tile.sw_ae2:item_terminal.name=ME物品终端
+tile.sw_ae2:import_bus.name=ME输入总线
+tile.sw_ae2:export_bus.name=ME输出总线
+tile.sw_ae2:storage_bus.name=ME存储总线
+
+item.sw_ae2:me_cable.name=ME线缆
+item.sw_ae2:item_terminal.name=ME物品终端
+item.sw_ae2:import_bus.name=ME输入总线
+item.sw_ae2:export_bus.name=ME输出总线
+item.sw_ae2:storage_bus.name=ME存储总线
+tile.sw_ae2:controller.name=ME控制器
+item.sw_ae2:controller.name=ME控制器
+tile.sw_ae2:drive.name=ME驱动器
+item.sw_ae2:drive.name=ME驱动器
+item.sw_ae2:item_storage_cell_1k.name=1k物品存储元件
+item.sw_ae2:item_storage_cell_4k.name=4k物品存储元件

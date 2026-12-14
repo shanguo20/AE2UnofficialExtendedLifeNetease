@@ -1,0 +1,44 @@
+{
+  "resource_pack_name": "vanilla",
+  "texture_data": {
+    "sw_ae2:me_cable": {
+      "textures": "textures/blocks/me_cable"
+    },
+    "sw_ae2:item_terminal_front": {
+      "textures": "textures/blocks/item_terminal_front"
+    },
+    "sw_ae2:item_terminal_side": {
+      "textures": "textures/blocks/item_terminal_side"
+    },
+    "sw_ae2:import_bus_front": {
+      "textures": "textures/blocks/import_bus_front"
+    },
+    "sw_ae2:import_bus_side": {
+      "textures": "textures/blocks/import_bus_side"
+    },
+    "sw_ae2:export_bus_front": {
+      "textures": "textures/blocks/export_bus_front"
+    },
+    "sw_ae2:export_bus_side": {
+      "textures": "textures/blocks/export_bus_side"
+    },
+    "sw_ae2:storage_bus_front": {
+      "textures": "textures/blocks/storage_bus_front"
+    },
+    "sw_ae2:storage_bus_side": {
+      "textures": "textures/blocks/storage_bus_side"
+    },
+    "sw_ae2:controller": {
+      "textures": "textures/blocks/controller"
+    },
+    "sw_ae2:drive_front": {
+      "textures": "textures/blocks/drive_front"
+    },
+    "sw_ae2:drive_side": {
+      "textures": "textures/blocks/drive_side"
+    },
+    "sw_ae2:drive_cell": {
+      "textures": "textures/blocks/drive_cell"
+    }
+  }
+}

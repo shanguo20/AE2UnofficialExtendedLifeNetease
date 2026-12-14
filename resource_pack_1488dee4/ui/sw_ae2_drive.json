@@ -1,0 +1,205 @@
+{
+    "cell_overlay": {
+        "type": "image",
+        "$armor_overlay_size|default": [
+            16,
+            16
+        ],
+        "size": "$armor_overlay_size",
+        "layer": 2,
+        "texture": "textures/ui/empty_storage_cell",
+        "bindings": [
+            {
+                "binding_name_override": "#visible",
+                "binding_collection_name": "$item_collection_name",
+                "binding_type": "collection",
+                "binding_name": "#empty_cell_image_visible"
+            }
+        ]
+    },
+    "drive_screen_content": {
+        "type": "panel",
+        "controls": [
+            {
+                "root_panel@common.root_panel": {
+                    "controls": [
+                        {
+                            "common_panel@common.common_panel": {}
+                        },
+                        {
+                            "chest_panel": {
+                                "type": "panel",
+                                "layer": 5,
+                                "controls": [
+                                    {
+                                        "drive_panel_top_half": {
+                                            "type": "panel",
+                                            "anchor_from": "top_middle",
+                                            "anchor_to": "top_middle",
+                                            "offset": [
+                                                0,
+                                                4.0
+                                            ],
+                                            "size": [
+                                                "100%+0px",
+                                                "50%+4px"
+                                            ],
+                                            "controls": [
+                                                {
+                                                    "title_label": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            7,
+                                                            -1
+                                                        ],
+                                                        "size": [
+                                                            "90%",
+                                                            "default"
+                                                        ],
+                                                        "layer": 2,
+                                                        "color": "$title_text_color",
+                                                        "enable_profanity_filter": true,
+                                                        "localize": "$localize_title",
+                                                        "text": "ME驱动器",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "drive_grid": {
+                                                        "type": "grid",
+                                                        "anchor_from": "bottom_middle",
+                                                        "anchor_to": "bottom_middle",
+                                                        "layer": 10,
+                                                        "collection_name": "drive_cells",
+                                                        "grid_dimensions": [
+                                                            2,
+                                                            5
+                                                        ],
+                                                        "grid_item_template": "sw_ae2_drive.grid_item_for_drive_cells",
+                                                        "maximum_grid_items": "#maximum_grid_items",
+                                                        "bindings": [
+                                                            {
+                                                                "binding_name_override": "#maximum_grid_items",
+                                                                "binding_condition": "always_when_visible",
+                                                                "binding_name": "#drive_cell_count"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {}
+                                    },
+                                    {
+                                        "hotbar_grid@common.hotbar_grid_template": {}
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 1,
+                    "size": [
+                        176,
+                        202
+                    ]
+                }
+            },
+            {
+                "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+            },
+            {
+                "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+                "hold_icon@common.inventory_take_progress_icon_button": {}
+            },
+            {
+                "controller_gamepad_helpers_stack_panel": {
+                    "type": "stack_panel",
+                    "anchor_from": "bottom_middle",
+                    "anchor_to": "bottom_middle",
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_name": "#gamepad_helper_visible"
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "container_gamepad_helpers_second_row@crafting.container_gamepad_helpers_second_row": {}
+                        },
+                        {
+                            "container_gamepad_helpers@common.container_gamepad_helpers": {
+                                "$helper_a_control": "crafting.inventory_a_gamepad_helper",
+                                "$helper_x_control": "crafting.inventory_x_gamepad_helper",
+                                "$helper_y_control": "crafting.inventory_y_gamepad_helper"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {}
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {}
+            },
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 15
+                }
+            },
+            {
+                "gamepad_cursor@common.gamepad_cursor_button": {}
+            },
+            {
+                "drop_item_panel@crafting.drop_item_panel": {
+                    "layer": -1,
+                    "offset": [
+                        3.0,
+                        0.0
+                    ],
+                    "size": [
+                        800.0,
+                        800.0
+                    ]
+                }
+            }
+        ]
+    },
+    "grid_item_for_drive_cells@common.container_item": {
+        "$cell_overlay_ref": "sw_ae2_drive.cell_overlay",
+        "$item_collection_name": "drive_cells"
+    },
+    "main@crafting.inventory_screen_base": {
+        "$close_button_to_button_id": "button.close",
+        "$close_button_to_button_id|default": "button.close",
+        "$close_on_player_hurt|default": false,
+        "$screen_bg_content": "common.screen_background",
+        "$screen_content": "sw_ae2_drive.drive_screen_content",
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_cancel",
+                "mapping_type": "global",
+                "to_button_id": "button.close"
+            },
+            {
+                "from_button_id": "button.menu_inventory_cancel",
+                "mapping_type": "global",
+                "to_button_id": "button.close"
+            },
+            {
+                "mapping_type": "pressed",
+                "to_button_id": "button.shape_drawing"
+            }
+        ],
+        "cache_screen": false,
+        "close_on_player_hurt": "$close_on_player_hurt",
+        "send_telemetry": false
+    },
+    "namespace": "sw_ae2_drive"
+}

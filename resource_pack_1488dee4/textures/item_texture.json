@@ -1,0 +1,32 @@
+{
+  "resource_pack_name": "vanilla",
+  "texture_data": {
+    "sw_ae2:me_cable": {
+      "textures": "textures/items/me_cable"
+    },
+    "sw_ae2:item_terminal": {
+      "textures": "textures/items/item_terminal"
+    },
+    "sw_ae2:import_bus": {
+      "textures": "textures/items/import_bus"
+    },
+    "sw_ae2:export_bus": {
+      "textures": "textures/items/export_bus"
+    },
+    "sw_ae2:storage_bus": {
+      "textures": "textures/items/storage_bus"
+    },
+    "sw_ae2:controller": {
+      "textures": "textures/items/controller"
+    },
+    "sw_ae2:drive": {
+      "textures": "textures/items/drive"
+    },
+    "sw_ae2:item_storage_cell_1k": {
+      "textures": "textures/items/item_storage_cell_1k"
+    },
+    "sw_ae2:item_storage_cell_4k": {
+      "textures": "textures/items/item_storage_cell_4k"
+    }
+  }
+}

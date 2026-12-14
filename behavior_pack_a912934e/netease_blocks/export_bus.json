@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sw_ae2:export_bus",
+      "category": "Construction",
+      "register_to_create_menu": true
+    },
+    "components": {
+      "minecraft:destroy_time": {
+        "value": 1.0
+      },
+      "minecraft:explosion_resistance": {
+        "value": 5.0
+      },
+      "minecraft:block_light_absorption": {
+        "value": 0
+      },
+      "netease:block_entity": {
+        "tick": true,
+        "client_tick": false,
+        "movable": false
+      },
+      "netease:listen_block_remove": {
+        "value": true
+      }
+    }
+  }
+}

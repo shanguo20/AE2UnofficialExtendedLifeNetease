@@ -1,0 +1,64 @@
+{
+  "format_version": "1.1.0",
+  "sw_ae2:me_cable": {
+    "sound": "glass"
+  },
+  "sw_ae2:item_terminal": {
+    "textures": {
+      "up": "sw_ae2:item_terminal_side",
+      "down": "sw_ae2:item_terminal_side",
+      "north": "sw_ae2:item_terminal_front",
+      "south": "sw_ae2:item_terminal_side",
+      "west": "sw_ae2:item_terminal_side",
+      "east": "sw_ae2:item_terminal_side"
+    },
+    "sound": "metal"
+  },
+  "sw_ae2:import_bus": {
+    "textures": {
+      "up": "sw_ae2:import_bus_side",
+      "down": "sw_ae2:import_bus_side",
+      "north": "sw_ae2:import_bus_front",
+      "south": "sw_ae2:import_bus_side",
+      "west": "sw_ae2:import_bus_side",
+      "east": "sw_ae2:import_bus_side"
+    },
+    "sound": "metal"
+  },
+  "sw_ae2:export_bus": {
+    "textures": {
+      "up": "sw_ae2:export_bus_side",
+      "down": "sw_ae2:export_bus_side",
+      "north": "sw_ae2:export_bus_front",
+      "south": "sw_ae2:export_bus_side",
+      "west": "sw_ae2:export_bus_side",
+      "east": "sw_ae2:export_bus_side"
+    },
+    "sound": "metal"
+  },
+  "sw_ae2:storage_bus": {
+    "textures": {
+      "up": "sw_ae2:storage_bus_side",
+      "down": "sw_ae2:storage_bus_side",
+      "north": "sw_ae2:storage_bus_front",
+      "south": "sw_ae2:storage_bus_side",
+      "west": "sw_ae2:storage_bus_side",
+      "east": "sw_ae2:storage_bus_side"
+    },
+    "sound": "metal"
+  },
+  "sw_ae2:controller": {
+    "textures": {
+      "up": "sw_ae2:controller",
+      "down": "sw_ae2:controller",
+      "north": "sw_ae2:controller",
+      "south": "sw_ae2:controller",
+      "west": "sw_ae2:controller",
+      "east": "sw_ae2:controller"
+    },
+    "sound": "metal"
+  },
+  "sw_ae2:drive": {
+    "sound": "metal"
+  }
+}

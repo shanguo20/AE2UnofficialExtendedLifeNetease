@@ -1,0 +1,740 @@
+# -*- coding: utf-8 -*-
+"""SwAe2 服务端：网络、存储总线、输入/输出总线、物品终端。"""
+import json
+import math
+
+import mod.server.extraServerApi as serverApi
+from mod_log import logger
+
+from SwAe2Scripts.common import config, item_util as Ae2Util, cell_util
+from SwAe2Scripts.server.storage.container_io import Ae2Container
+from SwAe2Scripts.server.network.graph import MENetwork
+from SwAe2Scripts.common.network_registry import NetworkRegistry, FACE_DIR
+from SwAe2Scripts.server.container.service import ContainerService
+from SwAe2Scripts.server.container.drive_adapter import DriveAdapter
+from SwAe2Scripts.server.container.terminal_adapter import TerminalAdapter
+from SwAe2Scripts.common import drag_allocation as DragAllocation
+
+ServerSystem = serverApi.GetServerSystemCls()
+
+
+def _log(msg, *args):
+    try:
+        logger.info("[SwAe2] " + (msg % args if args else msg))
+    except Exception:
+        pass
+
+
+CABLE_STATE = {
+    0: "sw_ae2:down_connection",
+    1: "sw_ae2:up_connection",
+    2: "sw_ae2:north_connection",
+    3: "sw_ae2:south_connection",
+    4: "sw_ae2:west_connection",
+    5: "sw_ae2:east_connection",
+}
+
+
+class _UIBridge(object):
+    def __init__(self, server):
+        self.server = server
+
+    def notifyHeldChanged(self, playerId):
+        held = self.server.held.get(playerId)
+        self.server.NotifyToClient(playerId, "Ae2HeldChanged", {
+            "item": held.get("item") if held else None,
+            "source": held.get("source") if held else None,
+        })
+        opened = self.server.opened.get(playerId)
+        if opened and opened.get("blockName") == config.BLOCK_DRIVE:
+            self.server.sendDriveData(playerId, opened.get("blockPos"), opened.get("dimension"))
+
+    def notifySelected(self, playerId):
+        self.server.NotifyToClient(playerId, "Ae2SelectedChanged", {
+            "selected": self.server.selected.get(playerId),
+        })
+
+    def notifyBagChanged(self, playerId):
+        self.server.NotifyToClient(playerId, "Ae2BagChanged", {})
+
+    def notifyDriveChanged(self, playerId, pos, dimension):
+        self.server.sendDriveData(playerId, pos, dimension)
+
+    def handleDragAllocate(self, playerId, args, blockPos, dimension, blockName):
+        service = self.server.containerService
+        adapter = service.makeAdapter(blockName, playerId, blockPos, dimension)
+        if adapter is None:
+            return
+        frozen = args.get("frozen") or {}
+        candidates = args.get("candidates") or []
+        if not frozen or not candidates:
+            return
+        result = DragAllocation.allocate(
+            frozen.get("cursorKey"), candidates, frozen.get("item"),
+            frozen.get("count", 0), 64, frozen.get("mode", DragAllocation.MODE_MOUSE))
+        itemComp = self.server.getPlayerItemComp(playerId)
+        for change in result.get("changes") or []:
+            parsed = DragAllocation.parseSlotKey(change.get("slotKey"))
+            if not parsed:
+                continue
+            item = change.get("item")
+            if parsed[0] == "drive":
+                adapter.writeCell(parsed[1], item)
+            elif parsed[0] == "bag":
+                index = parsed[1]
+                if item:
+                    itemComp.SpawnItemToPlayerInv(item, playerId, index)
+                else:
+                    itemComp.SetInvItemNum(index, 0)
+        cursor = result.get("cursor")
+        cursorItem = cursor.get("item") if cursor else None
+        if frozen.get("mode") == DragAllocation.MODE_TOUCH:
+            self.server.held.pop(playerId, None)
+        elif cursorItem:
+            self.server.held[playerId] = {"item": cursorItem, "from": None, "source": None}
+        else:
+            self.server.held.pop(playerId, None)
+        adapter.onChanged(0)
+        adapter.onBagChanged()
+        self.notifyHeldChanged(playerId)
+
+    def handleSelect(self, playerId, collectionName, collectionIndex, slot,
+                     blockPos, dimension, blockName, args):
+        service = self.server.containerService
+        adapter = service.makeAdapter(blockName, playerId, blockPos, dimension)
+        if adapter is None:
+            return
+        selected = self.server.selected.get(playerId)
+        if not selected:
+            if slot is not None:
+                sourceItem = adapter.readCell(slot)
+            else:
+                bagIndex = service.bagIndex(collectionName, collectionIndex)
+                sourceItem = service.bagItem(playerId, bagIndex) if bagIndex is not None else None
+            if sourceItem:
+                self.server.selected[playerId] = (collectionName, collectionIndex)
+            self.notifySelected(playerId)
+            return
+        if selected == (collectionName, collectionIndex):
+            self.server.selected.pop(playerId, None)
+            self.notifySelected(playerId)
+            return
+        sourceCollection, sourceIndex = selected
+        service.moveTouchTo(adapter, sourceCollection, sourceIndex,
+                            collectionName, collectionIndex)
+        self.server.selected.pop(playerId, None)
+        self.notifySelected(playerId)
+
+
+class Ae2ServerSystem(ServerSystem):
+
+    def __init__(self, namespace, systemName):
+        ServerSystem.__init__(self, namespace, systemName)
+        self.levelId = serverApi.GetLevelId()
+        self.compFactory = serverApi.GetEngineCompFactory()
+        self.blockEntityComp = self.compFactory.CreateBlockEntityData(self.levelId)
+        self.blockInfoComp = self.compFactory.CreateBlockInfo(self.levelId)
+        self.blockStateComp = self.compFactory.CreateBlockState(self.levelId)
+        self.gameComp = self.compFactory.CreateGame(self.levelId)
+        self.itemComp = self.compFactory.CreateItem(self.levelId)
+        self.engineCompFactory = self.compFactory
+        self.gameComp = self.compFactory.CreateGame(self.levelId)
+        self.minecraftEnum = serverApi.GetMinecraftEnum()
+
+        MENetwork.blockEntityComp = self.blockEntityComp
+        MENetwork.blockComp = self.blockInfoComp
+        NetworkRegistry.blockComp = self.blockInfoComp
+        NetworkRegistry.blockEntityComp = self.blockEntityComp
+        Ae2Container.blockComp = self.blockInfoComp
+        Ae2Container.itemComp = self.itemComp
+        Ae2Container.blockEntityComp = self.blockEntityComp
+        Ae2Container.chestComp = self.compFactory.CreateChestBlock(self.levelId)
+        Ae2Container.playerPosFunc = self._playerPos
+        Ae2Container.driveChanged = self.updateDriveStates
+
+        self.gameTime = 0
+        self.held = {}
+        self.selected = {}
+        self.opened = {}
+        self.lastSlotArgs = {}
+        self.uiBridge = _UIBridge(self)
+        self.smelterUi = self.uiBridge
+        self.containerService = ContainerService(self)
+        self.containerService.registerAdapter(config.BLOCK_DRIVE, DriveAdapter)
+        self.containerService.registerAdapter(config.BLOCK_TERMINAL, TerminalAdapter)
+        self.viewers = {}
+        self.driveViewers = set()
+        self.useCooldown = {}
+        self.cableRefreshing = set()
+        self.cables = set()
+        self.ListenEvents()
+
+    def _playerPos(self, playerId):
+        try:
+            return self.compFactory.CreatePos(playerId).GetPos()
+        except Exception:
+            return (0, 0, 0)
+
+    def ListenEvents(self):
+        ns = serverApi.GetEngineNamespace()
+        sys = serverApi.GetEngineSystemName()
+        self.ListenForEvent(ns, sys, "ServerPlaceBlockEntityEvent", self, self.OnPlaceBlockEntity)
+        self.ListenForEvent(ns, sys, "ServerEntityTryPlaceBlockEvent", self, self.OnTryPlaceBlock)
+        self.ListenForEvent(ns, sys, "ServerBlockEntityTickEvent", self, self.OnBlockEntityTick)
+        self.ListenForEvent(ns, sys, "ServerBlockUseEvent", self, self.OnBlockUse)
+        self.ListenForEvent(ns, sys, "DestroyBlockEvent", self, self.OnDestroyBlock)
+        self.ListenForEvent(ns, sys, "ServerPlayerTryDestroyBlockEvent", self, self.OnTryDestroyBlock)
+        self.ListenForEvent(ns, sys, "BlockRemoveServerEvent", self, self.OnRemoveBlock)
+        self.ListenForEvent(ns, sys, "BlockNeighborChangedServerEvent", self, self.OnNeighborChanged)
+        self.ListenForEvent(ns, sys, "OnScriptTickServer", self, self.onScriptTick)
+
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2RequestData", self, self.OnRequestData)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2TakeItem", self, self.OnTakeItem)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2PutItem", self, self.OnPutItem)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2Close", self, self.OnClose)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2DriveRequest", self, self.OnDriveRequest)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2DrivePut", self, self.OnDrivePut)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2DriveTake", self, self.OnDriveTake)
+        self.ListenForEvent(config.mod_name, config.client_system_name, "Ae2SlotAction", self, self.OnSlotAction)
+
+
+    def Destroy(self):
+        self.UnListenAllEvents()
+        MENetwork.reset()
+        Ae2Container.playerPosFunc = None
+
+    # ==================== 方块实体 ====================
+
+    def ensureData(self, dim, pos, blockName=None):
+        data = self.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+        if data is None:
+            return None
+        expected = config.BLOCK_TYPE.get(blockName) if blockName else None
+        try:
+            current = data["type"]
+        except Exception:
+            current = None
+        if current is None and expected:
+            data["type"] = expected
+        return data
+
+    def OnPlaceBlockEntity(self, args):
+        blockName = args.get("blockName")
+        dim = args.get("dimension")
+        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        if blockName not in config.BLOCK_TYPE:
+            return
+        data = self.ensureData(dim, pos, blockName)
+        if data is not None:
+            data["type"] = config.BLOCK_TYPE[blockName]
+            if blockName == config.BLOCK_EXPORT:
+                try:
+                    data["filter"]
+                except Exception:
+                    data["filter"] = ""
+            if blockName == config.BLOCK_DRIVE:
+                try:
+                    data["cells"]
+                except Exception:
+                    data["cells"] = "[]"
+                self.updateDriveStates(pos, dim)
+        MENetwork.addBlock(dim, pos)
+        self.refreshAround(dim, pos)
+        # 放置事件触发时方块可能还没完全落地，延后一帧再刷一次
+        self.gameComp.AddTimer(0.1, lambda: self.refreshAround(dim, pos))
+
+    def OnTryPlaceBlock(self, args):
+        if args.get("fullName") not in config.BLOCK_TYPE:
+            return
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        # 放置前事件，等方块真正落地后再刷自己和邻居
+        self.gameComp.AddTimer(0.2, lambda: self.refreshAround(dim, pos))
+
+    def OnTryDestroyBlock(self, args):
+        if args.get("fullName") != config.BLOCK_DRIVE:
+            return
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        cells = Ae2Container.readDriveCells(pos, dim)
+        for cell in cells:
+            if cell:
+                self.itemComp.SpawnItemToLevel(cell, dim, pos)
+        Ae2Container.writeDriveCells(pos, dim, [])
+
+    def OnDestroyBlock(self, args):
+        blockName = args.get("fullName")
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        if blockName in config.BLOCK_TYPE:
+            MENetwork.removeBlock(dim, pos)
+            self.refreshAround(dim, pos)
+
+    def OnRemoveBlock(self, args):
+        blockName = args.get("fullName")
+        dim = args.get("dimension")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        if blockName in config.BLOCK_TYPE:
+            MENetwork.removeBlock(dim, pos)
+            self.refreshAround(dim, pos)
+
+    def OnNeighborChanged(self, args):
+        if args.get("blockName") not in config.BLOCK_TYPE:
+            return
+        dim = args.get("dimensionId")
+        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        self.refreshAround(dim, pos)
+
+    def refreshCable(self, dim, pos):
+        key = (dim, tuple(pos))
+        if key in self.cableRefreshing:
+            return
+        try:
+            block = self.blockInfoComp.GetBlockNew(tuple(pos), dim)
+        except Exception:
+            return
+        if not block or block.get("name") != config.BLOCK_CABLE:
+            self.cables.discard(key)
+            return
+        self.cables.add(key)
+        self.cableRefreshing.add(key)
+        try:
+            raw = self.blockStateComp.GetBlockStates(tuple(pos), dim) or {}
+            states = {}
+            for stateName in CABLE_STATE.values():
+                states[stateName] = bool(raw.get(stateName, False))
+            ownMask = NetworkRegistry.faceMask(dim, pos)
+            changed = False
+            for face, (dx, dy, dz, opposite) in FACE_DIR.items():
+                npos = (pos[0] + dx, pos[1] + dy, pos[2] + dz)
+                value = bool(ownMask & (1 << face)) and \
+                    NetworkRegistry.canConnect(dim, npos, opposite)
+                keyName = CABLE_STATE[face]
+                if states.get(keyName) != value:
+                    states[keyName] = value
+                    changed = True
+            if changed:
+                self.blockStateComp.SetBlockStates(tuple(pos), states, dim)
+        except Exception as e:
+            _log("set cable states fail %r", e)
+        finally:
+            self.cableRefreshing.discard(key)
+
+    def refreshAround(self, dim, pos):
+        self.refreshCable(dim, pos)
+        for dx, dy, dz in config.DIRECTIONS:
+            self.refreshCable(dim, (pos[0] + dx, pos[1] + dy, pos[2] + dz))
+
+    def onScriptTick(self):
+        self.gameTime += 1
+        if self.gameTime % 10 == 0:
+            for dim, pos in list(self.cables):
+                self.refreshCable(dim, pos)
+
+    # ==================== 总线 tick ====================
+
+    def OnBlockEntityTick(self, args):
+        blockName = args.get("blockName")
+        if blockName not in (config.BLOCK_IMPORT, config.BLOCK_EXPORT):
+            return
+        dim = args.get("dimension")
+        pos = (args.get("posX"), args.get("posY"), args.get("posZ"))
+        if self.gameTime % config.BUS_INTERVAL_TICKS != 0:
+            return
+        data = self.ensureData(dim, pos, blockName)
+        if data is None:
+            return
+        net = MENetwork.netAt(dim, pos)
+        if net is None:
+            return
+        try:
+            if blockName == config.BLOCK_IMPORT:
+                self.tickImport(net, pos, dim)
+            else:
+                self.tickExport(net, pos, dim, data)
+        except Exception as e:
+            _log("bus tick fail %r", e)
+
+    def tickImport(self, net, pos, dim):
+        storageKeys = set()
+        for cpos in Ae2Container.networkContainers(net):
+            storageKeys.add(Ae2Container.containerKey(cpos, dim))
+
+        for cpos, ckey in Ae2Container.adjacentContainers(pos, dim):
+            if ckey in storageKeys:
+                continue
+            size = Ae2Container.containerSize(cpos, dim)
+            for slot in range(size):
+                item = Ae2Container.readSlot(cpos, slot, dim)
+                if not item:
+                    continue
+                count = Ae2Util.countOf(item)
+                moved = Ae2Container.putIntoNetwork(net, item, excludeKeys={ckey})
+                if moved <= 0:
+                    continue
+                left = count - moved
+                writeItem = Ae2Util.cleanItem(item)
+                writeItem["count"] = left
+                Ae2Container.writeSlot(cpos, slot, dim, writeItem if left > 0 else None)
+                return
+
+    def tickExport(self, net, pos, dim, data):
+        raw = None
+        try:
+            raw = data["filter"]
+        except Exception:
+            raw = None
+        if not raw:
+            return
+        filterItem = Ae2Util.loadSlot(raw)
+        if not filterItem:
+            return
+        key = Ae2Util.keyOf(filterItem)
+        want = config.EXPORT_STACK_LIMIT
+        targets = Ae2Container.adjacentContainers(pos, dim)
+        for cpos, ckey in targets:
+            item, taken = Ae2Container.takeFromNetwork(net, key, want, excludeKeys={ckey})
+            if taken <= 0:
+                continue
+            inserted = Ae2Container.insertIntoContainer(cpos, dim, item, taken)
+            if inserted < taken:
+                left = Ae2Util.cleanItem(item)
+                left["count"] = taken - inserted
+                Ae2Container.putIntoNetwork(net, left)
+            return
+
+    # ==================== 终端 ====================
+
+    def OnBlockUse(self, args):
+        blockName = args.get("blockName")
+        playerId = args.get("playerId")
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        key = (playerId, pos, dim)
+        if self.gameTime - self.useCooldown.get(key, -100) < 10:
+            return
+        self.useCooldown[key] = self.gameTime
+        if blockName == config.BLOCK_DRIVE:
+            args["cancel"] = True
+            if playerId in self.driveViewers:
+                return
+            self.driveViewers.add(playerId)
+            self.opened[playerId] = {"blockPos": pos, "dimension": dim, "blockName": config.BLOCK_DRIVE}
+            self.NotifyToClient(playerId, "Ae2OpenDrive", {"pos": pos, "dim": dim})
+            return
+        if blockName == config.BLOCK_CONTROLLER:
+            args["cancel"] = True
+            net = MENetwork.netAt(dim, pos)
+            if net is None:
+                self.tip(playerId, "控制器没有连上网络")
+            else:
+                self.tip(playerId, "控制器：网络设备 %d，存储总线 %d，终端 %d" % (
+                    len(net["blocks"]), len(net["storages"]), len(net["terminals"])))
+            return
+        if blockName == config.BLOCK_TERMINAL:
+            if playerId in self.viewers:
+                args["cancel"] = True
+                return
+            net = MENetwork.netAt(dim, pos)
+            if net is None:
+                self.tip(playerId, "终端没有连上 ME 网络")
+                return
+            self.viewers[playerId] = (pos, dim)
+            self.opened[playerId] = {"blockPos": pos, "dimension": dim, "blockName": config.BLOCK_TERMINAL}
+            args["cancel"] = True
+            self.NotifyToClient(playerId, "Ae2OpenTerminal", {"pos": pos, "dim": dim})
+            return
+        if blockName == config.BLOCK_EXPORT:
+            args["cancel"] = True
+            self.setExportFilter(playerId, dim, pos, args.get("itemDict"))
+            return
+        if blockName == config.BLOCK_IMPORT:
+            args["cancel"] = True
+            net = MENetwork.netAt(dim, pos)
+            if net is None:
+                self.tip(playerId, "输入总线没有连上网络")
+            elif not net["storages"]:
+                self.tip(playerId, "网络里没有存储总线，物品无处可放")
+            else:
+                self.tip(playerId, "输入总线已连接：网络存储 %d 个" % len(net["storages"]))
+        elif blockName == config.BLOCK_STORAGE:
+            args["cancel"] = True
+            containers = Ae2Container.adjacentContainers(pos, dim)
+            if not containers:
+                self.tip(playerId, "存储总线面前没有原版容器（箱子/木桶/漏斗）")
+            else:
+                self.tip(playerId, "存储总线已接入 %d 个容器" % len(containers))
+        elif blockName == config.BLOCK_CABLE:
+            args["cancel"] = True
+            net = MENetwork.netAt(dim, pos)
+            states = self.blockStateComp.GetBlockStates(pos, dim) or {}
+            bits = "".join("1" if states.get(CABLE_STATE[i]) else "0" for i in range(6))
+            if net is None:
+                self.tip(playerId, "这根线缆不在任何网络里；连接位 %s" % bits)
+            else:
+                self.tip(playerId, "网络设备 %d，存储总线 %d；连接位 %s" % (
+                    len(net["blocks"]), len(net["storages"]), bits))
+
+    def updateDriveStates(self, pos, dim):
+        cells = Ae2Container.readDriveCells(pos, dim)
+        states = {}
+        for i in range(10):
+            cell = cells[i] if i < len(cells) else None
+            states["sw_ae2:slot_%d_filled" % (i + 1)] = bool(
+                cell and cell_util.isCell(cell))
+        states["sw_ae2:powered"] = True
+        self.blockStateComp.SetBlockStates(tuple(pos), states, dim)
+
+    def driveCellsForUI(self, pos, dim):
+        cells = Ae2Container.readDriveCells(pos, dim)
+        out = []
+        for i in range(10):
+            cell = cells[i] if i < len(cells) else None
+            out.append(Ae2Util.cleanItem(cell) if cell and cell_util.isCell(cell) else None)
+        return out
+
+    def sendDriveData(self, playerId, pos, dim):
+        held = self.held.get(playerId)
+        self.NotifyToClient(playerId, "Ae2DriveData", {
+            "cells": self.driveCellsForUI(pos, dim),
+            "held": held.get("item") if held else None,
+            "pos": pos,
+            "dim": dim,
+        })
+
+    def OnSlotAction(self, args):
+        if args.get("action") == "deposit":
+            self.depositToNetwork(args.get("playerId"), tuple(args.get("blockPos") or (0, 0, 0)),
+                                  args.get("dimension"))
+            return
+        self.lastSlotArgs[args.get("playerId")] = args
+        self.containerService.onSlotAction(args)
+
+    def depositToNetwork(self, playerId, pos, dim):
+        net = MENetwork.netAt(dim, pos)
+        if net is None:
+            return
+        held = self.held.get(playerId)
+        if held:
+            item = held["item"]
+            moved = Ae2Container.putIntoNetwork(net, item)
+            left = Ae2Util.countOf(item) - moved
+            if left > 0:
+                item["count"] = left
+            else:
+                self.held.pop(playerId, None)
+            self.uiBridge.notifyHeldChanged(playerId)
+            self.sendTerminalData(playerId)
+            return
+        selected = self.selected.get(playerId)
+        if not selected:
+            return
+        sourceCollection, sourceIndex = selected
+        index = self.containerService.bagIndex(sourceCollection, sourceIndex)
+        if index is None:
+            self.selected.pop(playerId, None)
+            return
+        item = self.containerService.bagItem(playerId, index)
+        if not item:
+            self.selected.pop(playerId, None)
+            return
+        moved = Ae2Container.putIntoNetwork(net, item)
+        left = Ae2Util.countOf(item) - moved
+        self.containerService.bagSetCount(playerId, index, left if left > 0 else 0)
+        self.selected.pop(playerId, None)
+        self.uiBridge.notifySelected(playerId)
+        self.sendTerminalData(playerId)
+
+    def getPlayerItemComp(self, playerId):
+        return self.compFactory.CreateItem(playerId)
+
+    def CreateEngineItemEntity(self, item, dimension, pos):
+        return ServerSystem.CreateEngineItemEntity(self, item, dimension, pos)
+
+    def throwDrop(self, entityId, playerId):
+        if not entityId:
+            return
+        try:
+            rot = self.compFactory.CreateRot(playerId).GetRot()
+            direction = serverApi.GetDirFromRot(rot)
+            self.compFactory.CreateActorMotion(entityId).SetMotion((direction[0] * 0.3, direction[1] * 0.3, direction[2] * 0.3))
+        except Exception as e:
+            _log("throw drop fail %r", e)
+
+    def bagIndexFromCollection(self, collectionName, collectionIndex):
+        if collectionName == "inventory_items":
+            return int(collectionIndex) + 9
+        if collectionName == "hotbar_items":
+            return int(collectionIndex)
+        return None
+
+    def isTouchPlayer(self, playerId):
+        try:
+            return self.compFactory.CreatePlayerView(playerId).GetToggleOption("INPUT_MODE") == 1
+        except Exception:
+            return False
+
+    def OnDriveRequest(self, args):
+        self.sendDriveData(args.get("__id__"), tuple(args.get("pos") or (0, 0, 0)), args.get("dim"))
+
+    def OnDrivePut(self, args):
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        slot = int(args.get("slot"))
+        itemComp = self.compFactory.CreateItem(playerId)
+        try:
+            held = itemComp.GetPlayerItem(self.minecraftEnum.ItemPosType.INVENTORY, slot, True)
+        except Exception:
+            held = None
+        if not held or not cell_util.isCell(held):
+            self.sendDriveData(playerId, pos, dim)
+            return
+        cells = Ae2Container.readDriveCells(pos, dim)
+        empty = -1
+        for i in range(10):
+            if i >= len(cells) or not cells[i]:
+                empty = i
+                break
+        if empty < 0:
+            self.tip(playerId, "驱动器已满")
+            self.sendDriveData(playerId, pos, dim)
+            return
+        while len(cells) <= empty:
+            cells.append(None)
+        cells[empty] = Ae2Util.cleanItem(held)
+        if not Ae2Container.writeDriveCells(pos, dim, cells):
+            self.tip(playerId, "写入驱动器失败")
+            self.sendDriveData(playerId, pos, dim)
+            return
+        try:
+            itemComp.SetInvItemNum(slot, 0)
+        except Exception as e:
+            _log("clear drive cell fail %r", e)
+        self.sendDriveData(playerId, pos, dim)
+
+    def OnDriveTake(self, args):
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        index = int(args.get("index"))
+        cells = Ae2Container.readDriveCells(pos, dim)
+        if index < 0 or index >= len(cells) or not cells[index]:
+            self.sendDriveData(playerId, pos, dim)
+            return
+        cell = Ae2Util.cleanItem(cells[index])
+        cells[index] = None
+        if not Ae2Container.writeDriveCells(pos, dim, cells):
+            self.sendDriveData(playerId, pos, dim)
+            return
+        try:
+            ok = self.compFactory.CreateItem(playerId).SpawnItemToPlayerInv(cell, playerId)
+        except Exception:
+            ok = False
+        if not ok:
+            self.itemComp.SpawnItemToLevel(cell, dim, pos)
+        self.sendDriveData(playerId, pos, dim)
+
+    def setExportFilter(self, playerId, dim, pos, held):
+        data = self.ensureData(dim, pos, config.BLOCK_EXPORT)
+        if data is None:
+            return
+        if not held or Ae2Util.nameOf(held) in ("", "minecraft:air"):
+            try:
+                held = self.compFactory.CreateItem(playerId).GetPlayerItem(
+                    self.minecraftEnum.ItemPosType.CARRIED, 0, True)
+            except Exception:
+                held = None
+        net = MENetwork.netAt(dim, pos)
+        storageCount = len(net["storages"]) if net else 0
+        if held and Ae2Util.nameOf(held) not in ("", "minecraft:air"):
+            data["filter"] = Ae2Util.dumpSlot(Ae2Util.cleanItem(held))
+            self.tip(playerId, "输出过滤：%s；网络存储 %d 个" % (
+                Ae2Util.nameOf(held), storageCount))
+        else:
+            data["filter"] = ""
+            self.tip(playerId, "已清空输出过滤；手持物品右键可设置")
+
+    def tip(self, playerId, msg):
+        try:
+            self.compFactory.CreateMsg(playerId).NotifyOneMessage(playerId, msg)
+        except Exception:
+            pass
+
+    def sendTerminalData(self, playerId):
+        opened = self.opened.get(playerId)
+        if not opened:
+            return
+        pos = opened.get("blockPos")
+        dim = opened.get("dimension")
+        net = MENetwork.netAt(dim, pos)
+        items = []
+        if net is not None:
+            items = Ae2Container.indexToList(Ae2Container.buildIndex(net))
+        self.NotifyToClient(playerId, "Ae2TerminalData", {"items": items, "pos": pos, "dim": dim})
+
+    def OnRequestData(self, args):
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        net = MENetwork.netAt(dim, pos)
+        items = []
+        if net is not None:
+            try:
+                items = Ae2Container.indexToList(Ae2Container.buildIndex(net))
+            except Exception as e:
+                _log("build index fail %r", e)
+        self.NotifyToClient(playerId, "Ae2TerminalData", {"items": items, "pos": pos, "dim": dim})
+
+    def OnTakeItem(self, args):
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        itemKey = args.get("itemKey")
+        count = int(args.get("count") or 1)
+        net = MENetwork.netAt(dim, pos)
+        if net is not None:
+            Ae2Container.takeByKey(net, itemKey, count, playerId)
+        self.OnRequestData({"__id__": playerId, "dim": dim, "pos": pos})
+
+    def OnPutItem(self, args):
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        slot = int(args.get("slot"))
+        count = int(args.get("count") or 1)
+        net = MENetwork.netAt(dim, pos)
+        if net is None:
+            return
+        itemComp = self.compFactory.CreateItem(playerId)
+        try:
+            item = itemComp.GetPlayerItem(self.minecraftEnum.ItemPosType.INVENTORY, slot, True)
+        except Exception:
+            item = None
+        if not item:
+            return
+        oldCount = Ae2Util.countOf(item)
+        want = min(count, oldCount)
+        putItem = Ae2Util.cleanItem(item)
+        putItem["count"] = want
+        try:
+            moved = Ae2Container.putIntoNetwork(net, putItem)
+        except Exception as e:
+            _log("put item fail %r", e)
+            moved = 0
+        if moved > 0:
+            try:
+                itemComp.SetInvItemNum(slot, oldCount - moved)
+            except Exception as e:
+                _log("set inv num fail %r", e)
+        self.OnRequestData({"__id__": playerId, "dim": dim, "pos": pos})
+
+    def OnClose(self, args):
+        playerId = args.get("__id__")
+        self.viewers.pop(playerId, None)
+        self.driveViewers.discard(playerId)
+        opened = self.opened.pop(playerId, None)
+        if self.held.get(playerId):
+            dimension = opened.get("dimension") if opened else 0
+            self.containerService.dropHeld(playerId, None, dimension)
+        self.selected.pop(playerId, None)

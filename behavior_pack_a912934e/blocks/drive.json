@@ -1,0 +1,162 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sw_ae2:drive",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "sw_ae2:slot_1_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_2_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_3_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_4_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_5_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_6_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_7_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_8_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_9_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:slot_10_filled": [
+          false,
+          true
+        ],
+        "sw_ae2:powered": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 10.0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#6F6F6F",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sw_ae2:drive_side",
+          "render_method": "opaque"
+        },
+        "north": {
+          "texture": "sw_ae2:drive_front",
+          "render_method": "opaque"
+        },
+        "cell": {
+          "texture": "sw_ae2:drive_cell",
+          "render_method": "opaque"
+        },
+        "state_led": {
+          "texture": "sw_ae2:drive_cell",
+          "render_method": "opaque"
+        }
+      },
+      "netease:block_entity": {
+        "tick": false,
+        "client_tick": false,
+        "movable": false
+      },
+      "netease:neighborchanged_sendto_script": {
+        "value": true
+      },
+      "netease:listen_block_remove": {
+        "value": true
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.drive",
+        "bone_visibility": {
+          "slot_1_cell_1k": "query.block_state('sw_ae2:slot_1_filled')",
+          "slot_1_cell_4k": false,
+          "slot_1_cell_16k": false,
+          "slot_1_cell_64k": false,
+          "slot_1_state_1": "query.block_state('sw_ae2:slot_1_filled') && query.block_state('sw_ae2:powered')",
+          "slot_1_state_2": false,
+          "slot_2_cell_1k": "query.block_state('sw_ae2:slot_2_filled')",
+          "slot_2_cell_4k": false,
+          "slot_2_cell_16k": false,
+          "slot_2_cell_64k": false,
+          "slot_2_state_1": "query.block_state('sw_ae2:slot_2_filled') && query.block_state('sw_ae2:powered')",
+          "slot_2_state_2": false,
+          "slot_3_cell_1k": "query.block_state('sw_ae2:slot_3_filled')",
+          "slot_3_cell_4k": false,
+          "slot_3_cell_16k": false,
+          "slot_3_cell_64k": false,
+          "slot_3_state_1": "query.block_state('sw_ae2:slot_3_filled') && query.block_state('sw_ae2:powered')",
+          "slot_3_state_2": false,
+          "slot_4_cell_1k": "query.block_state('sw_ae2:slot_4_filled')",
+          "slot_4_cell_4k": false,
+          "slot_4_cell_16k": false,
+          "slot_4_cell_64k": false,
+          "slot_4_state_1": "query.block_state('sw_ae2:slot_4_filled') && query.block_state('sw_ae2:powered')",
+          "slot_4_state_2": false,
+          "slot_5_cell_1k": "query.block_state('sw_ae2:slot_5_filled')",
+          "slot_5_cell_4k": false,
+          "slot_5_cell_16k": false,
+          "slot_5_cell_64k": false,
+          "slot_5_state_1": "query.block_state('sw_ae2:slot_5_filled') && query.block_state('sw_ae2:powered')",
+          "slot_5_state_2": false,
+          "slot_6_cell_1k": "query.block_state('sw_ae2:slot_6_filled')",
+          "slot_6_cell_4k": false,
+          "slot_6_cell_16k": false,
+          "slot_6_cell_64k": false,
+          "slot_6_state_1": "query.block_state('sw_ae2:slot_6_filled') && query.block_state('sw_ae2:powered')",
+          "slot_6_state_2": false,
+          "slot_7_cell_1k": "query.block_state('sw_ae2:slot_7_filled')",
+          "slot_7_cell_4k": false,
+          "slot_7_cell_16k": false,
+          "slot_7_cell_64k": false,
+          "slot_7_state_1": "query.block_state('sw_ae2:slot_7_filled') && query.block_state('sw_ae2:powered')",
+          "slot_7_state_2": false,
+          "slot_8_cell_1k": "query.block_state('sw_ae2:slot_8_filled')",
+          "slot_8_cell_4k": false,
+          "slot_8_cell_16k": false,
+          "slot_8_cell_64k": false,
+          "slot_8_state_1": "query.block_state('sw_ae2:slot_8_filled') && query.block_state('sw_ae2:powered')",
+          "slot_8_state_2": false,
+          "slot_9_cell_1k": "query.block_state('sw_ae2:slot_9_filled')",
+          "slot_9_cell_4k": false,
+          "slot_9_cell_16k": false,
+          "slot_9_cell_64k": false,
+          "slot_9_state_1": "query.block_state('sw_ae2:slot_9_filled') && query.block_state('sw_ae2:powered')",
+          "slot_9_state_2": false,
+          "slot_10_cell_1k": "query.block_state('sw_ae2:slot_10_filled')",
+          "slot_10_cell_4k": false,
+          "slot_10_cell_16k": false,
+          "slot_10_cell_64k": false,
+          "slot_10_state_1": "query.block_state('sw_ae2:slot_10_filled') && query.block_state('sw_ae2:powered')",
+          "slot_10_state_2": false
+        }
+      }
+    }
+  }
+}

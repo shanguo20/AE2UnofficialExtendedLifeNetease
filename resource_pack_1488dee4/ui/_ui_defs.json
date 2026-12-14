@@ -1,0 +1,7 @@
+{
+    "ui_defs": [
+        "ui/sw_ae2_drive.json",
+        "ui/sw_ae2_terminal.json",
+        "ui/netease_editor_template_namespace.json"
+    ]
+}
