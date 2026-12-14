@@ -145,6 +145,7 @@ class ServerSystem(ServerSystemBase):
         MENetwork.blockComp = self.blockInfoComp
         NetworkRegistry.blockComp = self.blockInfoComp
         NetworkRegistry.blockEntityComp = self.blockEntityComp
+        NetworkRegistry.blockStateComp = self.blockStateComp
         ContainerIO.blockComponent = self.blockInfoComp
         ContainerIO.itemComponent = self.itemComp
         ContainerIO.blockEntityComponent = self.blockEntityComp
@@ -239,6 +240,10 @@ class ServerSystem(ServerSystemBase):
                 except Exception:
                     data["cells"] = "[]"
                 self.updateDriveStates(pos, dim)
+            elif blockName == Config.BLOCK_TERMINAL:
+                backFace = NetworkRegistry.terminalBackFace(dim, pos)
+                if backFace is not None:
+                    data["network_faces"] = 1 << backFace
         MENetwork.addBlock(dim, pos)
         self.refreshAround(dim, pos)
         # 放置事件触发时方块可能还没完全落地，延后一帧再刷一次

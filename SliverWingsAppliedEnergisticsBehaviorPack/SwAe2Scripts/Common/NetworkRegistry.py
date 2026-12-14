@@ -30,6 +30,13 @@ class NetworkRegistry(object):
 
     blockComp = None
     blockEntityComp = None
+    blockStateComp = None
+    CARDINAL_FACE = {
+        "north": FACE_NORTH,
+        "south": FACE_SOUTH,
+        "west": FACE_WEST,
+        "east": FACE_EAST,
+    }
 
     @staticmethod
     def faceOfOffset(dx, dy, dz):
@@ -76,6 +83,20 @@ class NetworkRegistry(object):
         return block.get("name") in Config.ME_BLOCKS
 
     @staticmethod
+    def terminalBackFace(dim, pos):
+        if NetworkRegistry.blockStateComp is None:
+            return None
+        try:
+            states = NetworkRegistry.blockStateComp.GetBlockStates(tuple(pos), dim) or {}
+        except Exception:
+            return None
+        front = states.get("minecraft:cardinal_direction") or states.get("cardinal_direction")
+        face = NetworkRegistry.CARDINAL_FACE.get(front)
+        if face is None:
+            return None
+        return FACE_DIR[face][3]
+
+    @staticmethod
     def faceMask(dim, pos):
         data = NetworkRegistry.dataOf(dim, pos)
         if data is None:
@@ -84,6 +105,14 @@ class NetworkRegistry(object):
             mask = data["network_faces"]
         except Exception:
             mask = None
+        try:
+            blockType = data["type"]
+        except Exception:
+            blockType = None
+        if mask is None and blockType == Config.TYPE_TERMINAL:
+            backFace = NetworkRegistry.terminalBackFace(dim, pos)
+            if backFace is not None:
+                return 1 << backFace
         if mask is None:
             return 0x3F
         try:
