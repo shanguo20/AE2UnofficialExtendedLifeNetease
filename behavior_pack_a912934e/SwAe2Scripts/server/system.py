@@ -145,10 +145,10 @@ class ServerSystem(ServerSystemBase):
         MENetwork.blockComp = self.blockInfoComp
         NetworkRegistry.blockComp = self.blockInfoComp
         NetworkRegistry.blockEntityComp = self.blockEntityComp
-        ContainerIO.blockComp = self.blockInfoComp
-        ContainerIO.itemComp = self.itemComp
-        ContainerIO.blockEntityComp = self.blockEntityComp
-        ContainerIO.chestComp = self.compFactory.CreateChestBlock(self.levelId)
+        ContainerIO.blockComponent = self.blockInfoComp
+        ContainerIO.itemComponent = self.itemComp
+        ContainerIO.blockEntityComponent = self.blockEntityComp
+        ContainerIO.chestComponent = self.compFactory.CreateChestBlock(self.levelId)
         ContainerIO.playerPosFunc = self._playerPos
         ContainerIO.driveChanged = self.updateDriveStates
 

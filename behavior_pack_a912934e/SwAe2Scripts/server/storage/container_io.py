@@ -17,38 +17,38 @@ DIRECTIONS = config.DIRECTIONS
 
 class ContainerIO(object):
 
-    blockComp = None
-    itemComp = None
-    blockEntityComp = None
-    chestComp = None
+    blockComponent = None
+    itemComponent = None
+    blockEntityComponent = None
+    chestComponent = None
 
     # ==================== 基础读写 ====================
 
     @staticmethod
-    def containerSize(pos, dim):
+    def containerSize(position, dimension):
         try:
-            return int(ContainerIO.itemComp.GetContainerSize(tuple(pos), dim) or 0)
+            return int(ContainerIO.itemComponent.GetContainerSize(tuple(position), dimension) or 0)
         except Exception:
             return 0
 
     @staticmethod
-    def containerKey(pos, dim):
+    def containerKey(position, dimension):
         """大箱子两个半块归一到坐标较小的那个，避免同一份 54 格读两遍。"""
-        pos = tuple(pos)
+        position = tuple(position)
         try:
-            paired = ContainerIO.chestComp.GetChestPairedPosition(pos, dim)
+            paired = ContainerIO.chestComponent.GetChestPairedPosition(position, dimension)
             if paired is not None:
                 paired = tuple(paired)
-                if len(paired) == 3 and paired < pos:
+                if len(paired) == 3 and paired < position:
                     return paired
         except Exception:
             pass
-        return pos
+        return position
 
     @staticmethod
-    def isContainer(pos, dim):
+    def isContainer(position, dimension):
         try:
-            block = ContainerIO.blockComp.GetBlockNew(tuple(pos), dim)
+            block = ContainerIO.blockComponent.GetBlockNew(tuple(position), dimension)
         except Exception:
             return False
         if not block:
@@ -56,82 +56,82 @@ class ContainerIO(object):
         name = block.get("name")
         if name in config.CONTAINER_BLOCKS:
             return True
-        return ContainerIO.containerSize(pos, dim) > 0
+        return ContainerIO.containerSize(position, dimension) > 0
 
     @staticmethod
-    def adjacentContainers(pos, dim):
+    def adjacentContainers(position, dimension):
         """返回 [(containerPos, containerKey)]，同一容器只出现一次。"""
         result = []
         seen = set()
-        for dx, dy, dz in DIRECTIONS:
-            npos = (pos[0] + dx, pos[1] + dy, pos[2] + dz)
-            if not ContainerIO.isContainer(npos, dim):
+        for offsetX, offsetY, offsetZ in DIRECTIONS:
+            neighborPosition = (position[0] + offsetX, position[1] + offsetY, position[2] + offsetZ)
+            if not ContainerIO.isContainer(neighborPosition, dimension):
                 continue
-            key = ContainerIO.containerKey(npos, dim)
+            key = ContainerIO.containerKey(neighborPosition, dimension)
             if key in seen:
                 continue
             seen.add(key)
-            result.append((npos, key))
+            result.append((neighborPosition, key))
         return result
 
     @staticmethod
-    def readSlot(pos, slot, dim):
+    def readSlot(position, slot, dimension):
         try:
-            item = ContainerIO.itemComp.GetContainerItem(tuple(pos), slot, dim, True)
+            item = ContainerIO.itemComponent.GetContainerItem(tuple(position), slot, dimension, True)
         except Exception:
             return None
         return ItemUtil.cleanItem(item)
 
     @staticmethod
-    def writeSlot(pos, slot, dim, item):
+    def writeSlot(position, slot, dimension, item):
         try:
             if item:
-                ok = ContainerIO.itemComp.SpawnItemToContainer(
-                    ItemUtil.cleanItem(item), slot, tuple(pos), dim)
+                ok = ContainerIO.itemComponent.SpawnItemToContainer(
+                    ItemUtil.cleanItem(item), slot, tuple(position), dimension)
             else:
-                ok = ContainerIO.itemComp.SpawnItemToContainer({}, slot, tuple(pos), dim)
+                ok = ContainerIO.itemComponent.SpawnItemToContainer({}, slot, tuple(position), dimension)
             return bool(ok)
         except Exception:
             return False
 
     @staticmethod
-    def readAll(pos, dim):
-        size = ContainerIO.containerSize(pos, dim)
+    def readAll(position, dimension):
+        size = ContainerIO.containerSize(position, dimension)
         items = []
         for slot in range(size):
-            items.append(ContainerIO.readSlot(pos, slot, dim))
+            items.append(ContainerIO.readSlot(position, slot, dimension))
         return items
 
     # ==================== 网络索引 ====================
 
     @staticmethod
-    def networkContainers(net):
+    def networkContainers(network):
         """网络里所有存储总线背后的容器，去重。"""
         containers = []
         seen = set()
-        for storagePos in net.get("storages", ()):
-            for cpos, key in ContainerIO.adjacentContainers(storagePos, net["dim"]):
+        for storagePos in network.get("storages", ()):
+            for containerPosition, key in ContainerIO.adjacentContainers(storagePos, network["dim"]):
                 if key in seen:
                     continue
                 seen.add(key)
-                containers.append(cpos)
+                containers.append(containerPosition)
         return containers
 
     @staticmethod
     def itemDisplayName(name, aux):
         try:
-            info = ContainerIO.itemComp.GetItemBasicInfo(name, aux, False)
+            info = ContainerIO.itemComponent.GetItemBasicInfo(name, aux, False)
             return info.get("name") or info.get("itemName") or name
         except Exception:
             return name
 
     @staticmethod
-    def networkDrives(net):
-        return [tuple(p) for p in net.get("drives", ())]
+    def networkDrives(network):
+        return [tuple(p) for p in network.get("drives", ())]
 
     @staticmethod
-    def readDriveCells(pos, dim):
-        data = ContainerIO.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+    def readDriveCells(position, dimension):
+        data = ContainerIO.blockEntityComponent.GetBlockEntityData(dimension, tuple(position))
         if data is None:
             return []
         try:
@@ -158,8 +158,8 @@ class ContainerIO(object):
         return [ItemUtil.cleanItem(c) for c in cells]
 
     @staticmethod
-    def writeDriveCells(pos, dim, cells):
-        data = ContainerIO.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+    def writeDriveCells(position, dimension, cells):
+        data = ContainerIO.blockEntityComponent.GetBlockEntityData(dimension, tuple(position))
         if data is None:
             return False
         text = json.dumps([ItemUtil.cleanItem(c) for c in cells], ensure_ascii=False)
@@ -172,14 +172,14 @@ class ContainerIO(object):
             return False
 
     @staticmethod
-    def buildIndex(net):
+    def buildIndex(network):
         """key -> {item, count, sources:[(kind, ...)]}"""
         index = {}
-        dim = net["dim"]
-        for cpos in ContainerIO.networkContainers(net):
-            size = ContainerIO.containerSize(cpos, dim)
+        dimension = network["dim"]
+        for containerPosition in ContainerIO.networkContainers(network):
+            size = ContainerIO.containerSize(containerPosition, dimension)
             for slot in range(size):
-                item = ContainerIO.readSlot(cpos, slot, dim)
+                item = ContainerIO.readSlot(containerPosition, slot, dimension)
                 if not item:
                     continue
                 key = ItemUtil.keyOf(item)
@@ -190,10 +190,10 @@ class ContainerIO(object):
                     row = {"item": exemplar, "count": 0, "sources": []}
                     index[key] = row
                 row["count"] += ItemUtil.countOf(item)
-                row["sources"].append(("container", tuple(cpos), slot))
+                row["sources"].append(("container", tuple(containerPosition), slot))
 
-        for drivePos in ContainerIO.networkDrives(net):
-            cells = ContainerIO.readDriveCells(drivePos, dim)
+        for drivePos in ContainerIO.networkDrives(network):
+            cells = ContainerIO.readDriveCells(drivePos, dimension)
             for cellIndex, cell in enumerate(cells):
                 if not cell_util.isCell(cell):
                     continue
@@ -224,14 +224,14 @@ class ContainerIO(object):
     # ==================== 取物 ====================
 
     @staticmethod
-    def takeFromNetwork(net, itemKey, want, excludeKeys=None):
+    def takeFromNetwork(network, itemKey, want, excludeKeys=None):
         """从网络源格实时扣除，返回 (itemDict, 实际取到数量)。"""
-        index = ContainerIO.buildIndex(net)
+        index = ContainerIO.buildIndex(network)
         row = index.get(itemKey)
         if not row or want <= 0:
             return None, 0
         excludeKeys = excludeKeys or set()
-        dim = net["dim"]
+        dimension = network["dim"]
         item = ItemUtil.cleanItem(row["item"])
         item["count"] = 0
         taken = 0
@@ -240,11 +240,11 @@ class ContainerIO(object):
                 break
             kind = source[0]
             if kind == "container":
-                cpos, slot = source[1], source[2]
-                key = ContainerIO.containerKey(cpos, dim)
+                containerPosition, slot = source[1], source[2]
+                key = ContainerIO.containerKey(containerPosition, dimension)
                 if key in excludeKeys:
                     continue
-                live = ContainerIO.readSlot(cpos, slot, dim)
+                live = ContainerIO.readSlot(containerPosition, slot, dimension)
                 if not live or ItemUtil.keyOf(live) != itemKey:
                     continue
                 liveCount = ItemUtil.countOf(live)
@@ -254,16 +254,16 @@ class ContainerIO(object):
                 expect = liveCount - move
                 writeItem = ItemUtil.cleanItem(live)
                 writeItem["count"] = expect
-                if not ContainerIO.writeSlot(cpos, slot, dim, writeItem if expect > 0 else None):
+                if not ContainerIO.writeSlot(containerPosition, slot, dimension, writeItem if expect > 0 else None):
                     continue
-                after = ContainerIO.readSlot(cpos, slot, dim)
+                after = ContainerIO.readSlot(containerPosition, slot, dimension)
                 if ItemUtil.countOf(after) != expect:
                     continue
                 taken += move
                 item["count"] = taken
             elif kind == "cell":
                 drivePos, cellIndex = source[1], source[2]
-                cells = ContainerIO.readDriveCells(drivePos, dim)
+                cells = ContainerIO.readDriveCells(drivePos, dimension)
                 if cellIndex >= len(cells) or not cell_util.isCell(cells[cellIndex]):
                     continue
                 data = cell_util.load(cells[cellIndex])
@@ -271,10 +271,10 @@ class ContainerIO(object):
                 if move <= 0:
                     continue
                 cells[cellIndex] = cell_util.save(cells[cellIndex], data, ContainerIO.itemDisplayName)
-                if not ContainerIO.writeDriveCells(drivePos, dim, cells):
+                if not ContainerIO.writeDriveCells(drivePos, dimension, cells):
                     continue
                 if ContainerIO.driveChanged:
-                    ContainerIO.driveChanged(drivePos, dim)
+                    ContainerIO.driveChanged(drivePos, dimension)
                 taken += move
                 item["count"] = taken
         if taken <= 0:
@@ -282,44 +282,44 @@ class ContainerIO(object):
         return item, taken
 
     @staticmethod
-    def takeByKey(net, itemKey, want, playerId):
-        index = ContainerIO.buildIndex(net)
+    def takeByKey(network, itemKey, want, playerId):
+        index = ContainerIO.buildIndex(network)
         row = index.get(itemKey)
         if not row:
             return 0
-        maxStack = ItemUtil.maxStack(ContainerIO.itemComp, row["item"])
+        maxStack = ItemUtil.maxStack(ContainerIO.itemComponent, row["item"])
         want = min(want, maxStack)
-        item, taken = ContainerIO.takeFromNetwork(net, itemKey, want)
+        item, taken = ContainerIO.takeFromNetwork(network, itemKey, want)
         if taken <= 0:
             return 0
         giveItem = ItemUtil.cleanItem(item)
         giveItem["count"] = taken
         try:
-            ok = ContainerIO.itemComp.SpawnItemToPlayerInv(giveItem, playerId)
+            ok = ContainerIO.itemComponent.SpawnItemToPlayerInv(giveItem, playerId)
         except Exception:
             ok = False
         if not ok:
-            ContainerIO.dropItem(giveItem, net["dim"], playerId)
+            ContainerIO.dropItem(giveItem, network["dim"], playerId)
         return taken
 
     # ==================== 放物 ====================
 
     @staticmethod
-    def putIntoNetwork(net, item, excludeKeys=None):
+    def putIntoNetwork(network, item, excludeKeys=None):
         """先塞驱动器里的元件，再塞存储总线背后的容器。"""
         if not item:
             return 0
         excludeKeys = excludeKeys or set()
-        dim = net["dim"]
+        dimension = network["dim"]
         remain = ItemUtil.countOf(item)
         if remain <= 0:
             return 0
         movedTotal = 0
 
-        for drivePos in ContainerIO.networkDrives(net):
+        for drivePos in ContainerIO.networkDrives(network):
             if remain <= 0:
                 break
-            cells = ContainerIO.readDriveCells(drivePos, dim)
+            cells = ContainerIO.readDriveCells(drivePos, dimension)
             changed = False
             for index, cell in enumerate(cells):
                 if remain <= 0:
@@ -335,32 +335,32 @@ class ContainerIO(object):
                 remain -= moved
                 movedTotal += moved
             if changed:
-                ContainerIO.writeDriveCells(drivePos, dim, cells)
+                ContainerIO.writeDriveCells(drivePos, dimension, cells)
                 if ContainerIO.driveChanged:
-                    ContainerIO.driveChanged(drivePos, dim)
+                    ContainerIO.driveChanged(drivePos, dimension)
 
-        for cpos in ContainerIO.networkContainers(net):
+        for containerPosition in ContainerIO.networkContainers(network):
             if remain <= 0:
                 break
-            key = ContainerIO.containerKey(cpos, dim)
+            key = ContainerIO.containerKey(containerPosition, dimension)
             if key in excludeKeys:
                 continue
-            moved = ContainerIO.insertIntoContainer(cpos, dim, item, remain)
+            moved = ContainerIO.insertIntoContainer(containerPosition, dimension, item, remain)
             remain -= moved
             movedTotal += moved
         return movedTotal
 
     @staticmethod
-    def insertIntoContainer(pos, dim, item, limit):
+    def insertIntoContainer(position, dimension, item, limit):
         """往单个容器里塞，返回塞进去的数量。"""
         if not item or limit <= 0:
             return 0
-        size = ContainerIO.containerSize(pos, dim)
+        size = ContainerIO.containerSize(position, dimension)
         if size <= 0:
             return 0
         source = ItemUtil.cleanItem(item)
         sourceKey = ItemUtil.keyOf(source)
-        maxStack = ItemUtil.maxStack(ContainerIO.itemComp, source)
+        maxStack = ItemUtil.maxStack(ContainerIO.itemComponent, source)
         remain = min(limit, ItemUtil.countOf(source))
         moved = 0
 
@@ -368,7 +368,7 @@ class ContainerIO(object):
         for slot in range(size):
             if remain <= 0:
                 break
-            live = ContainerIO.readSlot(pos, slot, dim)
+            live = ContainerIO.readSlot(position, slot, dimension)
             if not live or ItemUtil.keyOf(live) != sourceKey:
                 continue
             liveCount = ItemUtil.countOf(live)
@@ -378,9 +378,9 @@ class ContainerIO(object):
             move = min(room, remain)
             writeItem = ItemUtil.cleanItem(live)
             writeItem["count"] = liveCount + move
-            if not ContainerIO.writeSlot(pos, slot, dim, writeItem):
+            if not ContainerIO.writeSlot(position, slot, dimension, writeItem):
                 continue
-            after = ContainerIO.readSlot(pos, slot, dim)
+            after = ContainerIO.readSlot(position, slot, dimension)
             if ItemUtil.countOf(after) != liveCount + move:
                 continue
             remain -= move
@@ -390,14 +390,14 @@ class ContainerIO(object):
         for slot in range(size):
             if remain <= 0:
                 break
-            if ContainerIO.readSlot(pos, slot, dim):
+            if ContainerIO.readSlot(position, slot, dimension):
                 continue
             move = min(maxStack, remain)
             writeItem = ItemUtil.cleanItem(source)
             writeItem["count"] = move
-            if not ContainerIO.writeSlot(pos, slot, dim, writeItem):
+            if not ContainerIO.writeSlot(position, slot, dimension, writeItem):
                 continue
-            after = ContainerIO.readSlot(pos, slot, dim)
+            after = ContainerIO.readSlot(position, slot, dimension)
             if ItemUtil.countOf(after) != move:
                 continue
             remain -= move
@@ -407,19 +407,19 @@ class ContainerIO(object):
     # ==================== 掉落 ====================
 
     @staticmethod
-    def dropItem(item, dim, playerId):
+    def dropItem(item, dimension, playerId):
         try:
-            comp = ContainerIO.blockComp
+            comp = ContainerIO.blockComponent
             if comp is None:
                 return
-            posComp = ContainerIO.itemComp
+            posComp = ContainerIO.itemComponent
             # SpawnItemToLevel 用玩家当前位置；失败也不抛
             playerPos = (0, 0, 0)
             try:
                 playerPos = ContainerIO.playerPos(playerId)
             except Exception:
                 pass
-            ContainerIO.itemComp.SpawnItemToLevel(item, dim, playerPos)
+            ContainerIO.itemComponent.SpawnItemToLevel(item, dimension, playerPos)
         except Exception:
             pass
 
