@@ -45,6 +45,36 @@
     },
     "sw_ae2:item_terminal_side": {
       "textures": "textures/blocks/item_terminal_side"
+    },
+    "sw_ae2:ae2_import_bus": {
+      "textures": "textures/blocks/ae2_import_bus"
+    },
+    "sw_ae2:ae2_import_bus_sides": {
+      "textures": "textures/blocks/ae2_import_bus_sides"
+    },
+    "sw_ae2:ae2_export_bus": {
+      "textures": "textures/blocks/ae2_export_bus"
+    },
+    "sw_ae2:ae2_export_bus_sides": {
+      "textures": "textures/blocks/ae2_export_bus_sides"
+    },
+    "sw_ae2:ae2_storage_bus": {
+      "textures": "textures/blocks/ae2_storage_bus"
+    },
+    "sw_ae2:ae2_storage_bus_back": {
+      "textures": "textures/blocks/ae2_storage_bus_back"
+    },
+    "sw_ae2:ae2_storage_bus_sides": {
+      "textures": "textures/blocks/ae2_storage_bus_sides"
+    },
+    "sw_ae2:ae2_monitor_back": {
+      "textures": "textures/blocks/ae2_monitor_back"
+    },
+    "sw_ae2:ae2_monitor_back_no_status": {
+      "textures": "textures/blocks/ae2_monitor_back_no_status"
+    },
+    "sw_ae2:ae2_monitor_sides_status": {
+      "textures": "textures/blocks/ae2_monitor_sides_status"
     }
   }
 }

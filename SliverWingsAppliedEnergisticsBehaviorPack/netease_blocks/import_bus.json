@@ -1,21 +1,13 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.21.120",
   "minecraft:block": {
     "description": {
       "identifier": "sw_ae2:import_bus",
-      "category": "Construction",
-      "register_to_create_menu": true
+      "menu_category": {
+        "category": "construction"
+      }
     },
     "components": {
-      "minecraft:destroy_time": {
-        "value": 1.0
-      },
-      "minecraft:explosion_resistance": {
-        "value": 5.0
-      },
-      "minecraft:block_light_absorption": {
-        "value": 0
-      },
       "netease:block_entity": {
         "tick": true,
         "client_tick": false,
@@ -23,6 +15,62 @@
       },
       "netease:listen_block_remove": {
         "value": true
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 5.0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:geometry": {
+        "identifier": "geometry.import_bus"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sw_ae2:ae2_monitor_back",
+          "render_method": "opaque"
+        },
+        "front": {
+          "texture": "sw_ae2:ae2_import_bus",
+          "render_method": "opaque"
+        },
+        "sides": {
+          "texture": "sw_ae2:ae2_import_bus_sides",
+          "render_method": "opaque"
+        },
+        "back": {
+          "texture": "sw_ae2:ae2_import_bus_sides",
+          "render_method": "opaque"
+        },
+        "sidesStatus": {
+          "texture": "sw_ae2:ae2_monitor_sides_status",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -4,
+          4,
+          -8
+        ],
+        "size": [
+          8,
+          8,
+          5
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          4,
+          -8
+        ],
+        "size": [
+          8,
+          8,
+          5
+        ]
       }
     }
   }
