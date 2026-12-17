@@ -482,7 +482,7 @@ class ServerSystem(ServerSystemBase):
                 self.tip(playerId, "控制器没有连上网络")
             else:
                 used = len(MENetwork.channelDevices(net))
-                self.tip(playerId, "控制器：设备 %d，频道 %d/%d，存储总线 %d" % (
+                self.tip(playerId, "控制器：方块 %d，频道设备 %d/%d，存储总线 %d" % (
                     len(net["blocks"]), used, MENetwork.channelLimit(net), len(net["storages"])))
             return
         if blockName == Config.BLOCK_TERMINAL:

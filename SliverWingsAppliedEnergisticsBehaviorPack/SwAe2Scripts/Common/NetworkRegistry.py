@@ -94,7 +94,8 @@ class NetworkRegistry(object):
         face = NetworkRegistry.CARDINAL_FACE.get(front)
         if face is None:
             return None
-        return FACE_DIR[face][3]
+        # 终端模型的实际正面是 state 的反方向，state 指向背面。
+        return face
 
     @staticmethod
     def faceMask(dim, pos):
@@ -109,7 +110,7 @@ class NetworkRegistry(object):
             blockType = data["type"]
         except Exception:
             blockType = None
-        if mask is None and blockType == Config.TYPE_TERMINAL:
+        if blockType == Config.TYPE_TERMINAL:
             backFace = NetworkRegistry.terminalBackFace(dim, pos)
             if backFace is not None:
                 return 1 << backFace
