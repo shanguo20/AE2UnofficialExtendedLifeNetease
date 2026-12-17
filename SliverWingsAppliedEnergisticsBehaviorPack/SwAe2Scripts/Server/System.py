@@ -6,10 +6,10 @@ import math
 import mod.server.extraServerApi as serverApi
 from mod_log import logger
 
-from SwAe2Scripts.Common import Config, ItemUtil, CellUtil
+from SwAe2Scripts.Common import Config
 from SwAe2Scripts.Server.Storage.ContainerIO import ContainerIO
 from SwAe2Scripts.Server.Network.Graph import MENetwork
-from SwAe2Scripts.Common.NetworkRegistry import NetworkRegistry, FACE_DIR
+from SwAe2Scripts.Common.NetworkRegistry import NetworkRegistry
 from SwAe2Scripts.Server.Container.Service import ContainerService
 from SwAe2Scripts.Server.Features.Drive.Adapter import DriveAdapter
 from SwAe2Scripts.Server.Features.Terminal.Adapter import TerminalAdapter
@@ -18,7 +18,7 @@ from SwAe2Scripts.Server.Features.Drive.DriveManager import DriveManager
 from SwAe2Scripts.Server.Features.Terminal.TerminalManager import TerminalManager
 from SwAe2Scripts.Server.Network.NetworkManager import NetworkManager
 from SwAe2Scripts.Server.Features.Controller.ControllerManager import ControllerManager
-from SwAe2Scripts.Common import DragAllocation
+from SwAe2Scripts.Server.Container.UIBridge import UIBridge
 
 ServerSystemBase = serverApi.GetServerSystemCls()
 
@@ -30,97 +30,6 @@ def _log(msg, *args):
         pass
 
 
-
-
-class _UIBridge(object):
-    def __init__(self, server):
-        self.server = server
-
-    def notifyHeldChanged(self, playerId):
-        held = self.server.held.get(playerId)
-        self.server.NotifyToClient(playerId, "Ae2HeldChanged", {
-            "item": held.get("item") if held else None,
-            "source": held.get("source") if held else None,
-        })
-        opened = self.server.opened.get(playerId)
-        if opened and opened.get("blockName") == Config.BLOCK_DRIVE:
-            self.server.sendDriveData(playerId, opened.get("blockPos"), opened.get("dimension"))
-
-    def notifySelected(self, playerId):
-        self.server.NotifyToClient(playerId, "Ae2SelectedChanged", {
-            "selected": self.server.selected.get(playerId),
-        })
-
-    def notifyBagChanged(self, playerId):
-        self.server.NotifyToClient(playerId, "Ae2BagChanged", {})
-
-    def notifyDriveChanged(self, playerId, pos, dimension):
-        self.server.sendDriveData(playerId, pos, dimension)
-
-    def handleDragAllocate(self, playerId, args, blockPos, dimension, blockName):
-        service = self.server.containerService
-        adapter = service.makeAdapter(blockName, playerId, blockPos, dimension)
-        if adapter is None:
-            return
-        frozen = args.get("frozen") or {}
-        candidates = args.get("candidates") or []
-        if not frozen or not candidates:
-            return
-        result = DragAllocation.allocate(
-            frozen.get("cursorKey"), candidates, frozen.get("item"),
-            frozen.get("count", 0), 64, frozen.get("mode", DragAllocation.MODE_MOUSE))
-        itemComp = self.server.getPlayerItemComp(playerId)
-        for change in result.get("changes") or []:
-            parsed = DragAllocation.parseSlotKey(change.get("slotKey"))
-            if not parsed:
-                continue
-            item = change.get("item")
-            if parsed[0] == "drive":
-                adapter.writeCell(parsed[1], item)
-            elif parsed[0] == "bag":
-                index = parsed[1]
-                if item:
-                    itemComp.SpawnItemToPlayerInv(item, playerId, index)
-                else:
-                    itemComp.SetInvItemNum(index, 0)
-        cursor = result.get("cursor")
-        cursorItem = cursor.get("item") if cursor else None
-        if frozen.get("mode") == DragAllocation.MODE_TOUCH:
-            self.server.held.pop(playerId, None)
-        elif cursorItem:
-            self.server.held[playerId] = {"item": cursorItem, "from": None, "source": None}
-        else:
-            self.server.held.pop(playerId, None)
-        adapter.onChanged(0)
-        adapter.onBagChanged()
-        self.notifyHeldChanged(playerId)
-
-    def handleSelect(self, playerId, collectionName, collectionIndex, slot,
-                     blockPos, dimension, blockName, args):
-        service = self.server.containerService
-        adapter = service.makeAdapter(blockName, playerId, blockPos, dimension)
-        if adapter is None:
-            return
-        selected = self.server.selected.get(playerId)
-        if not selected:
-            if slot is not None:
-                sourceItem = adapter.readCell(slot)
-            else:
-                bagIndex = service.bagIndex(collectionName, collectionIndex)
-                sourceItem = service.bagItem(playerId, bagIndex) if bagIndex is not None else None
-            if sourceItem:
-                self.server.selected[playerId] = (collectionName, collectionIndex)
-            self.notifySelected(playerId)
-            return
-        if selected == (collectionName, collectionIndex):
-            self.server.selected.pop(playerId, None)
-            self.notifySelected(playerId)
-            return
-        sourceCollection, sourceIndex = selected
-        service.moveTouchTo(adapter, sourceCollection, sourceIndex,
-                            collectionName, collectionIndex)
-        self.server.selected.pop(playerId, None)
-        self.notifySelected(playerId)
 
 
 class ServerSystem(ServerSystemBase):
@@ -166,7 +75,7 @@ class ServerSystem(ServerSystemBase):
         self.selected = {}
         self.opened = {}
         self.lastSlotArgs = {}
-        self.uiBridge = _UIBridge(self)
+        self.uiBridge = UIBridge(self)
         self.smelterUi = self.uiBridge
         self.containerService = ContainerService(self)
         self.containerService.registerAdapter(Config.BLOCK_DRIVE, DriveAdapter)
@@ -316,47 +225,7 @@ class ServerSystem(ServerSystemBase):
         self.driveManager.OnDriveTake(args)
 
     def OnSlotAction(self, args):
-        if args.get("action") == "deposit":
-            self.depositToNetwork(args.get("playerId"), tuple(args.get("blockPos") or (0, 0, 0)),
-                                  args.get("dimension"))
-            return
-        self.lastSlotArgs[args.get("playerId")] = args
-        self.containerService.onSlotAction(args)
-
-    def depositToNetwork(self, playerId, pos, dim):
-        net = MENetwork.netAt(dim, pos)
-        if net is None:
-            return
-        held = self.held.get(playerId)
-        if held:
-            item = held["item"]
-            moved = ContainerIO.putIntoNetwork(net, item)
-            left = ItemUtil.countOf(item) - moved
-            if left > 0:
-                item["count"] = left
-            else:
-                self.held.pop(playerId, None)
-            self.uiBridge.notifyHeldChanged(playerId)
-            self.sendTerminalData(playerId)
-            return
-        selected = self.selected.get(playerId)
-        if not selected:
-            return
-        sourceCollection, sourceIndex = selected
-        index = self.containerService.bagIndex(sourceCollection, sourceIndex)
-        if index is None:
-            self.selected.pop(playerId, None)
-            return
-        item = self.containerService.bagItem(playerId, index)
-        if not item:
-            self.selected.pop(playerId, None)
-            return
-        moved = ContainerIO.putIntoNetwork(net, item)
-        left = ItemUtil.countOf(item) - moved
-        self.containerService.bagSetCount(playerId, index, left if left > 0 else 0)
-        self.selected.pop(playerId, None)
-        self.uiBridge.notifySelected(playerId)
-        self.sendTerminalData(playerId)
+        self.uiBridge.onSlotAction(args)
 
     def getPlayerItemComp(self, playerId):
         return self.compFactory.CreateItem(playerId)
@@ -415,11 +284,4 @@ class ServerSystem(ServerSystemBase):
         self.terminalManager.OnPutItem(args)
 
     def OnClose(self, args):
-        playerId = args.get("__id__")
-        self.viewers.pop(playerId, None)
-        self.driveViewers.discard(playerId)
-        opened = self.opened.pop(playerId, None)
-        if self.held.get(playerId):
-            dimension = opened.get("dimension") if opened else 0
-            self.containerService.dropHeld(playerId, None, dimension)
-        self.selected.pop(playerId, None)
+        self.uiBridge.onClose(args)
