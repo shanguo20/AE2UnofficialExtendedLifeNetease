@@ -146,6 +146,13 @@ class ServerSystem(ServerSystemBase):
         NetworkRegistry.blockComp = self.blockInfoComp
         NetworkRegistry.blockEntityComp = self.blockEntityComp
         NetworkRegistry.blockStateComp = self.blockStateComp
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_CABLE, 0x3F)
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_CONTROLLER, 0x3F)
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_DRIVE, 0x3F)
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_TERMINAL, NetworkRegistry.backFaceMask)
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_IMPORT, NetworkRegistry.backFaceMask)
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_EXPORT, NetworkRegistry.backFaceMask)
+        NetworkRegistry.registerBlockConnectFace(Config.BLOCK_STORAGE, NetworkRegistry.backFaceMask)
         ContainerIO.blockComponent = self.blockInfoComp
         ContainerIO.itemComponent = self.itemComp
         ContainerIO.blockEntityComponent = self.blockEntityComp
@@ -260,7 +267,7 @@ class ServerSystem(ServerSystemBase):
                 self.updateDriveStates(pos, dim)
             elif blockName in (Config.BLOCK_TERMINAL, Config.BLOCK_IMPORT,
                                Config.BLOCK_EXPORT, Config.BLOCK_STORAGE):
-                backFace = NetworkRegistry.terminalBackFace(dim, pos)
+                backFace = NetworkRegistry.backFace(dim, pos)
                 if backFace is not None:
                     data["network_faces"] = 1 << backFace
         MENetwork.addBlock(dim, pos)

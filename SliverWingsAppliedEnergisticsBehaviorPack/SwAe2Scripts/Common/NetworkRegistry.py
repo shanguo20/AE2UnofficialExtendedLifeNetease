@@ -31,6 +31,7 @@ class NetworkRegistry(object):
     blockComp = None
     blockEntityComp = None
     blockStateComp = None
+    connectFaces = {}
     CARDINAL_FACE = {
         "north": FACE_NORTH,
         "south": FACE_SOUTH,
@@ -83,7 +84,7 @@ class NetworkRegistry(object):
         return block.get("name") in Config.ME_BLOCKS
 
     @staticmethod
-    def terminalBackFace(dim, pos):
+    def backFace(dim, pos):
         if NetworkRegistry.blockStateComp is None:
             return None
         try:
@@ -98,23 +99,58 @@ class NetworkRegistry(object):
         return face
 
     @staticmethod
+    def registerBlockConnectFace(blockName, faceFlag):
+        """注册方块的可连接面。
+
+        faceFlag 是 6 位掩码；需要按方块状态变化时可以传
+        (dimension, position, data) -> faceMask 的函数。
+        """
+        NetworkRegistry.connectFaces[blockName] = faceFlag
+
+    @staticmethod
+    def backFaceMask(dim, pos, data=None):
+        backFace = NetworkRegistry.backFace(dim, pos)
+        if backFace is None:
+            return 0x3F
+        return 1 << backFace
+
+    @staticmethod
+    def blockNameAt(dim, pos, data=None):
+        if NetworkRegistry.blockComp is not None:
+            try:
+                block = NetworkRegistry.blockComp.GetBlockNew(tuple(pos), dim)
+                if block:
+                    return block.get("name")
+            except Exception:
+                pass
+        if data is not None:
+            try:
+                blockType = data["type"]
+                for blockName, value in Config.BLOCK_TYPE.items():
+                    if value == blockType:
+                        return blockName
+            except Exception:
+                pass
+        return None
+
+    @staticmethod
     def faceMask(dim, pos):
         data = NetworkRegistry.dataOf(dim, pos)
         if data is None:
             return 0x3F
+        blockName = NetworkRegistry.blockNameAt(dim, pos, data)
+        rule = NetworkRegistry.connectFaces.get(blockName)
+        if rule is not None:
+            try:
+                if callable(rule):
+                    return int(rule(dim, pos, data)) & 0x3F
+                return int(rule) & 0x3F
+            except Exception:
+                return 0x3F
         try:
             mask = data["network_faces"]
         except Exception:
             mask = None
-        try:
-            blockType = data["type"]
-        except Exception:
-            blockType = None
-        if blockType in (Config.TYPE_TERMINAL, Config.TYPE_IMPORT,
-                         Config.TYPE_EXPORT, Config.TYPE_STORAGE):
-            backFace = NetworkRegistry.terminalBackFace(dim, pos)
-            if backFace is not None:
-                return 1 << backFace
         if mask is None:
             return 0x3F
         try:
@@ -132,3 +168,7 @@ class NetworkRegistry(object):
 
 
 NetworkRegistry.FACE_DIR = FACE_DIR
+
+
+def registerBlockConnectFace(blockName, faceFlag):
+    NetworkRegistry.registerBlockConnectFace(blockName, faceFlag)
