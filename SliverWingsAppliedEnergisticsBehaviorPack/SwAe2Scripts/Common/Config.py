@@ -13,6 +13,12 @@ server_class_path = "SwAe2Scripts.Server.System.ServerSystem"
 client_system_name = "ClientSystem"
 client_class_path = "SwAe2Scripts.Client.System.ClientSystem"
 
+# ---------------- 自定义组件 ----------------
+network_component_name = "NetworkComponent"
+network_component_class_path = "SwAe2Scripts.Server.Component.NetworkComponent.NetworkComponent"
+storage_component_name = "StorageComponent"
+storage_component_class_path = "SwAe2Scripts.Server.Component.StorageComponent.StorageComponent"
+
 # ---------------- 方块 ----------------
 BLOCK_CABLE = "sw_ae2:me_cable"
 BLOCK_TERMINAL = "sw_ae2:item_terminal"

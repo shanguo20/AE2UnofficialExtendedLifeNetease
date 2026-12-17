@@ -14,6 +14,10 @@ class SwMod(object):
 
     @Mod.InitServer()
     def initServer(self):
+        serverApi.RegisterComponent(Config.mod_name, Config.network_component_name,
+                                    Config.network_component_class_path)
+        serverApi.RegisterComponent(Config.mod_name, Config.storage_component_name,
+                                    Config.storage_component_class_path)
         serverApi.RegisterSystem(Config.mod_name, Config.server_system_name, Config.server_class_path)
 
     @Mod.InitClient()

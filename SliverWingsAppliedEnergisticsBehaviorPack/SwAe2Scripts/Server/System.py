@@ -140,6 +140,10 @@ class ServerSystem(ServerSystemBase):
         self.engineCompFactory = self.compFactory
         self.gameComp = self.compFactory.CreateGame(self.levelId)
         self.minecraftEnum = serverApi.GetMinecraftEnum()
+        self.networkComponent = serverApi.CreateComponent(
+            self.levelId, Config.mod_name, Config.network_component_name)
+        self.storageComponent = serverApi.CreateComponent(
+            self.levelId, Config.mod_name, Config.storage_component_name)
 
         MENetwork.blockEntityComp = self.blockEntityComp
         MENetwork.blockComp = self.blockInfoComp

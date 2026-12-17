@@ -32,6 +32,9 @@ class NetworkRegistry(object):
     blockEntityComp = None
     blockStateComp = None
     connectFaces = {}
+    networkBlocks = set(Config.ME_BLOCKS)
+    networkTypes = set(Config.ME_TYPES)
+    blockTypes = dict(Config.BLOCK_TYPE)
     CARDINAL_FACE = {
         "north": FACE_NORTH,
         "south": FACE_SOUTH,
@@ -69,7 +72,7 @@ class NetworkRegistry(object):
         data = NetworkRegistry.dataOf(dim, pos)
         if data is not None:
             try:
-                if data["type"] in Config.ME_TYPES:
+                if data["type"] in NetworkRegistry.networkTypes:
                     return True
             except Exception:
                 pass
@@ -81,7 +84,14 @@ class NetworkRegistry(object):
             return False
         if not block:
             return False
-        return block.get("name") in Config.ME_BLOCKS
+        return block.get("name") in NetworkRegistry.networkBlocks
+
+    @staticmethod
+    def registerNetworkBlock(blockName, blockType):
+        NetworkRegistry.networkBlocks.add(blockName)
+        NetworkRegistry.blockTypes[blockName] = blockType
+        if blockType:
+            NetworkRegistry.networkTypes.add(blockType)
 
     @staticmethod
     def backFace(dim, pos):
@@ -126,7 +136,7 @@ class NetworkRegistry(object):
         if data is not None:
             try:
                 blockType = data["type"]
-                for blockName, value in Config.BLOCK_TYPE.items():
+                for blockName, value in NetworkRegistry.blockTypes.items():
                     if value == blockType:
                         return blockName
             except Exception:

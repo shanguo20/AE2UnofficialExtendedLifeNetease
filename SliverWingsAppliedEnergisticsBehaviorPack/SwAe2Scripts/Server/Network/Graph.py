@@ -68,7 +68,7 @@ class MENetwork(object):
             return None
         if not block:
             return None
-        blockType = Config.BLOCK_TYPE.get(block.get("name"))
+        blockType = NetworkRegistry.blockTypes.get(block.get("name"))
         if blockType:
             try:
                 data["type"] = blockType
@@ -78,7 +78,7 @@ class MENetwork(object):
 
     @staticmethod
     def isMEBlock(dimension, position):
-        return MENetwork.typeOf(dimension, position) in ME_TYPES
+        return MENetwork.typeOf(dimension, position) in NetworkRegistry.networkTypes
 
     @staticmethod
     def buildFrom(dimension, start):
@@ -100,7 +100,7 @@ class MENetwork(object):
         while queue:
             position = queue.pop()
             blockType = MENetwork.typeOf(dimension, position)
-            if blockType not in ME_TYPES:
+            if blockType not in NetworkRegistry.networkTypes:
                 continue
             network["blocks"].add(position)
             if blockType == Config.TYPE_STORAGE:
