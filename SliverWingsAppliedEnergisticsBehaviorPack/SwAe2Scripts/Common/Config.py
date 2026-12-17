@@ -63,6 +63,7 @@ NETWORK_BASE_CHANNELS = 8     # 没有控制器时，临时网络最多 8 个用
 CONTROLLER_CHANNELS = 32      # 每个控制器方块提供的频道数
 DRIVE_PRIORITY_MIN = -10
 DRIVE_PRIORITY_MAX = 10
+BUS_SPEED_LEVELS = (1, 2, 4, 8)
 
 # ---------------- 容器 ----------------
 # 第一版只认原版容器；自定义容器以后再加。

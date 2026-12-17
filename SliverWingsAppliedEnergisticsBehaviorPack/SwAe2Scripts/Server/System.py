@@ -783,8 +783,15 @@ class ServerSystem(ServerSystemBase):
             self.tip(playerId, "输出过滤：%s；网络存储 %d 个" % (
                 ItemUtil.nameOf(held), storageCount))
         else:
-            data["filter"] = ""
-            self.tip(playerId, "已清空输出过滤；手持物品右键可设置")
+            try:
+                hadFilter = bool(data["filter"])
+            except Exception:
+                hadFilter = False
+            if hadFilter:
+                data["filter"] = ""
+                self.tip(playerId, "已清空输出过滤；空手再右键可切速度")
+            else:
+                self.cycleBusSpeed(playerId, data)
 
     def setImportFilter(self, playerId, dim, pos, held):
         data = self.ensureData(dim, pos, Config.BLOCK_IMPORT)
@@ -800,8 +807,29 @@ class ServerSystem(ServerSystemBase):
             data["filter"] = ItemUtil.dumpSlot(ItemUtil.cleanItem(held))
             self.tip(playerId, "输入过滤：%s" % ItemUtil.nameOf(held))
         else:
-            data["filter"] = ""
-            self.tip(playerId, "已清空输入过滤；手持物品右键可设置")
+            try:
+                hadFilter = bool(data["filter"])
+            except Exception:
+                hadFilter = False
+            if hadFilter:
+                data["filter"] = ""
+                self.tip(playerId, "已清空输入过滤；空手再右键可切速度")
+            else:
+                self.cycleBusSpeed(playerId, data)
+
+    def cycleBusSpeed(self, playerId, data):
+        levels = Config.BUS_SPEED_LEVELS
+        try:
+            speed = max(1, int(data["speed"] or 1))
+        except Exception:
+            speed = 1
+        try:
+            index = levels.index(speed)
+        except ValueError:
+            index = 0
+        speed = levels[(index + 1) % len(levels)]
+        data["speed"] = speed
+        self.tip(playerId, "总线速度档位：%d 倍" % speed)
 
     def tip(self, playerId, msg):
         try:
