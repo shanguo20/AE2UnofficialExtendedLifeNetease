@@ -2,7 +2,7 @@
 """物品终端：网络列表、取出、放入。"""
 from mod_log import logger
 
-from SwAe2Scripts.Common import ItemUtil
+from SwAe2Scripts.Common import Config, ItemUtil
 from SwAe2Scripts.Server.Network.Graph import MENetwork
 from SwAe2Scripts.Server.Storage.ContainerIO import ContainerIO
 
@@ -11,6 +11,26 @@ class TerminalManager(object):
 
     def __init__(self, server):
         self.server = server
+
+    def onBlockUse(self, args):
+        playerId = args.get("playerId")
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        if playerId in self.server.viewers:
+            args["cancel"] = True
+            return
+        net = MENetwork.netAt(dim, pos)
+        if net is None:
+            self.server.tip(playerId, "终端没有连上 ME 网络")
+            return
+        if not MENetwork.hasChannel(net, pos):
+            self.server.tip(playerId, "频道不足：终端没有可用频道")
+            return
+        self.server.viewers[playerId] = (pos, dim)
+        self.server.opened[playerId] = {
+            "blockPos": pos, "dimension": dim, "blockName": Config.BLOCK_TERMINAL}
+        args["cancel"] = True
+        self.server.NotifyToClient(playerId, "Ae2OpenTerminal", {"pos": pos, "dim": dim})
 
     def sendTerminalData(self, playerId):
         opened = self.server.opened.get(playerId)

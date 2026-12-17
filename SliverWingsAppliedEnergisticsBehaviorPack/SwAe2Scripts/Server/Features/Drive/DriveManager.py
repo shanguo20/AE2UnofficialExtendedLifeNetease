@@ -4,6 +4,7 @@ import mod.server.extraServerApi as serverApi
 from mod_log import logger
 
 from SwAe2Scripts.Common import Config, ItemUtil, CellUtil
+from SwAe2Scripts.Server.Network.Graph import MENetwork
 from SwAe2Scripts.Server.Storage.ContainerIO import ContainerIO
 
 
@@ -11,6 +12,22 @@ class DriveManager(object):
 
     def __init__(self, server):
         self.server = server
+
+    def onBlockUse(self, args):
+        playerId = args.get("playerId")
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        args["cancel"] = True
+        if playerId in self.server.driveViewers:
+            return
+        net = MENetwork.netAt(dim, pos)
+        if net is not None and not MENetwork.hasChannel(net, pos):
+            self.server.tip(playerId, "频道不足：驱动器没有可用频道")
+            return
+        self.server.driveViewers.add(playerId)
+        self.server.opened[playerId] = {
+            "blockPos": pos, "dimension": dim, "blockName": Config.BLOCK_DRIVE}
+        self.server.NotifyToClient(playerId, "Ae2OpenDrive", {"pos": pos, "dim": dim})
 
     def updateDriveStates(self, pos, dim, forceNotify=False):
         data = self.server.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
@@ -172,4 +189,3 @@ class DriveManager(object):
         if not ok:
             self.server.itemComp.SpawnItemToLevel(cell, dim, pos)
         self.server.sendDriveData(playerId, pos, dim)
-

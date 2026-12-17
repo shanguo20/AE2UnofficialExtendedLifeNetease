@@ -87,3 +87,12 @@ CONTAINER_BLOCKS = (
 MAX_STACK_SIZE = 64
 
 DIRECTIONS = ((0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))
+
+CABLE_STATE = {
+    0: "sw_ae2:down_connection",
+    1: "sw_ae2:up_connection",
+    2: "sw_ae2:north_connection",
+    3: "sw_ae2:south_connection",
+    4: "sw_ae2:west_connection",
+    5: "sw_ae2:east_connection",
+}

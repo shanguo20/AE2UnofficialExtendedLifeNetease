@@ -13,6 +13,20 @@ class NetworkManager(object):
     def __init__(self, server):
         self.server = server
 
+    def onBlockUse(self, args):
+        playerId = args.get("playerId")
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        args["cancel"] = True
+        net = MENetwork.netAt(dim, pos)
+        states = self.server.blockStateComp.GetBlockStates(pos, dim) or {}
+        bits = "".join("1" if states.get(Config.CABLE_STATE[i]) else "0" for i in range(6))
+        if net is None:
+            self.server.tip(playerId, "这根线缆不在任何网络里；连接位 %s" % bits)
+        else:
+            self.server.tip(playerId, "网络设备 %d，存储总线 %d；连接位 %s" % (
+                len(net["blocks"]), len(net["storages"]), bits))
+
     def OnPlaceBlockEntity(self, args):
         blockName = args.get("blockName")
         dim = args.get("dimension")
@@ -118,7 +132,7 @@ class NetworkManager(object):
         try:
             raw = self.server.blockStateComp.GetBlockStates(tuple(pos), dim) or {}
             states = {}
-            for stateName in CABLE_STATE.values():
+            for stateName in Config.CABLE_STATE.values():
                 states[stateName] = bool(raw.get(stateName, False))
             ownMask = NetworkRegistry.faceMask(dim, pos)
             changed = False
@@ -126,7 +140,7 @@ class NetworkManager(object):
                 npos = (pos[0] + dx, pos[1] + dy, pos[2] + dz)
                 value = bool(ownMask & (1 << face)) and \
                     NetworkRegistry.canConnect(dim, npos, opposite)
-                keyName = CABLE_STATE[face]
+                keyName = Config.CABLE_STATE[face]
                 if states.get(keyName) != value:
                     states[keyName] = value
                     changed = True
@@ -149,4 +163,3 @@ class NetworkManager(object):
                 self.server.refreshCable(dim, pos)
 
     # ==================== 总线 tick ====================
-

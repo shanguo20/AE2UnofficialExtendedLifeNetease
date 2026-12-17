@@ -14,6 +14,34 @@ class BusManager(object):
     def __init__(self, server):
         self.server = server
 
+    def onBlockUse(self, args):
+        blockName = args.get("blockName")
+        playerId = args.get("playerId")
+        dim = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        if blockName == Config.BLOCK_EXPORT:
+            args["cancel"] = True
+            self.setExportFilter(playerId, dim, pos, args.get("itemDict"))
+            return
+        if blockName == Config.BLOCK_IMPORT:
+            args["cancel"] = True
+            self.setImportFilter(playerId, dim, pos, args.get("itemDict"))
+            net = MENetwork.netAt(dim, pos)
+            if net is None:
+                self.server.tip(playerId, "输入总线没有连上网络")
+            elif not net["storages"]:
+                self.server.tip(playerId, "网络里没有存储总线，物品无处可放")
+            else:
+                self.server.tip(playerId, "输入总线已连接：网络存储 %d 个" % len(net["storages"]))
+            return
+        if blockName == Config.BLOCK_STORAGE:
+            args["cancel"] = True
+            containers = ContainerIO.adjacentContainers(pos, dim)
+            if not containers:
+                self.server.tip(playerId, "存储总线面前没有原版容器（箱子/木桶/漏斗）")
+            else:
+                self.server.tip(playerId, "存储总线已接入 %d 个容器" % len(containers))
+
     def onBlockEntityTick(self, args):
         blockName = args.get("blockName")
         if blockName not in self.blocks:

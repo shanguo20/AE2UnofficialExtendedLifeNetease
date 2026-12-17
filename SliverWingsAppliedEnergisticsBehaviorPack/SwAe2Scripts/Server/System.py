@@ -17,6 +17,7 @@ from SwAe2Scripts.Server.Features.Bus.BusManager import BusManager
 from SwAe2Scripts.Server.Features.Drive.DriveManager import DriveManager
 from SwAe2Scripts.Server.Features.Terminal.TerminalManager import TerminalManager
 from SwAe2Scripts.Server.Network.NetworkManager import NetworkManager
+from SwAe2Scripts.Server.Features.Controller.ControllerManager import ControllerManager
 from SwAe2Scripts.Common import DragAllocation
 
 ServerSystemBase = serverApi.GetServerSystemCls()
@@ -29,14 +30,6 @@ def _log(msg, *args):
         pass
 
 
-CABLE_STATE = {
-    0: "sw_ae2:down_connection",
-    1: "sw_ae2:up_connection",
-    2: "sw_ae2:north_connection",
-    3: "sw_ae2:south_connection",
-    4: "sw_ae2:west_connection",
-    5: "sw_ae2:east_connection",
-}
 
 
 class _UIBridge(object):
@@ -182,6 +175,16 @@ class ServerSystem(ServerSystemBase):
         self.driveManager = DriveManager(self)
         self.terminalManager = TerminalManager(self)
         self.networkManager = NetworkManager(self)
+        self.controllerManager = ControllerManager(self)
+        self.blockUseHandlers = {
+            Config.BLOCK_DRIVE: self.driveManager,
+            Config.BLOCK_CONTROLLER: self.controllerManager,
+            Config.BLOCK_TERMINAL: self.terminalManager,
+            Config.BLOCK_IMPORT: self.busManager,
+            Config.BLOCK_EXPORT: self.busManager,
+            Config.BLOCK_STORAGE: self.busManager,
+            Config.BLOCK_CABLE: self.networkManager,
+        }
         self.viewers = {}
         self.driveViewers = set()
         self.useCooldown = {}
@@ -281,75 +284,9 @@ class ServerSystem(ServerSystemBase):
         if self.gameTime - self.useCooldown.get(key, -100) < 10:
             return
         self.useCooldown[key] = self.gameTime
-        if blockName == Config.BLOCK_DRIVE:
-            args["cancel"] = True
-            if playerId in self.driveViewers:
-                return
-            net = MENetwork.netAt(dim, pos)
-            if net is not None and not MENetwork.hasChannel(net, pos):
-                self.tip(playerId, "频道不足：驱动器没有可用频道")
-                return
-            self.driveViewers.add(playerId)
-            self.opened[playerId] = {"blockPos": pos, "dimension": dim, "blockName": Config.BLOCK_DRIVE}
-            self.NotifyToClient(playerId, "Ae2OpenDrive", {"pos": pos, "dim": dim})
-            return
-        if blockName == Config.BLOCK_CONTROLLER:
-            args["cancel"] = True
-            net = MENetwork.netAt(dim, pos)
-            if net is None:
-                self.tip(playerId, "控制器没有连上网络")
-            else:
-                used = len(MENetwork.channelDevices(net))
-                self.tip(playerId, "控制器：方块 %d，频道设备 %d/%d，存储总线 %d" % (
-                    len(net["blocks"]), used, MENetwork.channelLimit(net), len(net["storages"])))
-            return
-        if blockName == Config.BLOCK_TERMINAL:
-            if playerId in self.viewers:
-                args["cancel"] = True
-                return
-            net = MENetwork.netAt(dim, pos)
-            if net is None:
-                self.tip(playerId, "终端没有连上 ME 网络")
-                return
-            if not MENetwork.hasChannel(net, pos):
-                self.tip(playerId, "频道不足：终端没有可用频道")
-                return
-            self.viewers[playerId] = (pos, dim)
-            self.opened[playerId] = {"blockPos": pos, "dimension": dim, "blockName": Config.BLOCK_TERMINAL}
-            args["cancel"] = True
-            self.NotifyToClient(playerId, "Ae2OpenTerminal", {"pos": pos, "dim": dim})
-            return
-        if blockName == Config.BLOCK_EXPORT:
-            args["cancel"] = True
-            self.setExportFilter(playerId, dim, pos, args.get("itemDict"))
-            return
-        if blockName == Config.BLOCK_IMPORT:
-            args["cancel"] = True
-            self.setImportFilter(playerId, dim, pos, args.get("itemDict"))
-            net = MENetwork.netAt(dim, pos)
-            if net is None:
-                self.tip(playerId, "输入总线没有连上网络")
-            elif not net["storages"]:
-                self.tip(playerId, "网络里没有存储总线，物品无处可放")
-            else:
-                self.tip(playerId, "输入总线已连接：网络存储 %d 个" % len(net["storages"]))
-        elif blockName == Config.BLOCK_STORAGE:
-            args["cancel"] = True
-            containers = ContainerIO.adjacentContainers(pos, dim)
-            if not containers:
-                self.tip(playerId, "存储总线面前没有原版容器（箱子/木桶/漏斗）")
-            else:
-                self.tip(playerId, "存储总线已接入 %d 个容器" % len(containers))
-        elif blockName == Config.BLOCK_CABLE:
-            args["cancel"] = True
-            net = MENetwork.netAt(dim, pos)
-            states = self.blockStateComp.GetBlockStates(pos, dim) or {}
-            bits = "".join("1" if states.get(CABLE_STATE[i]) else "0" for i in range(6))
-            if net is None:
-                self.tip(playerId, "这根线缆不在任何网络里；连接位 %s" % bits)
-            else:
-                self.tip(playerId, "网络设备 %d，存储总线 %d；连接位 %s" % (
-                    len(net["blocks"]), len(net["storages"]), bits))
+        handler = self.blockUseHandlers.get(blockName)
+        if handler is not None:
+            handler.onBlockUse(args)
 
     def updateDriveStates(self, pos, dim, forceNotify=False):
         self.driveManager.updateDriveStates(pos, dim, forceNotify)
