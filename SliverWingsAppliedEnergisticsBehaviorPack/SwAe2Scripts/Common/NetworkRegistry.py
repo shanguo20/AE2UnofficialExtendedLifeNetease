@@ -110,7 +110,8 @@ class NetworkRegistry(object):
             blockType = data["type"]
         except Exception:
             blockType = None
-        if blockType == Config.TYPE_TERMINAL:
+        if blockType in (Config.TYPE_TERMINAL, Config.TYPE_IMPORT,
+                         Config.TYPE_EXPORT, Config.TYPE_STORAGE):
             backFace = NetworkRegistry.terminalBackFace(dim, pos)
             if backFace is not None:
                 return 1 << backFace

@@ -258,7 +258,8 @@ class ServerSystem(ServerSystemBase):
                 except Exception:
                     data["priority"] = 0
                 self.updateDriveStates(pos, dim)
-            elif blockName == Config.BLOCK_TERMINAL:
+            elif blockName in (Config.BLOCK_TERMINAL, Config.BLOCK_IMPORT,
+                               Config.BLOCK_EXPORT, Config.BLOCK_STORAGE):
                 backFace = NetworkRegistry.terminalBackFace(dim, pos)
                 if backFace is not None:
                     data["network_faces"] = 1 << backFace
