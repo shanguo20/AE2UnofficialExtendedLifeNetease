@@ -195,6 +195,7 @@ class ServerSystem(ServerSystemBase):
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2Close", self, self.OnClose)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DriveRequest", self, self.OnDriveRequest)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DriveVisualRequest", self, self.OnDriveVisualRequest)
+        self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DrivePriority", self, self.OnDrivePriority)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DrivePut", self, self.OnDrivePut)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2DriveTake", self, self.OnDriveTake)
         self.ListenForEvent(Config.mod_name, Config.client_system_name, "Ae2SlotAction", self, self.OnSlotAction)
@@ -234,11 +235,28 @@ class ServerSystem(ServerSystemBase):
                     data["filter"]
                 except Exception:
                     data["filter"] = ""
+                try:
+                    data["speed"]
+                except Exception:
+                    data["speed"] = 1
+            elif blockName == Config.BLOCK_IMPORT:
+                try:
+                    data["filter"]
+                except Exception:
+                    data["filter"] = ""
+                try:
+                    data["speed"]
+                except Exception:
+                    data["speed"] = 1
             if blockName == Config.BLOCK_DRIVE:
                 try:
                     data["cells"]
                 except Exception:
                     data["cells"] = "[]"
+                try:
+                    data["priority"]
+                except Exception:
+                    data["priority"] = 0
                 self.updateDriveStates(pos, dim)
             elif blockName == Config.BLOCK_TERMINAL:
                 backFace = NetworkRegistry.terminalBackFace(dim, pos)
@@ -353,6 +371,8 @@ class ServerSystem(ServerSystemBase):
         net = MENetwork.netAt(dim, pos)
         if net is None:
             return
+        if not MENetwork.hasChannel(net, pos):
+            return
         try:
             if blockName == Config.BLOCK_IMPORT:
                 self.tickImport(net, pos, dim)
@@ -362,6 +382,16 @@ class ServerSystem(ServerSystemBase):
             _log("bus tick fail %r", e)
 
     def tickImport(self, net, pos, dim):
+        data = self.ensureData(dim, pos, Config.BLOCK_IMPORT)
+        filterItem = None
+        if data is not None:
+            try:
+                rawFilter = data["filter"]
+            except Exception:
+                rawFilter = None
+            if rawFilter:
+                filterItem = ItemUtil.loadSlot(rawFilter)
+        filterKey = ItemUtil.keyOf(filterItem) if filterItem else None
         storageKeys = set()
         for cpos in ContainerIO.networkContainers(net):
             storageKeys.add(ContainerIO.containerKey(cpos, dim))
@@ -374,8 +404,17 @@ class ServerSystem(ServerSystemBase):
                 item = ContainerIO.readSlot(cpos, slot, dim)
                 if not item:
                     continue
+                if filterKey and ItemUtil.keyOf(item) != filterKey:
+                    continue
                 count = ItemUtil.countOf(item)
-                moved = ContainerIO.putIntoNetwork(net, item, excludeKeys={ckey})
+                try:
+                    speed = max(1, int(data["speed"] or 1))
+                except Exception:
+                    speed = 1
+                workItem = ItemUtil.cleanItem(item)
+                workCount = min(count, Config.IMPORT_STACK_LIMIT * speed)
+                workItem["count"] = workCount
+                moved = ContainerIO.putIntoNetwork(net, workItem, excludeKeys={ckey})
                 if moved <= 0:
                     continue
                 left = count - moved
@@ -397,6 +436,10 @@ class ServerSystem(ServerSystemBase):
             return
         key = ItemUtil.keyOf(filterItem)
         want = Config.EXPORT_STACK_LIMIT
+        try:
+            want *= max(1, int(data["speed"] or 1))
+        except Exception:
+            pass
         targets = ContainerIO.adjacentContainers(pos, dim)
         for cpos, ckey in targets:
             item, taken = ContainerIO.takeFromNetwork(net, key, want, excludeKeys={ckey})
@@ -424,6 +467,10 @@ class ServerSystem(ServerSystemBase):
             args["cancel"] = True
             if playerId in self.driveViewers:
                 return
+            net = MENetwork.netAt(dim, pos)
+            if net is not None and not MENetwork.hasChannel(net, pos):
+                self.tip(playerId, "频道不足：驱动器没有可用频道")
+                return
             self.driveViewers.add(playerId)
             self.opened[playerId] = {"blockPos": pos, "dimension": dim, "blockName": Config.BLOCK_DRIVE}
             self.NotifyToClient(playerId, "Ae2OpenDrive", {"pos": pos, "dim": dim})
@@ -434,8 +481,9 @@ class ServerSystem(ServerSystemBase):
             if net is None:
                 self.tip(playerId, "控制器没有连上网络")
             else:
-                self.tip(playerId, "控制器：网络设备 %d，存储总线 %d，终端 %d" % (
-                    len(net["blocks"]), len(net["storages"]), len(net["terminals"])))
+                used = len(MENetwork.channelDevices(net))
+                self.tip(playerId, "控制器：设备 %d，频道 %d/%d，存储总线 %d" % (
+                    len(net["blocks"]), used, MENetwork.channelLimit(net), len(net["storages"])))
             return
         if blockName == Config.BLOCK_TERMINAL:
             if playerId in self.viewers:
@@ -444,6 +492,9 @@ class ServerSystem(ServerSystemBase):
             net = MENetwork.netAt(dim, pos)
             if net is None:
                 self.tip(playerId, "终端没有连上 ME 网络")
+                return
+            if not MENetwork.hasChannel(net, pos):
+                self.tip(playerId, "频道不足：终端没有可用频道")
                 return
             self.viewers[playerId] = (pos, dim)
             self.opened[playerId] = {"blockPos": pos, "dimension": dim, "blockName": Config.BLOCK_TERMINAL}
@@ -456,6 +507,7 @@ class ServerSystem(ServerSystemBase):
             return
         if blockName == Config.BLOCK_IMPORT:
             args["cancel"] = True
+            self.setImportFilter(playerId, dim, pos, args.get("itemDict"))
             net = MENetwork.netAt(dim, pos)
             if net is None:
                 self.tip(playerId, "输入总线没有连上网络")
@@ -541,12 +593,45 @@ class ServerSystem(ServerSystemBase):
     def sendDriveData(self, playerId, pos, dim):
         self.updateDriveStates(pos, dim, True)
         held = self.held.get(playerId)
+        data = self.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+        try:
+            priority = int(data["priority"] or 0) if data is not None else 0
+        except Exception:
+            priority = 0
         self.NotifyToClient(playerId, "Ae2DriveData", {
             "cells": self.driveCellsForUI(pos, dim),
             "held": held.get("item") if held else None,
+            "priority": priority,
+            "capacityText": self.driveCapacityText(pos, dim),
             "pos": pos,
             "dim": dim,
         })
+
+    def driveCapacityText(self, pos, dim):
+        used = 0
+        total = 0
+        for cell in ContainerIO.readDriveCells(pos, dim):
+            if not CellUtil.isCell(cell):
+                continue
+            info = CellUtil.load(cell)
+            used += CellUtil.usedBytes(info)
+            total += int(info.get("bytesMax") or 0)
+        return "%d/%d 字节" % (used, total)
+
+    def OnDrivePriority(self, args):
+        playerId = args.get("__id__")
+        dim = args.get("dim")
+        pos = tuple(args.get("pos") or (0, 0, 0))
+        data = self.blockEntityComp.GetBlockEntityData(dim, tuple(pos))
+        if data is None:
+            return
+        try:
+            priority = int(args.get("priority") or 0)
+        except Exception:
+            priority = 0
+        priority = max(Config.DRIVE_PRIORITY_MIN, min(Config.DRIVE_PRIORITY_MAX, priority))
+        data["priority"] = priority
+        self.sendDriveData(playerId, pos, dim)
 
     def OnSlotAction(self, args):
         if args.get("action") == "deposit":
@@ -700,6 +785,23 @@ class ServerSystem(ServerSystemBase):
         else:
             data["filter"] = ""
             self.tip(playerId, "已清空输出过滤；手持物品右键可设置")
+
+    def setImportFilter(self, playerId, dim, pos, held):
+        data = self.ensureData(dim, pos, Config.BLOCK_IMPORT)
+        if data is None:
+            return
+        if not held or ItemUtil.nameOf(held) in ("", "minecraft:air"):
+            try:
+                held = self.compFactory.CreateItem(playerId).GetPlayerItem(
+                    self.minecraftEnum.ItemPosType.CARRIED, 0, True)
+            except Exception:
+                held = None
+        if held and ItemUtil.nameOf(held) not in ("", "minecraft:air"):
+            data["filter"] = ItemUtil.dumpSlot(ItemUtil.cleanItem(held))
+            self.tip(playerId, "输入过滤：%s" % ItemUtil.nameOf(held))
+        else:
+            data["filter"] = ""
+            self.tip(playerId, "已清空输入过滤；手持物品右键可设置")
 
     def tip(self, playerId, msg):
         try:

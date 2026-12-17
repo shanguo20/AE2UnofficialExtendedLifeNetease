@@ -87,6 +87,155 @@
                                                             }
                                                         ]
                                                     }
+                                                },
+                                                {
+                                                    "drive_info_label": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            7,
+                                                            10
+                                                        ],
+                                                        "size": [
+                                                            "90%",
+                                                            "default"
+                                                        ],
+                                                        "layer": 3,
+                                                        "color": "$title_text_color",
+                                                        "text": "#drive_info_text",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "button@common.button": {
+                                                        "$control_alpha": 1.0,
+                                                        "$default_texture": "textures/ui/oreui/button_borderless_light",
+                                                        "$hover_texture": "textures/ui/oreui/button_borderless_lighthover",
+                                                        "$pressed_texture": "textures/ui/oreui/button_borderless_lightpressed",
+                                                        "$is_new_nine_slice": false,
+                                                        "$label_color": [
+                                                            1,
+                                                            1,
+                                                            1
+                                                        ],
+                                                        "$label_font_scale_factor": 1.0,
+                                                        "$label_font_size": "small",
+                                                        "$label_layer": 3,
+                                                        "$label_offset": [
+                                                            0,
+                                                            0
+                                                        ],
+                                                        "$label_text": "-",
+                                                        "$nine_slice_buttom": 0,
+                                                        "$nine_slice_left": 0,
+                                                        "$nine_slice_right": 0,
+                                                        "$nine_slice_top": 0,
+                                                        "$nineslice_size": [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                                        "$pressed_button_name": "button.priority_down",
+                                                        "$texture_layer": 2,
+                                                        "anchor_from": "top_right",
+                                                        "anchor_to": "top_right",
+                                                        "offset": [
+                                                            -30,
+                                                            2
+                                                        ],
+                                                        "size": [
+                                                            12,
+                                                            12
+                                                        ],
+                                                        "button_mappings": [],
+                                                        "controls": [
+                                                            {
+                                                                "default@netease_editor_template_namespace.default": {}
+                                                            },
+                                                            {
+                                                                "hover@netease_editor_template_namespace.hover": {}
+                                                            },
+                                                            {
+                                                                "pressed@netease_editor_template_namespace.pressed": {}
+                                                            },
+                                                            {
+                                                                "button_label@netease_editor_template_namespace.button_label": {}
+                                                            }
+                                                        ],
+                                                        "default_control": "default",
+                                                        "hover_control": "hover",
+                                                        "pressed_control": "pressed",
+                                                        "is_handle_button_move_event": true,
+                                                        "layer": 20,
+                                                        "type": "button"
+                                                    }
+                                                },
+                                                {
+                                                    "button@common.button": {
+                                                        "$control_alpha": 1.0,
+                                                        "$default_texture": "textures/ui/oreui/button_borderless_light",
+                                                        "$hover_texture": "textures/ui/oreui/button_borderless_lighthover",
+                                                        "$pressed_texture": "textures/ui/oreui/button_borderless_lightpressed",
+                                                        "$is_new_nine_slice": false,
+                                                        "$label_color": [
+                                                            1,
+                                                            1,
+                                                            1
+                                                        ],
+                                                        "$label_font_scale_factor": 1.0,
+                                                        "$label_font_size": "small",
+                                                        "$label_layer": 3,
+                                                        "$label_offset": [
+                                                            0,
+                                                            0
+                                                        ],
+                                                        "$label_text": "+",
+                                                        "$nine_slice_buttom": 0,
+                                                        "$nine_slice_left": 0,
+                                                        "$nine_slice_right": 0,
+                                                        "$nine_slice_top": 0,
+                                                        "$nineslice_size": [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            0
+                                                        ],
+                                                        "$pressed_button_name": "button.priority_up",
+                                                        "$texture_layer": 2,
+                                                        "anchor_from": "top_right",
+                                                        "anchor_to": "top_right",
+                                                        "offset": [
+                                                            -16,
+                                                            2
+                                                        ],
+                                                        "size": [
+                                                            12,
+                                                            12
+                                                        ],
+                                                        "button_mappings": [],
+                                                        "controls": [
+                                                            {
+                                                                "default@netease_editor_template_namespace.default": {}
+                                                            },
+                                                            {
+                                                                "hover@netease_editor_template_namespace.hover": {}
+                                                            },
+                                                            {
+                                                                "pressed@netease_editor_template_namespace.pressed": {}
+                                                            },
+                                                            {
+                                                                "button_label@netease_editor_template_namespace.button_label": {}
+                                                            }
+                                                        ],
+                                                        "default_control": "default",
+                                                        "hover_control": "hover",
+                                                        "pressed_control": "pressed",
+                                                        "is_handle_button_move_event": true,
+                                                        "layer": 20,
+                                                        "type": "button"
+                                                    }
                                                 }
                                             ]
                                         }
@@ -160,12 +309,12 @@
                 "drop_item_panel@crafting.drop_item_panel": {
                     "layer": -1,
                     "offset": [
-                        3.0,
-                        0.0
+                        3,
+                        0
                     ],
                     "size": [
-                        800.0,
-                        800.0
+                        800,
+                        800
                     ]
                 }
             }

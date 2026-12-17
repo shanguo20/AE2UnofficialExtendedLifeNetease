@@ -109,7 +109,10 @@ class ContainerIO(object):
         """网络里所有存储总线背后的容器，去重。"""
         containers = []
         seen = set()
+        enabled = network.get("channelEnabled")
         for storagePos in network.get("storages", ()):
+            if enabled is not None and tuple(storagePos) not in enabled:
+                continue
             for containerPosition, key in ContainerIO.adjacentContainers(storagePos, network["dim"]):
                 if key in seen:
                     continue
@@ -127,7 +130,23 @@ class ContainerIO(object):
 
     @staticmethod
     def networkDrives(network):
-        return [tuple(p) for p in network.get("drives", ())]
+        dimension = network["dim"]
+        enabled = network.get("channelEnabled")
+        positions = [tuple(p) for p in network.get("drives", ())]
+        if enabled is not None:
+            positions = [p for p in positions if p in enabled]
+        positions.sort(key=lambda p: (-ContainerIO.drivePriority(p, dimension), p))
+        return positions
+
+    @staticmethod
+    def drivePriority(position, dimension):
+        data = ContainerIO.blockEntityComponent.GetBlockEntityData(dimension, tuple(position))
+        if data is None:
+            return 0
+        try:
+            return int(data["priority"] or 0)
+        except Exception:
+            return 0
 
     @staticmethod
     def readDriveCells(position, dimension):

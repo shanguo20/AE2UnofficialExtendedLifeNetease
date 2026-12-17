@@ -27,6 +27,12 @@
     },
     "sw_ae2:item_storage_cell_4k": {
       "textures": "textures/items/item_storage_cell_4k"
+    },
+    "sw_ae2:item_storage_cell_16k": {
+      "textures": "textures/items/item_storage_cell_16k"
+    },
+    "sw_ae2:item_storage_cell_64k": {
+      "textures": "textures/items/item_storage_cell_64k"
     }
   }
 }

@@ -131,6 +131,8 @@ class MENetwork(object):
         if not network["blocks"]:
             MENetwork.networks.pop(networkId, None)
             return None
+        network["channelEnabled"] = set(
+            MENetwork.channelDevices(network)[:MENetwork.channelLimit(network)])
         for position in network["blocks"]:
             key = (dimension, position[0], position[1], position[2])
             oldNetworkId = MENetwork.networkOf.get(key)
@@ -170,6 +172,31 @@ class MENetwork(object):
         if networkId is None:
             return None
         return MENetwork.networks.get(networkId)
+
+    @staticmethod
+    def channelDevices(network):
+        positions = []
+        for key in ("drives", "terminals", "imports", "exports", "storages"):
+            positions.extend(network.get(key, ()))
+        return sorted(positions)
+
+    @staticmethod
+    def channelLimit(network):
+        controllers = len(network.get("controllers", ()))
+        if controllers > 0:
+            return Config.CONTROLLER_CHANNELS * controllers
+        return Config.NETWORK_BASE_CHANNELS
+
+    @staticmethod
+    def hasChannel(network, position):
+        enabled = network.get("channelEnabled")
+        if enabled is not None:
+            return tuple(position) in enabled
+        devices = MENetwork.channelDevices(network)
+        target = tuple(position)
+        if target not in devices:
+            return True
+        return devices.index(target) < MENetwork.channelLimit(network)
 
     @staticmethod
     def invalidateAround(dimension, position):

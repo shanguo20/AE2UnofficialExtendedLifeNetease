@@ -15,3 +15,5 @@ tile.sw_ae2:drive.name=ME驱动器
 item.sw_ae2:drive.name=ME驱动器
 item.sw_ae2:item_storage_cell_1k.name=1k物品存储元件
 item.sw_ae2:item_storage_cell_4k.name=4k物品存储元件
+item.sw_ae2:item_storage_cell_16k.name=16k物品存储元件
+item.sw_ae2:item_storage_cell_64k.name=64k物品存储元件

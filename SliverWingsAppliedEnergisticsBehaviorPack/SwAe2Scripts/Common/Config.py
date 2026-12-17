@@ -58,6 +58,12 @@ BUS_INTERVAL_TICKS = 20       # 1 秒一次
 IMPORT_STACK_LIMIT = 64       # 一次最多搬一组
 EXPORT_STACK_LIMIT = 64
 
+# ---------------- 控制器 / 频道 ----------------
+NETWORK_BASE_CHANNELS = 8     # 没有控制器时，临时网络最多 8 个用频道的设备
+CONTROLLER_CHANNELS = 32      # 每个控制器方块提供的频道数
+DRIVE_PRIORITY_MIN = -10
+DRIVE_PRIORITY_MAX = 10
+
 # ---------------- 容器 ----------------
 # 第一版只认原版容器；自定义容器以后再加。
 CONTAINER_BLOCKS = (

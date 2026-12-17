@@ -17,10 +17,14 @@ from SwAe2Scripts.Common import ItemUtil
 
 CELL_1K = "sw_ae2:item_storage_cell_1k"
 CELL_4K = "sw_ae2:item_storage_cell_4k"
+CELL_16K = "sw_ae2:item_storage_cell_16k"
+CELL_64K = "sw_ae2:item_storage_cell_64k"
 
 CELL_INFO = {
     CELL_1K: (1024, 8, 63),
     CELL_4K: (4096, 32, 63),
+    CELL_16K: (16384, 128, 63),
+    CELL_64K: (65536, 512, 63),
 }
 
 

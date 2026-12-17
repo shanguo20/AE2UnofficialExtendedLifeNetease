@@ -111,6 +111,7 @@ class ClientSystem(ClientSystemBase):
         if isinstance(screen, DriveUI):
             screen.setCells(args.get("cells") or [])
             screen.SetHeldItem(args.get("held"))
+            screen.SetDriveInfo(args.get("priority") or 0, args.get("capacityText") or "")
 
     def OnHeldChanged(self, args):
         screen = clientApi.GetTopScreen()

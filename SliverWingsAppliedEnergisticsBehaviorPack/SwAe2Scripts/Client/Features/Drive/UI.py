@@ -27,6 +27,8 @@ class DriveUI(ScreenNode):
         self.dim = param.get("dim")
         self.itemComp = clientApi.GetEngineCompFactory().CreateItem(clientApi.GetLevelId())
         self.cells = [None] * SLOT_COUNT
+        self.priority = 0
+        self.capacityText = ""
         self.frameCount = 0
         self.playerTakeItem = None
         self.selectedSlot = None
@@ -70,6 +72,25 @@ class DriveUI(ScreenNode):
         while len(self.cells) < SLOT_COUNT:
             self.cells.append(None)
         self.UpdateScreen()
+
+    def SetDriveInfo(self, priority, capacityText):
+        self.priority = int(priority or 0)
+        self.capacityText = capacityText
+        self.UpdateScreen()
+
+    @ViewBinder.binding(ViewBinder.BF_BindString, "#drive_info_text")
+    def OnDriveInfoText(self):
+        return u"容量 %s    优先级 %d" % (self.capacityText, self.priority)
+
+    @ViewBinder.binding(ViewBinder.BF_ButtonClickUp, "button.priority_down")
+    def onPriorityDown(self, args):
+        self.clientSystem.NotifyToServer("Ae2DrivePriority", {
+            "pos": self.pos, "dim": self.dim, "priority": self.priority - 1})
+
+    @ViewBinder.binding(ViewBinder.BF_ButtonClickUp, "button.priority_up")
+    def onPriorityUp(self, args):
+        self.clientSystem.NotifyToServer("Ae2DrivePriority", {
+            "pos": self.pos, "dim": self.dim, "priority": self.priority + 1})
 
     def SetHeldItem(self, item, source=None):
         self.playerTakeItem = item
