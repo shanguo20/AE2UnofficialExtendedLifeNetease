@@ -40,7 +40,7 @@
           "render_method": "opaque"
         },
         "back": {
-          "texture": "sw_ae2:ae2_monitor_back_no_status",
+          "texture": "sw_ae2:ae2_monitor_back",
           "render_method": "opaque"
         },
         "sidesStatus": {

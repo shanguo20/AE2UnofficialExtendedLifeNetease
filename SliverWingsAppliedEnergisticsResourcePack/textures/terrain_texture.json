@@ -70,9 +70,6 @@
     "sw_ae2:ae2_monitor_back": {
       "textures": "textures/blocks/ae2_monitor_back"
     },
-    "sw_ae2:ae2_monitor_back_no_status": {
-      "textures": "textures/blocks/ae2_monitor_back_no_status"
-    },
     "sw_ae2:ae2_monitor_sides_status": {
       "textures": "textures/blocks/ae2_monitor_sides_status"
     }
